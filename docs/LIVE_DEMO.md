@@ -4,7 +4,19 @@ Use this laptop and its existing private SSH key. The application runs on the tw
 
 This demonstrates **reliability and elasticity in event-driven document generation**, using timesheets. The central story is API acceptance -> immutable snapshot and transactional outbox -> RabbitMQ -> independently scalable workers -> atomic result persistence -> manual ACK. It is at-least-once delivery with idempotent persistence. Two workers are two pods on the same compute VM; this lab has one database, broker and control plane, without node-loss high availability.
 
-The [verified rehearsal results](LIVE_DEMO_RESULTS.md) contain three passing runs per scenario/mode and the actual fixed-worker comparison table to show during the presentation. The lab is left stopped after verification, as requested; start both nodes before using the browser or helpers.
+The [verified rehearsal results](LIVE_DEMO_RESULTS.md) contain three passing runs per scenario/mode and the actual fixed-worker comparison table to show during the presentation. The retained nodes were restarted for the December 1 happy-path demonstration. Check current instance state and public addresses before connecting; the latest running/network checkpoint is in PROGRESS.md.
+
+## Quick happy-path connection from AWS console to PowerShell
+
+1. Open EC2 in **us-east-2 (Ohio)**. Verify the recorded infrastructure and compute instances below are Running with passing checks. If stopped, start those same two instances. Copy their current Public IPv4 addresses from their Details tabs.
+2. Select infrastructure, open **Security**, follow security group `sg-01ff29eeba4868d77`, then **Inbound rules > Edit inbound rules**. Update the existing **SSH / TCP 22** rule to **My IP**, or the laptop's current public IPv4 with `/32`. Save rules and preserve the internal cluster rules. Both nodes use this group. A network change requires repeating this step.
+3. In PowerShell, change to this repository and run Configure with the current instance addresses, then Status using the commands in section 1. Continue when `ready` is true and the printed shutdown deadlines cover the presentation.
+4. The isolated happy-path login is in ignored `artifacts/demo/happy-path-live-20261201.json`. Before starting Serve, copy its password privately with `(Get-Content .\artifacts\demo\happy-path-live-20261201.json -Raw | ConvertFrom-Json).password | Set-Clipboard`. Read its username from the same file. Keep these credentials out of projected output.
+5. Run `.\tools\demo.ps1 -Action Serve` and leave that PowerShell window open. After **Browser forwarding ready**, open http://127.0.0.1:18080 and sign in with the prepared login.
+6. Open **Timesheets**, set **From 2026-11-01 / Through 2026-11-30**, select **Acme Corporation**, keep **Separate timesheets**, then **Generate timesheets**. Wait for completion and **Download**. The seeded entry is November 2, 09:00-17:00, producing an eight-hour CSV row. Empty Studio is available as an optional empty-output example.
+7. After presenting, close Serve with Ctrl+C and stop both instances in EC2. Retain the disks per the existing agreement. The guest timers remain active; inspect their actual deadlines with Status.
+
+If SSH times out after changing Wi-Fi, refresh the SSH `/32` before retrying. If the venue blocks outbound TCP 22, use an available hotspot, refresh My IP again, and reconnect. If ports are occupied, inspect/close the previous Serve session before starting another. The presentation account and its data survive a dropped tunnel; browser reload requires signing in again.
 
 ## Schedule for December 1, 2026, Conway, Arkansas
 
