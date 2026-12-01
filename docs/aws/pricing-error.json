@@ -1,0 +1,10 @@
+{
+  "observed_date": "2026-12-01",
+  "tool": "official estimating-aws-workload-costs scripts/render_report.py",
+  "exit_code": 1,
+  "error": {
+    "code": "DataUnavailableException",
+    "message": "Data is not available. Please try to adjust the time period. If just enabled Cost Explorer, data might not be ingested yet"
+  },
+  "estimate_produced": false
+}

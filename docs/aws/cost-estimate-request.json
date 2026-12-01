@@ -1,0 +1,84 @@
+{
+  "region": "us-east-2",
+  "rateType": "BEFORE_DISCOUNTS",
+  "period": "Temporary seven-day lab: 40 running hours per node, disks allocated for 168 hours; conventional 730-hour storage month.",
+  "lines": [
+    {
+      "serviceCode": "AmazonEC2",
+      "usageType": "USE2-BoxUsage:m7i-flex.large",
+      "operation": "RunInstances",
+      "unit": "Hrs",
+      "low": 80,
+      "mid": 80,
+      "high": 80,
+      "source": "DERIVED",
+      "assumption": "User selected 2 Linux m7i-flex.large nodes, each running 40 hours over 7 days. Total 80 instance-hours. No other copies. Public On-Demand, shared tenancy."
+    },
+    {
+      "serviceCode": "AmazonEC2",
+      "usageType": "USE2-EBS:VolumeUsage.gp3",
+      "operation": "",
+      "unit": "GB-Mo",
+      "low": 13.808219178082192,
+      "mid": 13.808219178082192,
+      "high": 13.808219178082192,
+      "source": "DERIVED",
+      "assumption": "User selected 60 GiB total gp3 retained throughout 7 days, including stopped periods: 60 x 168 / 730 = 13.808219178082192 GB-month using the conventional 730-hour month. Actual calendar-month proration may differ. EBS Pricing documentation confirms provisioned capacity bills until released, with per-second billing and a 60-second minimum."
+    },
+    {
+      "serviceCode": "AmazonEC2",
+      "usageType": "USE2-EBS:VolumeP-IOPS.gp3",
+      "operation": "",
+      "unit": "IOPS-Mo",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "source": "ASSUMED",
+      "assumption": "Use the included 3000 IOPS per gp3 volume. No additional provisioned IOPS. EBS Pricing documentation checked."
+    },
+    {
+      "serviceCode": "AmazonEC2",
+      "usageType": "USE2-EBS:VolumeP-Throughput.gp3",
+      "operation": "",
+      "unit": "GiBps-mo",
+      "low": 0,
+      "mid": 0,
+      "high": 0,
+      "source": "ASSUMED",
+      "assumption": "Use included 125 MiB/s gp3 throughput per volume. No additional provisioned throughput. EBS Pricing documentation checked."
+    },
+    {
+      "serviceCode": "AmazonVPC",
+      "usageType": "USE2-PublicIPv4:InUseAddress",
+      "operation": "",
+      "unit": "Hrs",
+      "low": 80,
+      "mid": 80,
+      "high": 80,
+      "source": "DERIVED",
+      "assumption": "User selected two auto-assigned public IPv4 addresses, each used for 40 running hours. Released on stop; no retained Elastic IPs."
+    },
+    {
+      "serviceCode": "AWSDataTransfer",
+      "usageType": "USE2-DataTransfer-Out-Bytes",
+      "operation": "",
+      "unit": "GB",
+      "low": 1,
+      "mid": 5,
+      "high": 20,
+      "source": "ASSUMED",
+      "assumption": "User accepted low/mid/high lab traffic assumptions. Assume 1/5/20 GiB internet egress during the seven-day window for browser traffic, raw evidence and downloads. Small CSV prototype, no public traffic. Same-AZ private inter-node traffic. Shared Free Tier usage by other services is not audited."
+    },
+    {
+      "serviceCode": "awskms",
+      "usageType": "us-east-2-KMS-Requests",
+      "operation": "",
+      "unit": "Requests",
+      "low": 10,
+      "mid": 100,
+      "high": 1000,
+      "source": "ASSUMED",
+      "assumption": "Default AWS-managed EBS key, no customer-managed key/monthly key charge. Assume 10/100/1000 standard encryption API requests across create/start cycles; conservative range for two temporary root volumes. Other project KMS usage not audited."
+    }
+  ]
+}
