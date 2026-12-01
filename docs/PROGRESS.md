@@ -12,7 +12,7 @@ Working Docker prototype at `C:/dev/projects/uca_cloud_computing_final_project`,
 - Windows Python 3.13 and uv available; Node v24.15.0 / npm 11.12.1 available.
 - Docker engine 27.4.0 reachable outside the restricted command sandbox; no containers were running when checked.
 - Host: 15.88 GiB usable RAM, 4 physical cores/8 logical processors. Guest reports Ubuntu 26.04.1 LTS (os-release VERSION_ID inconsistency is recorded below); private SSH and K3s v1.37.2+k3s1 are verified.
-- Current saved VM settings: CSCI4335-VM01, 4096 MiB RAM, 2 vCPUs, NAT + host-only Adapter 2. Existing classroom port forwards are preserved. VM is stopped but VirtualBox reports Aborted after the latest shutdown; the cause remains unestablished. Guest CPU capacity after this change still needs verification.
+- Current saved VM settings: CSCI4335-VM01, 4096 MiB RAM, 2 vCPUs, NAT + host-only Adapter 2. Existing classroom port forwards are preserved. User successfully rebooted and reconnected over SSH; both nproc and Kubernetes node capacity report 2 CPUs. Node is Ready at 192.168.56.10. The preceding Aborted shutdown status remains unexplained.
 - Project location is outside the initial chat writable roots, so filesystem/Git/Docker operations may require tool escalation. The user explicitly requested this location and authorized local incremental commits.
 
 ## Milestones
@@ -30,7 +30,7 @@ Working Docker prototype at `C:/dev/projects/uca_cloud_computing_final_project`,
 
 ## Next actions
 
-1. Image export is complete. User quits Docker Desktop, then boots the existing VM and reconnects over SSH. Verify guest/Kubernetes CPU capacity (saved allocation is now 2 vCPUs), private IP and system pod health; investigate the repeated Aborted shutdown status if it recurs.
+1. Boot/CPU/private-address checks passed after quitting Docker Desktop. Prepare a tracked-source archive and transfer it with the existing image archive over private SCP; keep Docker Desktop stopped while the VM runs.
 2. Transfer the repository and exported images over private SSH/SCP; verify the archive checksum and import into K3s/containerd. The image archive and metadata are under ignored artifacts/. Preserve volumes, snapshots and existing lab files.
 3. Deploy/test the first project workload in its own namespace; add a separate compute VM with a unique identity and matching K3s version for worker placement. Do not clone a running K3s identity unchanged.
 4. Validate pod/service DNS, private underlay/VXLAN, PVC recovery, NetworkPolicy, resource use and observability. Node IP is now private, but no cross-node traffic has been tested yet.
@@ -128,3 +128,11 @@ User increased the existing VM to 2 vCPUs and retained 4096 MiB RAM; read-only V
 With the VM stopped, user started Docker Desktop. Engine 27.4.0 is reachable and docker ps lists no running containers. Existing linux/amd64 images timesheet-lab/backend:0.1.0 and timesheet-lab/frontend:0.1.0 were exported without rebuilding to artifacts/timesheet-images.tar (126827520 bytes). Archive manifest contains both expected tags. SHA-256: 19ff3540748158a8a80c8624197646699e9267b6d643b633b3ba68ed2f289cf8. Image IDs and archive metadata are in ignored artifacts/timesheet-images.metadata.json. This is a host export, not a successful K3s import or deployment.
 
 Next user action: quit Docker Desktop completely, then start the existing VM and reconnect via SSH. Verify 2 CPUs, node Ready/private address and system pods before source/archive transfer. Do not boot a second VM or deploy workloads as part of this checkpoint.
+
+## Post-CPU-change guest verification - 2026-11-30
+
+After Docker Desktop exited, Windows had 8.99 GiB available out of 15.88 GiB; Docker Desktop/backend processes were absent and a smaller vmmemWSL remained around 629 MiB. User booted the existing VM and reconnected over private SSH.
+
+User-supplied guest output confirms nproc = 2 and Kubernetes node capacity = 2 CPUs. Node cloud-vm is Ready with InternalIP 192.168.56.10, K3s v1.37.2+k3s1. All active kube-system pods are ready/Running; existing Helm installer jobs are Completed. Restart counts increased after this reboot; no failed pod is shown. Guest memory: 3.3 GiB total, 1.6 GiB used, 1.7 GiB available, no swap. Low completely free memory (151 MiB) alone is not memory pressure because cache is reclaimable.
+
+The next guided operation is Windows-to-guest SCP of a git archive of tracked source plus artifacts/timesheet-images.tar. Source packaging excludes local .env, Git history, raw evidence and host dependencies. Windows remains the authoritative Git checkout. Transfer/import/application deployment are not verified yet. Preserve existing guest files and perform extraction into a dedicated project directory after inspecting the transfer.
