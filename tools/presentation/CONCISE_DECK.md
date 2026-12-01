@@ -1,48 +1,46 @@
-# Submission presentation
+# Final presentation
 
-The current saved presentation has **20 audience slides**, ordered from the reporting scenario to the general solution, the implemented lab and evidence, broader AWS considerations, then a conclusion. It preserves the neutral 16:9 design. There are no presenter-route, reserve or preparation slides. This revision supersedes the earlier 17-main/3-reserve sequence on the same Page; the original 43-slide preparation deck remains separate.
+The current saved deck has **32 audience slides** with **27 editable system/workflow diagrams**, one native method table and one native evidence chart. It preserves the neutral 16:9 design, explains the evolving architecture, shows the actual lab/demo and evidence, broadens into AWS considerations, then concludes and thanks the audience. There is no presenter-route or reserve slide. This final revision replaces the earlier 20-slide body on the same Page; the original 43-slide preparation deck remains separate.
 
 - Saved Page: `page_432099cbb130819186fc76225ce3845e`.
-- Artifact reference at delivery: `artifact_external_c0947a78-53ad-4b12-8b04-3eae49e748e5`.
-- Current source: [build_submission_slides.mjs](build_submission_slides.mjs), using drawing primitives from [build_concise_slides.mjs](build_concise_slides.mjs).
-- Governing brief: [presentation handoff](../../docs/PRESENTATION_HANDOFF.md). Facts and measurements come from the system guide and recorded rehearsals, not the illustrative opening scenario.
-- Export `.pptx` from the saved presentation UI. Native PowerPoint and a downloaded PPTX were not tested during authoring.
+- Artifact reference: `artifact_external_c0947a78-53ad-4b12-8b04-3eae49e748e5`.
+- Builder: [build_final_slides.mjs](build_final_slides.mjs).
+- Narrative and scripts: [final_narration.mjs](final_narration.mjs).
+- Standalone full script: [PRESENTATION_TRANSCRIPT.txt](PRESENTATION_TRANSCRIPT.txt), synchronized from the same narration as native speaker notes.
+- Existing drawing/exhibit helpers: [build_submission_slides.mjs](build_submission_slides.mjs) and [build_concise_slides.mjs](build_concise_slides.mjs).
+- Governing [handoff](../../docs/PRESENTATION_HANDOFF.md), authoritative [saved measurements](../../docs/LIVE_DEMO_RESULTS.md) and actual [demo operations](../../docs/LIVE_DEMO.md).
+- Export `.pptx` through the saved presentation UI. Native PowerPoint and a downloaded PPTX were not tested during authoring.
 
 ## Audience sequence
 
 | Slides | Purpose |
 | --- | --- |
-| 1 | Project title and identity |
-| 2 | Establish month-end timesheet requests, bursts and interrupted processing |
-| 3 | Introduce durable acceptance followed by independent generation |
-| 4 | Explain the dual-write failure, atomic outbox and separate publisher |
-| 5 | Explain buffering and competing workers |
-| 6 | Explain commit-before-ACK, redelivery and duplicate-safe persistence |
-| 7 | Assemble the general pipeline and its communication boundaries |
-| 8 | Map the design to the actual two-EC2-VM K3s prototype |
-| 9-10 | Follow one normal export, then demonstrate worker and broker recovery |
-| 11-14 | Explain queue-driven control, controlled method, nine observations and verified scale-in |
-| 15 | Consider S3 storage and its new completion/reconciliation boundary |
-| 16 | Consider database availability, safe outage behavior and tested restoration |
-| 17 | Compare ECS/Fargate with Lambda and distinguish hosting from push/poll delivery |
-| 18 | Consider API/publisher bottlenecks, coordinated replicas and database budgets |
-| 19 | Consider queue replication/partitioning and bounded retries with a DLQ |
-| 20 | Conclude with demonstrated findings, preserved invariants and next evaluation |
+| 1-4 | Establish the reporting scenario, draw synchronous generation and introduce workload pressure |
+| 5-6 | Draw an initial asynchronous design, then expose its two independent writes and failure windows |
+| 7-11 | Add atomic outbox acceptance, publisher dispatch, competing consumers and commit-before-ACK, then assemble the pipeline |
+| 12-13 | Map the roles to actual services and the two-node EC2/K3s deployment |
+| 14-15 | Follow one user export and demonstrate recovery across worker/broker interruptions |
+| 16-19 | Explain queue-driven allocation, method, all nine trial observations and verified return to baseline |
+| 20-21 | Explore S3 output storage and container/function execution with push/poll delivery |
+| 22-24 | Explore API replicas, publisher claims and partitioned queue capacity |
+| 25-27 | Explore dead-letter recovery, database availability and shared database capacity |
+| 28-30 | Explore client request idempotency, abandoned output cleanup and retention windows |
+| 31-32 | Conclude, then close with Thank you / Questions are appreciated |
 
-## Presenter notes
+## Narration and timing flexibility
 
-Timing, operational commands, fallback and deeper explanations are exclusively in native notes. **Spoken core** develops the same argument on every slide; **Optional reference / expanded explanation** supports longer delivery. Sources and transitions accompany the relevant slide. No slide skips are required to make the shorter explanation coherent.
+Every slide has full **Transcript** narration in a conversational explanatory voice, a **Condensed narration** alternative, and relevant sources. Operator cues and deeper reference paragraphs stay in notes. The script establishes a situation, follows what happens and explains why the next component helps. Contrasts appear only where the current failure/evidence needs them.
 
-The core practice budget is **795 seconds / 13:15**, including demos; 45 seconds of questions makes 14:00. The expanded budget is **1,410 seconds / 23:30**; 60 seconds of questions makes 24:30. These are narration budgets, not measured presentation durations. Rehearsal remains necessary.
+There is no slide-count cap. The full script contains **2,584 spoken words**. At an assumed 130 words per minute, six seconds of transition/diagram pause per slide and demo floors, the rehearsal estimate is **24:07**. The condensed narration totals **722 words**, with a **12:51** estimate including the same demo floors. These are planning calculations, not measured speaking times. Allow questions and contingency separately, and rehearse at a comfortable pace.
 
-Run Recovery **once at slide 10**. Start Scaling **once at slide 12**, explain method/results on 12/13, and verify actual completion and scale-in on 14. Slides 12-14 total 115 seconds core / 140 expanded, already overlapping the recorded 110.60-112.93-second helper execution. Do not add a second wait or call an unfinished run passed. Follow [LIVE_DEMO.md](../../docs/LIVE_DEMO.md) for actual startup, access, timers and post-talk export/stop. No AWS resources were started or rechecked for authoring.
+Slides **12, 23, 24, 27, 28, 29 and 30** have note-only skip cues. The following slide can resume the argument without a missing definition. Use those cues or condensed narration if time runs short. No timing plan is visible to the class.
 
-The earlier screenshot upload rejection remains in force. The deck uses an editable workflow illustration; the actual screenshot and CSV remain local fallbacks and must be identified as recorded if displayed.
+Run Recovery **once at slide 15**. Start Scaling **once at slide 17**, narrate method/results on 17/18 and verify actual completion/scale-in on 19. The scaling block reserves at least 140 seconds full (143 seconds under the word-based estimate) or 115 seconds condensed, overlapping the recorded 110.60-112.93-second helper. Wait for checks and restoration before calling a live run passed. Follow LIVE_DEMO.md for deliberate startup/access/timer checks and post-talk export/stop. No AWS resources were started or rechecked for slide creation.
 
-## Editing and verification
+## Authoring and verification
 
-Connect the same Page and use its returned artifact reference with Artifact Session. The submission module exports `slides`, `initialize`, `buildBatch`, `refresh` and `audit`. The initial replacement was already completed: do not rerun `initialize` or append an existing batch. `refresh` repairs shape-only slides by current number and refuses native tables/charts; edit those evidence objects directly. Preserve the existing cover. The bundled notes helper path is specific to the installed skill version.
+Connect the same Page and use its returned artifact reference with Artifact Session. The final builder exports `slides`, `initialize`, `buildBatch`, `refresh`, `audit` and `timing`. Initial replacement and all batches are already saved; do not rerun initialization or append a duplicate batch. `refresh` repairs shape-only slides by their current number and refuses to destroy a native table/chart. Preserve the original cover. Audit reads back the saved deck and synchronizes the standalone transcript. The bundled notes helper uses the installed skill's version-specific local path.
 
-All diagrams are editable native objects, alongside **three native tables and one native scatter chart**. The chart retains every original trial and arithmetic mean. The synthetic delay/header-only workload qualification stays visible; no CPU efficiency, production capacity, dollar savings or replicated failover is inferred.
+All 32 slides were rendered and individually inspected, including repaired titles/labels, followed by a montage. Native notes retain bold Notes/Sources headings, real bullet cues and two blank paragraphs before Sources where present. The closing slide needs Notes only. Saved geometry remains 1280x720 with no off-canvas elements or heading-ending periods. All original chart trials and arithmetic means were compared with LIVE_DEMO_RESULTS.md. The synthetic workload qualification stays beside the evidence. Private readback/proto/verification is ignored under `artifacts/presentation-final/`.
 
-All 20 slides were rendered and individually inspected, including repairs, followed by a montage. Saved slide order, notes, object geometry and evidence were read back. Private audit data is ignored under `artifacts/presentation-submission/`. Source syntax, document links and `git diff --check` are checked before commit. No application tests or new cloud experiments are needed for this presentation/docs-only revision.
+The screenshot-upload rejection remains respected. The deck uses an editable workflow illustration; actual screenshot/CSV files remain local recorded fallbacks. No deployment, new experiment or application behavior changed. Source syntax, documentation links and `git diff --check` are checked before the local commit.

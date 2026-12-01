@@ -1,6 +1,6 @@
 # Presentation source and saved deck
 
-The current submission presentation has **20 audience slides**: scenario, general design, implemented lab and evidence, further AWS considerations, then conclusion. See [its saved-deck record and audience sequence](CONCISE_DECK.md). The original deck below is preserved separately as preparation material.
+The current finalized presentation has **32 audience slides**, including **27 slides with editable system/workflow diagrams**, one native evidence table and one native scatter chart. It follows the scenario, evolving design, implemented lab/evidence, further AWS considerations and conclusion, then ends with Thank you / Questions are appreciated. See [its saved-deck record](CONCISE_DECK.md) and [full narration transcript](PRESENTATION_TRANSCRIPT.txt). The original deck below is preserved separately as preparation material.
 
 ## Original preparation deck
 

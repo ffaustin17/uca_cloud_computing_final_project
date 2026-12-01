@@ -255,3 +255,5 @@ function render(s,d){
   [['Durable acceptance','Accepted intent survived the tested broker outage.'],['Safe repeated delivery','Worker redelivery preserved one correct committed result.'],['Bounded, observable capacity','Queue demand changed consumer allocation as configured.']].forEach((a,i)=>{const y=222+i*132;text(s,a[0],64,y,1152,44,25,true,C.ink,'Panel heading');text(s,a[1],64,y+53,1152,55,22);});text(s,'Next: representative workloads, resource evidence and explicit recovery objectives',64,626,1152,34,19,false,C.muted);
  }
 }
+// Reuse the reviewed native exhibits in subsequent narrative revisions.
+export { render };

@@ -12,7 +12,7 @@ The central mechanisms are a PostgreSQL transactional outbox, RabbitMQ competing
 - [Presentation concept and story](docs/PRESENTATION_STORY.md) - why this design, how it matches the shared explanations, and when alternatives fit.
 - [Live presentation guide](docs/LIVE_DEMO.md) - laptop startup, repeated rehearsals, technical narration and safe shutdown.
 - [Presentation creation handoff](docs/PRESENTATION_HANDOFF.md) - detailed PowerPoint brief, diagrams, evidence and full/short delivery routes.
-- [Generated presentation record](tools/presentation/CONCISE_DECK.md) - 20-slide submission sequence, editable source and PowerPoint export; scenario, design, demo, AWS considerations and conclusion.
+- [Generated presentation record](tools/presentation/CONCISE_DECK.md) - 32-slide diagram-led presentation, editable source, narration transcript and PowerPoint export.
 - [Architecture](docs/ARCHITECTURE.md) - system boundaries, data flow, networking, persistence, and deployment.
 - [Documentation map](docs/README.md) - component and operational navigation.
 - [Agent instructions](AGENTS.md) - working and handoff rules.
