@@ -1,10 +1,10 @@
 # Progress and handoff
 
-Updated: 2026-11-30 (America/Chicago). Read PROJECT_SPEC.md for accepted intent; this file records actual execution.
+Updated: 2026-12-01 (America/Chicago). Read PROJECT_SPEC.md for accepted intent; this file records actual execution.
 
 ## Current milestone
 
-Working Docker prototype at `C:/dev/projects/uca_cloud_computing_final_project`, branch `main`. Design foundation `014860f`, backend `fb29845`, typed API `58035c3`, frontend `848cab1`; subsequent focused commits add tools/telemetry, browser checks and deployment/runbooks. No remote configured; no Kubernetes/cloud deployment claimed.
+Working Docker prototype at `C:/dev/projects/uca_cloud_computing_final_project`, branch `main`. Design foundation `014860f`, backend `fb29845`, typed API `58035c3`, frontend `848cab1`; subsequent focused commits add tools/telemetry, browser checks and deployment/runbooks. No remote configured; no project Kubernetes/cloud workload deployment claimed. AWS CLI/toolkit access is now configured; see the latest checkpoint.
 
 ## Verified environment
 
@@ -12,7 +12,7 @@ Working Docker prototype at `C:/dev/projects/uca_cloud_computing_final_project`,
 - Windows Python 3.13 and uv available; Node v24.15.0 / npm 11.12.1 available.
 - Docker engine 27.4.0 reachable outside the restricted command sandbox; no containers were running when checked.
 - Host: 15.88 GiB usable RAM, 4 physical cores/8 logical processors. Guest reports Ubuntu 26.04.1 LTS (os-release VERSION_ID inconsistency is recorded below); private SSH and K3s v1.37.2+k3s1 are verified.
-- Current saved VM settings: CSCI4335-VM01, 4096 MiB RAM, 2 vCPUs, NAT + host-only Adapter 2. Existing classroom port forwards are preserved. User successfully rebooted and reconnected over SSH; both nproc and Kubernetes node capacity report 2 CPUs. Node is Ready at 192.168.56.10. The preceding Aborted shutdown status remains unexplained.
+- Current saved VM settings: CSCI4335-VM01, 4096 MiB RAM, 2 vCPUs, NAT + host-only Adapter 2. Existing classroom port forwards are preserved. User rebooted and verified both nproc and Kubernetes node capacity report 2 CPUs, at private IP 192.168.56.10. Subsequent diagnostics showed recurring NotReady transitions and guest-wide soft lockups; current VM state is not reverified. The preceding Aborted shutdown status remains unexplained.
 - Project location is outside the initial chat writable roots, so filesystem/Git/Docker operations may require tool escalation. The user explicitly requested this location and authorized local incremental commits.
 
 ## Milestones
@@ -30,10 +30,10 @@ Working Docker prototype at `C:/dev/projects/uca_cloud_computing_final_project`,
 
 ## Next actions
 
-1. Guest-wide CPU soft lockups are now confirmed (25-252 seconds), with multiple systemd watchdog failures. Next controlled test: user shuts down the VM and temporarily returns to 1 vCPU; retain 4096 MiB and all networking/storage. Compare stability before changing Windows virtualization/security settings. No fix is verified yet.
-2. Source/image transfer, checksum verification, extraction and K3s/containerd import are complete. Guest source is ~/timesheet-lab at Windows commit f233113; Windows remains the authoritative Git checkout. Keep Docker Desktop stopped; preserve volumes, snapshots and other lab files. Verify node stability before creating project resources.
-3. Deploy/test the first project workload in its own namespace; add a separate compute VM with a unique identity and matching K3s version for worker placement. Do not clone a running K3s identity unchanged.
-4. Validate pod/service DNS, private underlay/VXLAN, PVC recovery, NetworkPolicy, resource use and observability. Node IP is now private, but no cross-node traffic has been tested yet.
+1. User is preparing an AWS alternative after local guest-wide soft lockups. Toolkit setup is configured and verified at the CLI/catalog level; start a fresh agent session to load the new MCP server/skills, then inspect the AWS project plan, eligible services and spending limits before designing/pricing the EC2 deployment. Do not launch paid resources before scope/cost bounds are agreed. The previously proposed one-CPU VM comparison has not been confirmed performed; do not resume VM troubleshooting unless requested.
+2. Preserve the existing local assets: guest source is ~/timesheet-lab at Windows commit f233113, image transfer/checksums/containerd import are complete, and Windows remains the authoritative Git checkout. The local VM is an unstable fallback; do not resume deploying into it unless the user chooses that path.
+3. Prepare a costed K3s-on-EC2 plan in us-east-2, confirming new-experience service/instance eligibility and compatible pinned K3s/KEDA versions. Reuse the application images/manifests; begin with a bounded working deployment and add a separate compute node if agreed. Infrastructure has not been provisioned.
+4. In the chosen deployment, validate pod/service DNS, private underlay/VXLAN, persistent storage recovery, NetworkPolicy, resource use and observability. No cross-node traffic has been tested; AWS VPC/EBS behavior is still a plan.
 5. Resolve autoscaler compatibility deliberately: existing K3s is 1.37.2, outside KEDA 2.21's published tested 1.34-1.36 range. Validate in this prototype or choose a separate matching environment; do not silently downgrade/reinstall the classroom cluster.
 6. Calibrate workload and perform at least 3 fixed-1/fixed-2 trials plus recovery/scaling experiments with raw evidence. Current workload CLI supports one burst plus observation tail; schedule/implement the second burst at a fixed offset before claiming that experiment automated.
 7. Produce the final implemented diagram, report, slides and live-demo script. Optional AWS still requires cost/scope/access agreement before provisioning.
@@ -158,3 +158,18 @@ Kernel output reports CPU#0 soft lockups at 05:26, 05:28, 05:33, 05:36, 05:44, 0
 Containerd tail primarily shows startup and image-import events, plus canceled metrics collection/inactive-stream errors around 05:49. No fatal containerd crash/restart is established by this tail. Imported image names are correctly docker.io/timesheet-lab/backend:0.1.0 and frontend:0.1.0.
 
 Proposed next controlled test is temporary CPU reversal from 2 to 1 after user-operated shutdown, keeping RAM, disks, private networking and K3s configuration unchanged. Two-vCPU setup was the most recent configuration change before this boot; that timing is a testable hypothesis, not proof. Do not claim the earlier one-vCPU environment had a long verified stability baseline. If the test resolves instability, choose a deliberate path back to the required deployment capacity rather than silently using an under-capacity node. No host Hyper-V/security setting has been modified. No application resources have been deployed. The user remains in charge of VM lifecycle/configuration through the step-by-step workflow.
+
+
+## AWS Agent Toolkit setup - 2026-12-01
+
+User requested the official setup at https://raw.githubusercontent.com/aws/agent-toolkit-for-aws/refs/heads/main/setup-instructions/setup.md for the new AWS experience, selected Region us-east-2. User chose profile timesheet-lab and guidance High. AWS project display name is Future Unicorn; it is distinct from the local profile name. Do not ask for AWS passwords, access keys or tokens. User completed the browser login and project selection; aws login exited 0 and STS get-caller-identity succeeded under this profile. No credentials, numerical AWS project ID or principal ARN are committed here.
+
+PowerShell and uv were already present. AWS CLI 2.43.0 was installed per-user using the official signed PowerShell installer, with MSI signature verification enabled. New executable: C:/Users/fabri/AppData/Local/Programs/Amazon/AWSCLIV2/aws.exe. Existing Program Files AWS CLI 2.26.1/default profile were preserved. Current Codex process PATH still resolves the older executable; use the explicit new path for toolkit/login commands. PATH has not been reordered or the old CLI uninstalled. Future automatic updater hooks need the correct new CLI/profile available before being trusted/enabled.
+
+The official configure agent-toolkit --yes --region us-east-1 --profile timesheet-lab completed successfully from this repository. It detected Codex and Claude Code, installed 27 default AWS skills into ~/.agents/skills and ~/.claude/skills, and added aws-mcp to ~/.codex/config.toml and ~/.claude.json. Both new server entries retain their generated command/args and now have AWS_MCP_PROXY_PROFILES=timesheet-lab; other entries are preserved. Timestamped configuration backups are beside each original, outside Git. The toolkit uses us-east-1 independently of the selected application Region us-east-2. No application resource placement in us-east-1 is approved by that service requirement.
+
+Verification: list-available-skills returned a valid catalog with 135 skills. First attempt hit Windows charmap encoding of U+2192; retry with PYTHONIOENCODING=utf-8, PYTHONUTF8=1 and UTF-8 console output succeeded. Local catalog/installer/rules staging is in the chat workspace aws-toolkit-setup/, not in the repository. These are setup evidence, not project performance results.
+
+Official new-experience rules are appended under stable markers in AGENTS.md and CLAUDE.md, preserving project instructions and recording selected Region/profile/High guidance. Installer also created session-start updater hooks. Codex installer explicitly says its updater hook is inactive until manually trusted via /hooks; do not enable it automatically. This thread does not yet expose the newly configured AWS MCP tools; a fresh agent session is the next step, and live MCP tool invocation is not yet claimed verified. To add another AWS project later, authenticate a separate profile and add it to the space-separated AWS_MCP_PROXY_PROFILES list rather than replacing this profile.
+
+No EC2, EBS, VPC, registry, paid service, IAM role/policy, budget or spend-limit resource was created by this setup. AWS plan/credits/spend limit, service eligibility and a concrete deployment estimate still need inspection/agreement. Instructor acceptance of EC2 as the final primary environment is not established. Preserve the existing VirtualBox snapshot/disks and transferred source/images; do not undo them merely because an AWS path is being prepared.
