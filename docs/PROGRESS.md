@@ -21,7 +21,7 @@ Repository initialized on `main` at `C:/dev/projects/uca_cloud_computing_final_p
 - [x] Capture durable specification, architecture, documentation policy, and agent/handoff instructions.
 - [x] Shared backend models/migrations, immutable snapshots, auth and HTTP contracts.
 - [x] Publisher confirms/retries and worker persistence/ACK/recovery (core integration verified; process-level crash test still follows).
-- [ ] Three-view frontend and export progress/downloads.
+- [x] Three-view frontend and export progress/downloads (TypeScript/build verified; browser interaction pending).
 - [ ] Compose run path and meaningful real-service integration checks.
 - [ ] K3s manifests, monitoring dashboard, scenario/evidence tools.
 - [ ] Actual VirtualBox deployment, repeated experiments, results/report/presentation.
@@ -29,8 +29,8 @@ Repository initialized on `main` at `C:/dev/projects/uca_cloud_computing_final_p
 
 ## Next actions
 
-1. Commit the verified backend milestone, then frontend milestone.
-2. Add image/Compose full-stack run path, actual process crash/recovery, deployment, telemetry and scenario CLI.
+1. Build/run the containerized full-stack path and verify actual process crash/recovery.
+2. Add deployment, telemetry and scenario CLI.
 3. Inspect guest Ubuntu/SSH/K3s and deploy the lab before recording evaluation results.
 
 ## Evidence and limitations

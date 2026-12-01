@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, mo
 
 
 class Input(BaseModel):
-    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    model_config = ConfigDict(extra="forbid")
 
 
 class Signup(Input):
@@ -39,6 +39,11 @@ class JobInput(Input):
     start_date: date | None = None
     description: str = Field(default="", max_length=2000)
     archived: bool = False
+
+    @field_validator("name", mode="before")
+    @classmethod
+    def strip_name(cls, value):
+        return value.strip() if isinstance(value, str) else value
 
 
 class EntryInput(Input):
@@ -71,4 +76,62 @@ class ExportInput(Input):
             raise ValueError("Export range is limited to ten years in this prototype")
         if len(set(self.job_ids)) != len(self.job_ids):
             raise ValueError("Select each job only once")
+        if self.end_date == date.max:
+            raise ValueError("End date must allow a following exclusive boundary")
         return self
+
+
+class UserOutput(BaseModel):
+    id: UUID
+    username: str
+    timezone: str
+
+
+class SignupOutput(UserOutput):
+    email: str
+
+
+class TokenOutput(BaseModel):
+    access_token: str
+    token_type: str
+    expires_in: int
+
+
+class JobOutput(JobInput):
+    id: UUID
+
+
+class EntryOutput(EntryInput):
+    id: UUID
+    job_id: UUID
+
+
+class SnapshotJobOutput(BaseModel):
+    id: UUID
+    name: str
+    position: str
+
+
+class TaskOutput(BaseModel):
+    id: UUID
+    job_id: UUID | None
+    status: Literal["pending", "processing", "completed", "failed"]
+    attempts: int
+    completed_at: datetime | None
+    error: str | None
+    filename: str | None
+    row_count: int | None
+    checksum: str | None
+
+
+class ExportOutput(BaseModel):
+    id: UUID
+    created_at: datetime
+    output_mode: Literal["separate", "consolidated"]
+    start_date: date
+    end_date: date
+    jobs: list[SnapshotJobOutput]
+    status: Literal["processing", "completed", "failed"]
+    completed: int
+    total: int
+    tasks: list[TaskOutput]

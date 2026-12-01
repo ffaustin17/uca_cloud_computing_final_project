@@ -25,7 +25,19 @@ from timesheet_lab.shared.models import (
 from timesheet_lab.shared.observability import configure_logging, event, operations
 
 from .auth import current_user, issue_token, passwords, verify_password
-from .schemas import EntryInput, ExportInput, JobInput, Login, Signup
+from .schemas import (
+    EntryInput,
+    EntryOutput,
+    ExportInput,
+    ExportOutput,
+    JobInput,
+    JobOutput,
+    Login,
+    Signup,
+    SignupOutput,
+    TokenOutput,
+    UserOutput,
+)
 
 
 @asynccontextmanager
@@ -99,7 +111,7 @@ def metrics():
     return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 
-@app.post("/auth/signup", status_code=201, tags=["authentication"])
+@app.post("/auth/signup", status_code=201, tags=["authentication"], response_model=SignupOutput)
 def signup(body: Signup, session: DBSession = Depends(get_session)):
     user = User(username=body.username.lower(), email=str(body.email),
                 password_hash=passwords.hash(body.password), timezone=body.timezone)
@@ -112,7 +124,7 @@ def signup(body: Signup, session: DBSession = Depends(get_session)):
     return {"id": user.id, "username": user.username, "email": user.email, "timezone": user.timezone}
 
 
-@app.post("/auth/login", tags=["authentication"])
+@app.post("/auth/login", tags=["authentication"], response_model=TokenOutput)
 def login(body: Login, session: DBSession = Depends(get_session)):
     user = session.scalar(select(User).where(User.username == body.username.lower()))
     if user is None or not verify_password(user.password_hash, body.password):
@@ -121,18 +133,18 @@ def login(body: Login, session: DBSession = Depends(get_session)):
             "expires_in": settings.token_minutes * 60}
 
 
-@app.get("/auth/me", tags=["authentication"])
+@app.get("/auth/me", tags=["authentication"], response_model=UserOutput)
 def me(user: User = Depends(current_user)):
     return {"id": user.id, "username": user.username, "timezone": user.timezone}
 
 
-@app.get("/jobs", tags=["jobs"])
+@app.get("/jobs", tags=["jobs"], response_model=list[JobOutput])
 def list_jobs(user: User = Depends(current_user), session: DBSession = Depends(get_session)):
     return [job_view(j) for j in session.scalars(select(Job).where(
         Job.user_id == user.id).order_by(Job.name, Job.id))]
 
 
-@app.post("/jobs", status_code=201, tags=["jobs"])
+@app.post("/jobs", status_code=201, tags=["jobs"], response_model=JobOutput)
 def create_job(body: JobInput, user: User = Depends(current_user),
                session: DBSession = Depends(get_session)):
     job = Job(user_id=user.id, **body.model_dump())
@@ -141,7 +153,7 @@ def create_job(body: JobInput, user: User = Depends(current_user),
     return job_view(job)
 
 
-@app.put("/jobs/{job_id}", tags=["jobs"])
+@app.put("/jobs/{job_id}", tags=["jobs"], response_model=JobOutput)
 def update_job(job_id: UUID, body: JobInput, user: User = Depends(current_user),
                session: DBSession = Depends(get_session)):
     job = owned(session, Job, job_id, user.id)
@@ -151,7 +163,7 @@ def update_job(job_id: UUID, body: JobInput, user: User = Depends(current_user),
     return job_view(job)
 
 
-@app.get("/jobs/{job_id}/time-entries", tags=["time entries"])
+@app.get("/jobs/{job_id}/time-entries", tags=["time entries"], response_model=list[EntryOutput])
 def list_entries(job_id: UUID, user: User = Depends(current_user),
                  session: DBSession = Depends(get_session)):
     owned(session, Job, job_id, user.id)
@@ -159,7 +171,7 @@ def list_entries(job_id: UUID, user: User = Depends(current_user),
         TimeEntry.job_id == job_id, TimeEntry.user_id == user.id).order_by(TimeEntry.started_at))]
 
 
-@app.post("/jobs/{job_id}/time-entries", status_code=201, tags=["time entries"])
+@app.post("/jobs/{job_id}/time-entries", status_code=201, tags=["time entries"], response_model=EntryOutput)
 def create_entry(job_id: UUID, body: EntryInput, user: User = Depends(current_user),
                  session: DBSession = Depends(get_session)):
     owned(session, Job, job_id, user.id)
@@ -169,7 +181,7 @@ def create_entry(job_id: UUID, body: EntryInput, user: User = Depends(current_us
     return entry_view(entry)
 
 
-@app.put("/jobs/{job_id}/time-entries/{entry_id}", tags=["time entries"])
+@app.put("/jobs/{job_id}/time-entries/{entry_id}", tags=["time entries"], response_model=EntryOutput)
 def update_entry(job_id: UUID, entry_id: UUID, body: EntryInput,
                  user: User = Depends(current_user), session: DBSession = Depends(get_session)):
     entry = owned(session, TimeEntry, entry_id, user.id)
@@ -192,7 +204,7 @@ def delete_entry(job_id: UUID, entry_id: UUID, user: User = Depends(current_user
     return Response(status_code=204)
 
 
-@app.post("/exports", status_code=202, tags=["exports"])
+@app.post("/exports", status_code=202, tags=["exports"], response_model=ExportOutput)
 def create_export(body: ExportInput, user: User = Depends(current_user)):
     """Atomically accept immutable input, task IDs and outbox intents.
 
@@ -223,14 +235,14 @@ observe one PostgreSQL MVCC snapshot. No broker calls occur in this transaction.
     return result
 
 
-@app.get("/exports", tags=["exports"])
+@app.get("/exports", tags=["exports"], response_model=list[ExportOutput])
 def list_exports(user: User = Depends(current_user), session: DBSession = Depends(get_session)):
     requests = session.scalars(select(ExportRequest).where(
         ExportRequest.user_id == user.id).order_by(ExportRequest.created_at.desc()).limit(100))
     return [export_view(session, r) for r in requests]
 
 
-@app.get("/exports/{request_id}", tags=["exports"])
+@app.get("/exports/{request_id}", tags=["exports"], response_model=ExportOutput)
 def get_export(request_id: UUID, user: User = Depends(current_user),
                session: DBSession = Depends(get_session)):
     return export_view(session, owned(session, ExportRequest, request_id, user.id))

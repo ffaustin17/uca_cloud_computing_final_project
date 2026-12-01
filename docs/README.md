@@ -11,4 +11,12 @@
 
 Each of the shared backend, API, publisher, worker, and frontend must have a README and architecture/navigation document. Backend application contracts must distinguish HTTP operations from message interfaces, metrics, configuration, lifecycle, and failure behavior. API documentation must include ownership rules, examples, status codes, and generated OpenAPI where applicable.
 
-Component links and exact execution commands will be added as those components are implemented. Report all verification honestly; source/configuration availability is different from a deployed and measured system.
+## Components
+
+- Shared backend: [README](../backend/README.md), [architecture](../backend/ARCHITECTURE.md).
+- API: [README](../backend/src/timesheet_lab/api/README.md), [architecture](../backend/src/timesheet_lab/api/ARCHITECTURE.md), [HTTP API](../backend/src/timesheet_lab/api/API.md).
+- Publisher: [README](../backend/src/timesheet_lab/publisher/README.md), [architecture](../backend/src/timesheet_lab/publisher/ARCHITECTURE.md), [interfaces](../backend/src/timesheet_lab/publisher/API.md).
+- Worker: [README](../backend/src/timesheet_lab/worker/README.md), [architecture](../backend/src/timesheet_lab/worker/ARCHITECTURE.md), [interfaces](../backend/src/timesheet_lab/worker/API.md).
+- Frontend: [README](../frontend/README.md), [architecture](../frontend/ARCHITECTURE.md).
+
+Report verification honestly; source/configuration availability is different from a deployed and measured system.
