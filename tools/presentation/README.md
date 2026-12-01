@@ -1,6 +1,6 @@
 # Presentation source and saved deck
 
-The current concise presentation has **20 slides** and follows the revised question-first brief. See [its saved-deck record, routes and slide mapping](CONCISE_DECK.md). The original deck below is preserved separately as preparation material.
+The current submission presentation has **20 audience slides**: scenario, general design, implemented lab and evidence, further AWS considerations, then conclusion. See [its saved-deck record and audience sequence](CONCISE_DECK.md). The original deck below is preserved separately as preparation material.
 
 ## Original preparation deck
 

@@ -272,3 +272,6 @@ export async function finish({presentation}){
 export async function refresh({presentation,input}){
  for(const id of input.ids){const i=slides.findIndex(d=>d.id===id);if(i<0)throw Error(`Unknown slide ${id}`);const s=presentation.slides.getItem(i+1);if(s.charts.items.length||s.tables.items.length)throw Error('Preserve native data objects when repairing');for(const a of [...s.shapes.items])a.delete();const d=slides[i];text(s,d.title,64,50,1152,66,32,true,C.ink,'Title');text(s,d.subtitle,64,132,1152,64,20,false,C.muted,'Subtitle');text(s,d.sources.includes('LIVE_DEMO_RESULTS.md')?'Source: Verified live-demo rehearsals, December 1, 2026':'Source: Timesheet Lab presentation story and system guide',64,670,1080,24,10,false,C.muted,'Source');text(s,d.id,1140,668,76,24,11,false,C.muted,'Slide ID','right');notes(s,d);render(s,d);}return {repaired:input.ids};
 }
+
+// Reuse drawing primitives without regenerating the earlier deck or its presenter routes.
+export { text, rect, node, link, segment, table, rowFlow, chart };

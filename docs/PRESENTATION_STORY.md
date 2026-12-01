@@ -1,6 +1,8 @@
 # From a document request to a reliable cloud workflow
 
-This is the question-first overview for the presentation and a comparison with the shared Google AI Mode discussion. Read it before the detailed [system guide](SYSTEM_GUIDE.md). It explains the same implemented system, starting with the decisions rather than the tool names.
+This is the conceptual overview for the presentation and a comparison with the shared Google AI Mode discussion. Read it before the detailed [system guide](SYSTEM_GUIDE.md). It explains the same implemented system, starting with the decisions rather than the tool names.
+
+**Presentation order:** begin with a recognizable month-end reporting scenario and the problems of burst demand and interrupted processing. Introduce the asynchronous solution, explain its failure mechanisms, then assemble the general pipeline. Next show the actual lab, demo and evidence. Broaden only afterward into AWS storage/execution/availability/scaling and dead-letter considerations, then conclude. The question below belongs after that scenario has been established. The latest [handoff](PRESENTATION_HANDOFF.md) and [saved submission sequence](../tools/presentation/CONCISE_DECK.md) supersede earlier question-first slide openings and presenter-route slides; this document remains conceptual reference.
 
 The four shared links were accessible and read on December 1, 2026. They expose the same conversation at different points: [first link](https://share.google/aimode/LipY2qhB6p5lNsmD6), [second link](https://share.google/aimode/L7XeUgVWbwN9clg5I), [third link](https://share.google/aimode/GhCzSa6bjcxnH4zen), [fourth link](https://share.google/aimode/pQhSWDK83yyJP3mzp). Their useful organizing idea is to start with a simple document download, identify where it becomes difficult, and introduce each mechanism to solve a specific problem. The discussion is conceptual input; repository code and recorded experiments determine claims about this prototype.
 
