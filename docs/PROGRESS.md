@@ -76,3 +76,13 @@ After quitting Docker Desktop, host available RAM increased to 7.67 GiB; a small
 Guest /etc/os-release reports PRETTY_NAME Ubuntu 26.04.1 LTS and resolute, but VERSION_ID visibly remains 25.04; verify this inconsistency before any OS upgrade or repository changes. Apt package candidates came from resolute. VBoxControl was initially unavailable and no VBoxClient process was found; session type was Wayland. User installed virtualbox-guest-utils and virtualbox-guest-x11 7.2.6-dfsg-4 via apt and logged out/in; installation completed, but shared clipboard still did not work.
 
 User explicitly chose to stop clipboard troubleshooting and proceed with visual computer-use checks. Do not resume that detour unless requested. User runs guest commands manually; assistant reads visible output. Next: read-only node/version, all-namespace pod and resource inventory, then choose an isolated project deployment plan that preserves classroom workloads. No Kubernetes resources have been changed yet.
+
+## Existing K3s inventory - 2026-11-30
+
+Visual guest inventory confirmed node cloud-vm Ready/control-plane, K3s v1.37.2+k3s1 (f6973cb8), Go go1.26.10, internal NAT address 10.0.2.15. Current all-namespace pods are K3s system components; helm installer jobs are Completed and active system pods are ready. This is not a full audit of non-Kubernetes applications or inactive lab manifests.
+
+No Kubernetes PVCs are present. Listed services: default/kubernetes (443), kube-system/kube-dns, metrics-server, and Traefik LoadBalancer at 10.0.2.15 with 80:31112/TCP and 443:31496/TCP. Guest free -h showed about 3.3 GiB total, 1.7 GiB used, 1.5 GiB available, no swap. Previously observed root disk has about 8.8 GiB available.
+
+KEDA 2.21's published tested range is Kubernetes 1.34-1.36 (https://keda.sh/docs/2.21/operate/cluster/). This existing 1.37 cluster is outside that tested range; do not describe it as vendor-tested compatibility. Version 2.22 documentation is currently unreleased. Preserve the installed K3s; core fixed-worker/recovery deployment can proceed independently, but automatic-scaling installation requires deliberate compatibility validation or a separately chosen matching cluster. No downgrade or cluster reinstall is authorized by this inventory.
+
+Next guided action: user normally shuts down Ubuntu, then take an offline pre-project snapshot before private-network/CPU configuration changes. Snapshot has not been taken yet. No Kubernetes resources have been changed. VirtualBox display scale was set to 150% to make terminal output legible; clipboard troubleshooting remains abandoned.
