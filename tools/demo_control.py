@@ -109,7 +109,10 @@ def main():
     for name in ("SIGTERM", "SIGHUP"):
         signal.signal(getattr(signal, name), interrupt)
     if args.action == "serve":
-        serve()
+        try:
+            serve()
+        except KeyboardInterrupt:
+            print("Browser forwarding closed.", flush=True)
     elif args.action == "reset":
         with acquire_demo_lock():
             if not restore_baseline(command):

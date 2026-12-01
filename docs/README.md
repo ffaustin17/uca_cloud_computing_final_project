@@ -5,6 +5,7 @@
 - [PROJECT_SPEC.md](PROJECT_SPEC.md): static scope, functional semantics, cloud mechanisms, evaluation requirements.
 - [PROGRESS.md](PROGRESS.md): living milestone status, checks, limitations, handoff instructions.
 - [LIVE_DEMO.md](LIVE_DEMO.md): current laptop/EC2 presentation instructions, repeatable helpers, timing and fallback.
+- [LIVE_DEMO_RESULTS.md](LIVE_DEMO_RESULTS.md): measured repeated rehearsals, workload disclosure and evidence references.
 - [ARCHITECTURE.md](ARCHITECTURE.md): logical/physical design and failure boundaries.
 - Root [AGENTS.md](../AGENTS.md): repository working agreement.
 

@@ -7,7 +7,7 @@ test('separate operations, selected jobs, empty output, and consolidated output'
   await page.getByLabel('Username').fill(username)
   await page.getByLabel('Email').fill(`${username}@example.com`)
   await page.getByLabel('Password').fill('browser-demo-password')
-  await page.getByLabel('Timezone').fill('UTC')
+  await page.getByLabel('Timezone').fill(process.env.LAB_BROWSER_TIMEZONE || 'UTC')
   await page.getByRole('button', { name: /Create account/ }).click()
   await expect(page.getByRole('heading', { name: 'Your jobs' })).toBeVisible()
   for (const name of ['Acme Corporation', 'Burger King', 'Empty Studio']) {
@@ -38,6 +38,7 @@ test('separate operations, selected jobs, empty output, and consolidated output'
   await page.getByRole('button', { name: /Download/ }).first().click()
   const download = await downloadEvent
   expect(download.suggestedFilename()).toMatch(/\.csv$/)
+  await download.saveAs('../artifacts/browser/demo-timesheet.csv')
   await page.getByRole('radio', { name: /Consolidated timesheet/ }).check()
   await page.getByRole('button', { name: /Generate timesheets/ }).click()
   await expect(page.getByRole('button', { name: /Download/ })).toHaveCount(3, { timeout: 20000 })

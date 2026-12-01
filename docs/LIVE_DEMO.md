@@ -4,6 +4,8 @@ Use this laptop and its existing private SSH key. The application runs on the tw
 
 This demonstrates **reliability and elasticity in event-driven document generation**, using timesheets. The central story is API acceptance -> immutable snapshot and transactional outbox -> RabbitMQ -> independently scalable workers -> atomic result persistence -> manual ACK. It is at-least-once delivery with idempotent persistence. Two workers are two pods on the same compute VM; this lab has one database, broker and control plane, without node-loss high availability.
 
+The [verified rehearsal results](LIVE_DEMO_RESULTS.md) contain three passing runs per scenario/mode and the actual fixed-worker comparison table to show during the presentation. The lab is left stopped after verification, as requested; start both nodes before using the browser or helpers.
+
 ## Schedule for December 1, 2026, Conway, Arkansas
 
 Conway uses America/Chicago (Central Standard Time today). The presentation starts between **10:50 a.m. and 12:05 p.m.** and lasts approximately 10–15 minutes.
@@ -17,7 +19,7 @@ The timer uses `OnBootSec=2h`: restarting the timer service does **not** grant a
 
 ## 1. Start the existing lab
 
-In the AWS Management Console, select **us-east-2 (Ohio)**, open **EC2 > Instances**, and identify exactly these two instances:
+In the [AWS EC2 console](https://us-east-2.console.aws.amazon.com/ec2/home?region=us-east-2#Instances:), select **us-east-2 (Ohio)**, open **Instances**, and identify exactly these two instances:
 
 | Role | Instance ID |
 | --- | --- |
@@ -80,9 +82,19 @@ Sign in to Grafana as `admin`, paste the clipboard password, then clear the clip
 
 If Serve reports an occupied port, close the older Serve session with Ctrl+C and retry. Do not run two Serve sessions. If a connection drops, restore network/allowlist, rerun Status, then reconnect Serve. Browser access depends on this laptop's tunnel; these URLs are not public links.
 
+For an optional placement/control-plane view, open a third PowerShell terminal, run `.\tools\demo.ps1 -Action Shell`, then use these read-only commands on the infrastructure node:
+
+```sh
+sudo /usr/local/bin/k3s kubectl get nodes -o wide
+sudo /usr/local/bin/k3s kubectl -n timesheet-lab get pods -o wide
+sudo /usr/local/bin/k3s kubectl -n timesheet-lab get deployment worker --watch
+```
+
+Show that worker pods run on compute and other services run on infrastructure. Ctrl+C ends the watch; `exit` leaves SSH. This operator shell is separate from the application's JWT permissions.
+
 ## 4. Present the application workflow (about three minutes)
 
-1. In the application, select **Create an account**. Use a unique username such as `presentation-dec1-a`, a syntactically valid email and a password you can re-enter. Use timezone **UTC** for this example. Signup signs you in. Keep credentials out of projected terminals.
+1. In the application, select **Create an account**. Use a unique username such as `presentation-dec1-a`, a syntactically valid email and a password you can re-enter. Use timezone **America/Chicago** to match this laptop in Conway. Signup signs you in. Entry forms use the browser's timezone (shown above the fields); report calendar boundaries use the account's timezone. Keep credentials out of projected terminals.
 2. In **Jobs**, add `Acme Corporation`, `Burger King` and `Empty Studio`. A job means employment/work relationship, not a queued processing task.
 3. Open **Time entries**, choose Acme, select **Add time**, enter November 2, 2026, 09:00–17:00, and save. Confirm **8.00 h**. Leave Empty Studio empty.
 4. Open **Timesheets**. Choose From `2026-11-01`, Through `2026-11-30`. Select Acme and Empty Studio, leaving Burger King unselected.
@@ -123,6 +135,8 @@ For a 10–15 minute presentation, show the saved repeated comparison table and 
 
 Same forty tasks and synthetic delay. Watch ready queue messages, unacknowledged messages and worker replicas in Grafana. Expect **one -> two -> one worker pods**, with all forty downloaded artifacts checksum-checked. The downscale stabilization intentionally adds waiting after the work finishes; use that interval to explain the controller. Allow roughly 2–3 minutes. The compute VM count remains one throughout.
 
+The configured RabbitMQ HTTP scaler includes ready and unacknowledged messages, targets **five outstanding messages per worker**, and bounds capacity to one–two pods. Scale-up has no stabilization window; scale-down has a **60-second stabilization window**. Consumer prefetch is one. These settings explain the observed backlog, delayed scale-out and waiting period before scale-in.
+
 The helper removes its ScaledObject/HPA and delay, restores one worker and waits for readiness before reporting success. Kubernetes and image builds are not needed between repetitions.
 
 ## 6. Repeat rehearsals and verify the baseline
@@ -140,6 +154,8 @@ You can run Recovery, FixedOne, FixedTwo and Scaling repeatedly in any sequence,
 Ctrl+C/interruption requests best-effort cleanup. A forced process kill, lost operator host or EC2 shutdown can interrupt it; reconnect, Reset, then Status rather than assuming cleanup completed. Keep both node deadlines comfortably outside the entire rehearsal. Successful repeated runs leave zero unfinished tasks/outbox intents and retain all completed results. Data accumulates intentionally; this small lab's rehearsals do not reset the application database.
 
 Evidence is stored on infrastructure under `/home/ubuntu/ec2-evidence/rehearsals/<type>-<UTC>-<unique>/`. Export downloads all EC2 evidence into this laptop's ignored `artifacts/demo/evidence-*.tar.gz` and compares its SHA-256 against the remote archive. Keep this local copy and the browser screenshots as a network-outage fallback. Prometheus has limited ephemeral retention; export before shutting down. Summaries/raw samples are preferable to claiming an unobserved live result.
+
+A ready-to-copy offline backup is saved on this laptop at `artifacts/demo/presentation-backup-20261201.zip`: this guide, the measured comparison table, rehearsal summaries, desktop/mobile screenshots and an actual sample CSV. It contains no SSH private key. You can open these files without starting AWS; offline evidence should be identified as recorded evidence during the talk.
 
 ## 7. Suggested 10–15 minute presentation order
 
