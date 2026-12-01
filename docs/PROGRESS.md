@@ -94,3 +94,13 @@ User normally shut down the VM and created snapshot **Before Final Cloud Project
 Read-only host inventory found existing VirtualBox Host-Only Ethernet Adapter at 192.168.56.1/24, link Up. Its VirtualBox DHCP server is enabled at 192.168.56.100 with pool 192.168.56.101-254. The host adapter's own DHCP flag is Disabled because its .1 address is static; this does not mean the VirtualBox DHCP server is disabled.
 
 Next user-guided step: leave Adapter 1 as NAT; enable Adapter 2 as Host-only Adapter attached to VirtualBox Host-Only Ethernet Adapter, Cable Connected. This attachment has NOT yet been confirmed. Keep VM powered off until settings are verified. Stable guest/private node addresses and K3s interface selection will be configured later.
+
+## Private interface configured and reachable - 2026-11-30
+
+User enabled Adapter 2 as Host-only Adapter on VirtualBox Host-Only Ethernet Adapter, with cable connected; Adapter 1 remains NAT. Saved configuration and UI were verified. Manager briefly reported Aborted with no established cause (last log ended PoweredOff); a user startup attempt then succeeded normally. No rollback or reinstall occurred.
+
+Guest interface mapping: enp0s3 = NAT 10.0.2.15/24; enp0s8 = host-only. Initial DHCP address was 192.168.56.101, reachable from Windows. Its NetworkManager profile is **Wired connection 1** (not Wired connection 2). User persistently modified this profile to manual IPv4 192.168.56.10/24, empty gateway/DNS, ipv4.never-default yes, and activated it. Visual inspection verified .10 and the NAT default route via 10.0.2.2/enp0s3; Windows ping to .10 succeeded (0-1 ms).
+
+K3s node/advertise/Flannel interface selection has NOT yet been changed; do not assume Kubernetes is already using the private underlay. Current node registration previously showed NAT .15. Before joining another VM, explicitly inspect and configure that boundary while preserving existing config/secrets.
+
+TCP 22 on the initial DHCP address was not accepting connections during a host check; SSH installation/service/firewall state is not established. Next guided step is read-only `systemctl status ssh --no-pager` inside Ubuntu, then prepare private SSH/SCP for repository/image transfer as needed. Continue user-operated guest commands with visual verification.
