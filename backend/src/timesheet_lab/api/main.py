@@ -48,8 +48,12 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="Timesheet Lab API", version="0.1.0", lifespan=lifespan,
-              description="User-owned jobs, time entries and reliable asynchronous CSV exports.")
+app = FastAPI(
+    title="Timesheet Lab API",
+    version="0.1.0",
+    lifespan=lifespan,
+    description="User-owned jobs, time entries and reliable asynchronous CSV exports.",
+)
 
 
 def owned(session, model, resource_id, user_id):
@@ -61,7 +65,10 @@ def owned(session, model, resource_id, user_id):
 
 
 def job_view(job):
-    return {k: getattr(job, k) for k in ("id", "name", "position", "start_date", "description", "archived")}
+    return {
+        k: getattr(job, k)
+        for k in ("id", "name", "position", "start_date", "description", "archived")
+    }
 
 
 def entry_view(entry):
@@ -69,25 +76,53 @@ def entry_view(entry):
 
 
 def export_view(session, request):
-    tasks = list(session.scalars(select(ExportTask).where(
-        ExportTask.request_id == request.id).order_by(ExportTask.created_at, ExportTask.id)))
+    tasks = list(
+        session.scalars(
+            select(ExportTask)
+            .where(ExportTask.request_id == request.id)
+            .order_by(ExportTask.created_at, ExportTask.id)
+        )
+    )
     completed = sum(t.status == "completed" for t in tasks)
     failed = sum(t.status == "failed" for t in tasks)
-    status = ("completed" if completed == len(tasks) else
-              "failed" if completed + failed == len(tasks) else "processing")
-    results = {r.task_id: r for r in session.scalars(select(ExportResult).where(
-        ExportResult.task_id.in_([t.id for t in tasks])))}
-    return {"id": request.id, "created_at": request.created_at, "output_mode": request.mode,
-            "start_date": request.snapshot["start_date"], "end_date": request.snapshot["end_date"],
-            "jobs": request.snapshot["jobs"], "status": status,
-            "completed": completed, "total": len(tasks),
-            "tasks": [{"id": t.id, "job_id": t.job_id, "status": t.status,
-                       "attempts": t.attempts, "completed_at": t.completed_at,
-                       "error": t.last_error,
-                       "filename": results[t.id].filename if t.id in results else None,
-                       "row_count": results[t.id].row_count if t.id in results else None,
-                       "checksum": results[t.id].checksum if t.id in results else None}
-                      for t in tasks]}
+    status = (
+        "completed"
+        if completed == len(tasks)
+        else "failed"
+        if completed + failed == len(tasks)
+        else "processing"
+    )
+    results = {
+        r.task_id: r
+        for r in session.scalars(
+            select(ExportResult).where(ExportResult.task_id.in_([t.id for t in tasks]))
+        )
+    }
+    return {
+        "id": request.id,
+        "created_at": request.created_at,
+        "output_mode": request.mode,
+        "start_date": request.snapshot["start_date"],
+        "end_date": request.snapshot["end_date"],
+        "jobs": request.snapshot["jobs"],
+        "status": status,
+        "completed": completed,
+        "total": len(tasks),
+        "tasks": [
+            {
+                "id": t.id,
+                "job_id": t.job_id,
+                "status": t.status,
+                "attempts": t.attempts,
+                "completed_at": t.completed_at,
+                "error": t.last_error,
+                "filename": results[t.id].filename if t.id in results else None,
+                "row_count": results[t.id].row_count if t.id in results else None,
+                "checksum": results[t.id].checksum if t.id in results else None,
+            }
+            for t in tasks
+        ],
+    }
 
 
 @app.get("/health/live", tags=["operations"])
@@ -113,15 +148,24 @@ def metrics():
 
 @app.post("/auth/signup", status_code=201, tags=["authentication"], response_model=SignupOutput)
 def signup(body: Signup, session: DBSession = Depends(get_session)):
-    user = User(username=body.username.lower(), email=str(body.email),
-                password_hash=passwords.hash(body.password), timezone=body.timezone)
+    user = User(
+        username=body.username.lower(),
+        email=str(body.email),
+        password_hash=passwords.hash(body.password),
+        timezone=body.timezone,
+    )
     session.add(user)
     try:
         session.commit()
     except IntegrityError as exc:
         session.rollback()
         raise HTTPException(409, "Username already exists") from exc
-    return {"id": user.id, "username": user.username, "email": user.email, "timezone": user.timezone}
+    return {
+        "id": user.id,
+        "username": user.username,
+        "email": user.email,
+        "timezone": user.timezone,
+    }
 
 
 @app.post("/auth/login", tags=["authentication"], response_model=TokenOutput)
@@ -129,8 +173,11 @@ def login(body: Login, session: DBSession = Depends(get_session)):
     user = session.scalar(select(User).where(User.username == body.username.lower()))
     if user is None or not verify_password(user.password_hash, body.password):
         raise HTTPException(401, "Incorrect username or password")
-    return {"access_token": issue_token(user), "token_type": "bearer",
-            "expires_in": settings.token_minutes * 60}
+    return {
+        "access_token": issue_token(user),
+        "token_type": "bearer",
+        "expires_in": settings.token_minutes * 60,
+    }
 
 
 @app.get("/auth/me", tags=["authentication"], response_model=UserOutput)
@@ -140,13 +187,18 @@ def me(user: User = Depends(current_user)):
 
 @app.get("/jobs", tags=["jobs"], response_model=list[JobOutput])
 def list_jobs(user: User = Depends(current_user), session: DBSession = Depends(get_session)):
-    return [job_view(j) for j in session.scalars(select(Job).where(
-        Job.user_id == user.id).order_by(Job.name, Job.id))]
+    return [
+        job_view(j)
+        for j in session.scalars(
+            select(Job).where(Job.user_id == user.id).order_by(Job.name, Job.id)
+        )
+    ]
 
 
 @app.post("/jobs", status_code=201, tags=["jobs"], response_model=JobOutput)
-def create_job(body: JobInput, user: User = Depends(current_user),
-               session: DBSession = Depends(get_session)):
+def create_job(
+    body: JobInput, user: User = Depends(current_user), session: DBSession = Depends(get_session)
+):
     job = Job(user_id=user.id, **body.model_dump())
     session.add(job)
     session.commit()
@@ -154,8 +206,12 @@ def create_job(body: JobInput, user: User = Depends(current_user),
 
 
 @app.put("/jobs/{job_id}", tags=["jobs"], response_model=JobOutput)
-def update_job(job_id: UUID, body: JobInput, user: User = Depends(current_user),
-               session: DBSession = Depends(get_session)):
+def update_job(
+    job_id: UUID,
+    body: JobInput,
+    user: User = Depends(current_user),
+    session: DBSession = Depends(get_session),
+):
     job = owned(session, Job, job_id, user.id)
     for key, value in body.model_dump().items():
         setattr(job, key, value)
@@ -164,16 +220,32 @@ def update_job(job_id: UUID, body: JobInput, user: User = Depends(current_user),
 
 
 @app.get("/jobs/{job_id}/time-entries", tags=["time entries"], response_model=list[EntryOutput])
-def list_entries(job_id: UUID, user: User = Depends(current_user),
-                 session: DBSession = Depends(get_session)):
+def list_entries(
+    job_id: UUID, user: User = Depends(current_user), session: DBSession = Depends(get_session)
+):
     owned(session, Job, job_id, user.id)
-    return [entry_view(e) for e in session.scalars(select(TimeEntry).where(
-        TimeEntry.job_id == job_id, TimeEntry.user_id == user.id).order_by(TimeEntry.started_at))]
+    return [
+        entry_view(e)
+        for e in session.scalars(
+            select(TimeEntry)
+            .where(TimeEntry.job_id == job_id, TimeEntry.user_id == user.id)
+            .order_by(TimeEntry.started_at)
+        )
+    ]
 
 
-@app.post("/jobs/{job_id}/time-entries", status_code=201, tags=["time entries"], response_model=EntryOutput)
-def create_entry(job_id: UUID, body: EntryInput, user: User = Depends(current_user),
-                 session: DBSession = Depends(get_session)):
+@app.post(
+    "/jobs/{job_id}/time-entries",
+    status_code=201,
+    tags=["time entries"],
+    response_model=EntryOutput,
+)
+def create_entry(
+    job_id: UUID,
+    body: EntryInput,
+    user: User = Depends(current_user),
+    session: DBSession = Depends(get_session),
+):
     owned(session, Job, job_id, user.id)
     entry = TimeEntry(job_id=job_id, user_id=user.id, **body.model_dump())
     session.add(entry)
@@ -181,9 +253,16 @@ def create_entry(job_id: UUID, body: EntryInput, user: User = Depends(current_us
     return entry_view(entry)
 
 
-@app.put("/jobs/{job_id}/time-entries/{entry_id}", tags=["time entries"], response_model=EntryOutput)
-def update_entry(job_id: UUID, entry_id: UUID, body: EntryInput,
-                 user: User = Depends(current_user), session: DBSession = Depends(get_session)):
+@app.put(
+    "/jobs/{job_id}/time-entries/{entry_id}", tags=["time entries"], response_model=EntryOutput
+)
+def update_entry(
+    job_id: UUID,
+    entry_id: UUID,
+    body: EntryInput,
+    user: User = Depends(current_user),
+    session: DBSession = Depends(get_session),
+):
     entry = owned(session, TimeEntry, entry_id, user.id)
     if entry.job_id != job_id:
         raise HTTPException(404, "Resource not found")
@@ -194,8 +273,12 @@ def update_entry(job_id: UUID, entry_id: UUID, body: EntryInput,
 
 
 @app.delete("/jobs/{job_id}/time-entries/{entry_id}", status_code=204, tags=["time entries"])
-def delete_entry(job_id: UUID, entry_id: UUID, user: User = Depends(current_user),
-                 session: DBSession = Depends(get_session)):
+def delete_entry(
+    job_id: UUID,
+    entry_id: UUID,
+    user: User = Depends(current_user),
+    session: DBSession = Depends(get_session),
+):
     entry = owned(session, TimeEntry, entry_id, user.id)
     if entry.job_id != job_id:
         raise HTTPException(404, "Resource not found")
@@ -208,9 +291,9 @@ def delete_entry(job_id: UUID, entry_id: UUID, user: User = Depends(current_user
 def create_export(body: ExportInput, user: User = Depends(current_user)):
     """Atomically accept immutable input, task IDs and outbox intents.
 
-Authentication's session may already have read live data. Use a separate connection
-whose isolation level is set before its first statement so all snapshot queries
-observe one PostgreSQL MVCC snapshot. No broker calls occur in this transaction.
+    Authentication's session may already have read live data. Use a separate connection
+    whose isolation level is set before its first statement so all snapshot queries
+    observe one PostgreSQL MVCC snapshot. No broker calls occur in this transaction.
     """
     with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection:
         with Session(bind=connection) as session:
@@ -237,20 +320,29 @@ observe one PostgreSQL MVCC snapshot. No broker calls occur in this transaction.
 
 @app.get("/exports", tags=["exports"], response_model=list[ExportOutput])
 def list_exports(user: User = Depends(current_user), session: DBSession = Depends(get_session)):
-    requests = session.scalars(select(ExportRequest).where(
-        ExportRequest.user_id == user.id).order_by(ExportRequest.created_at.desc()).limit(100))
+    requests = session.scalars(
+        select(ExportRequest)
+        .where(ExportRequest.user_id == user.id)
+        .order_by(ExportRequest.created_at.desc())
+        .limit(100)
+    )
     return [export_view(session, r) for r in requests]
 
 
 @app.get("/exports/{request_id}", tags=["exports"], response_model=ExportOutput)
-def get_export(request_id: UUID, user: User = Depends(current_user),
-               session: DBSession = Depends(get_session)):
+def get_export(
+    request_id: UUID, user: User = Depends(current_user), session: DBSession = Depends(get_session)
+):
     return export_view(session, owned(session, ExportRequest, request_id, user.id))
 
 
 @app.get("/exports/{request_id}/files/{task_id}", tags=["exports"])
-def download(request_id: UUID, task_id: UUID, user: User = Depends(current_user),
-             session: DBSession = Depends(get_session)):
+def download(
+    request_id: UUID,
+    task_id: UUID,
+    user: User = Depends(current_user),
+    session: DBSession = Depends(get_session),
+):
     owned(session, ExportRequest, request_id, user.id)
     task = session.get(ExportTask, task_id)
     if task is None or task.request_id != request_id:
@@ -258,9 +350,14 @@ def download(request_id: UUID, task_id: UUID, user: User = Depends(current_user)
     result = session.get(ExportResult, task_id)
     if result is None:
         raise HTTPException(409, "Result is not available yet")
-    return Response(result.content, media_type="text/csv; charset=utf-8",
-                    headers={"Content-Disposition": f'attachment; filename="{result.filename}"',
-                             "X-Content-SHA256": result.checksum})
+    return Response(
+        result.content,
+        media_type="text/csv; charset=utf-8",
+        headers={
+            "Content-Disposition": f'attachment; filename="{result.filename}"',
+            "X-Content-SHA256": result.checksum,
+        },
+    )
 
 
 def run():

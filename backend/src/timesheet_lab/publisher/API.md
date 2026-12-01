@@ -20,4 +20,6 @@ Select unpublished rows whose `next_attempt_at <= now`, oldest first, one lock a
 
 Environment: DATABASE_URL, AMQP_URL, EXPORT_QUEUE. TCP 9001 serves `/metrics` using prometheus-client. `lab_outbox_pending` is refreshed each loop; during DB failure it is stale, not proof of zero backlog. `lab_operations_total{role="publisher",outcome="published|retry"}` counts process-local events. Structured events: task_published, publisher_unavailable. Process restart resets counters; use counter-rate functions and durable DB timestamps appropriately.
 
+Additional DB-derived gauges: `lab_outbox_oldest_seconds` and `lab_tasks{status}` (pending/processing/completed/failed). They are refreshed by the publisher even while RabbitMQ is down, but remain stale if PostgreSQL is unavailable. These counts are global to the application database; scope run-specific evidence separately.
+
 SIGTERM stops after the current bounded loop operation. No HTTP liveness endpoint beyond metrics; a live metrics server does not prove successful publication. Use error logs, backlog age and broker/DB availability together.

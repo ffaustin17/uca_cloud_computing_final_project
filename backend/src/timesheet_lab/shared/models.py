@@ -84,7 +84,9 @@ class ExportRequest(Base):
 
 class ExportTask(Base):
     __tablename__ = "export_tasks"
-    __table_args__ = (CheckConstraint("status IN ('pending', 'processing', 'completed', 'failed')"),)
+    __table_args__ = (
+        CheckConstraint("status IN ('pending', 'processing', 'completed', 'failed')"),
+    )
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     request_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("export_requests.id"), index=True)
     job_id: Mapped[str | None] = mapped_column(String(36), nullable=True)

@@ -16,8 +16,15 @@ pytestmark = pytest.mark.integration
 
 
 def account(client, name):
-    response = client.post("/auth/signup", json={"username": name, "email": f"{name}@example.com",
-                                                "password": "demo-password", "timezone": "UTC"})
+    response = client.post(
+        "/auth/signup",
+        json={
+            "username": name,
+            "email": f"{name}@example.com",
+            "password": "demo-password",
+            "timezone": "UTC",
+        },
+    )
     assert response.status_code == 201, response.text
     token = client.post("/auth/login", json={"username": name, "password": "demo-password"}).json()
     return {"Authorization": f"Bearer {token['access_token']}"}
@@ -30,8 +37,16 @@ def job(client, headers, name):
 
 
 def request_export(client, headers, jobs, mode="separate"):
-    response = client.post("/exports", headers=headers, json={"job_ids": jobs,
-        "start_date": "2026-11-02", "end_date": "2026-11-02", "output_mode": mode})
+    response = client.post(
+        "/exports",
+        headers=headers,
+        json={
+            "job_ids": jobs,
+            "start_date": "2026-11-02",
+            "end_date": "2026-11-02",
+            "output_mode": mode,
+        },
+    )
     assert response.status_code == 202, response.text
     return response.json()
 
@@ -40,8 +55,11 @@ def test_ownership_is_checked_for_jobs_entries_requests_and_downloads(client):
     alice, bob = account(client, "alice"), account(client, "bob")
     a, b = job(client, alice, "Acme"), job(client, bob, "Burger King")
     assert client.get(f"/jobs/{b}/time-entries", headers=alice).status_code == 404
-    denied = client.post("/exports", headers=alice, json={"job_ids": [a, b],
-        "start_date": "2026-11-01", "end_date": "2026-11-30"})
+    denied = client.post(
+        "/exports",
+        headers=alice,
+        json={"job_ids": [a, b], "start_date": "2026-11-01", "end_date": "2026-11-30"},
+    )
     assert denied.status_code == 404
     assert client.get("/exports", headers=alice).json() == []
     export = request_export(client, alice, [a])
@@ -56,14 +74,26 @@ def test_snapshot_clips_range_survives_edits_and_preserves_empty_job(client):
 
     headers = account(client, "owner")
     a, b, c = [job(client, headers, name) for name in ["Acme", "Empty", "Not selected"]]
-    entry = client.post(f"/jobs/{a}/time-entries", headers=headers, json={
-        "started_at": "2026-11-01T23:00:00Z", "ended_at": "2026-11-02T02:00:00Z",
-        "notes": "Original"}).json()
+    entry = client.post(
+        f"/jobs/{a}/time-entries",
+        headers=headers,
+        json={
+            "started_at": "2026-11-01T23:00:00Z",
+            "ended_at": "2026-11-02T02:00:00Z",
+            "notes": "Original",
+        },
+    ).json()
     export = request_export(client, headers, [a, b])
     assert export["total"] == 2
-    client.put(f"/jobs/{a}/time-entries/{entry['id']}", headers=headers, json={
-        "started_at": "2026-11-02T10:00:00Z", "ended_at": "2026-11-02T11:00:00Z",
-        "notes": "Edited"})
+    client.put(
+        f"/jobs/{a}/time-entries/{entry['id']}",
+        headers=headers,
+        json={
+            "started_at": "2026-11-02T10:00:00Z",
+            "ended_at": "2026-11-02T11:00:00Z",
+            "notes": "Edited",
+        },
+    )
     for task in export["tasks"]:
         assert process_task(UUID(task["id"])).action == "ack"
         response = client.get(f"/exports/{export['id']}/files/{task['id']}", headers=headers)
@@ -147,7 +177,19 @@ def test_broker_publish_failure_keeps_durable_intent(client):
 def test_rejects_duplicate_job_ids_and_invalid_time_ranges(client):
     headers = account(client, "validation")
     a = job(client, headers, "Acme")
-    assert client.post("/exports", headers=headers, json={"job_ids": [a, a],
-        "start_date": "2026-11-01", "end_date": "2026-11-30"}).status_code == 422
-    assert client.post(f"/jobs/{a}/time-entries", headers=headers, json={
-        "started_at": "2026-11-02T12:00:00", "ended_at": "2026-11-02T13:00:00"}).status_code == 422
+    assert (
+        client.post(
+            "/exports",
+            headers=headers,
+            json={"job_ids": [a, a], "start_date": "2026-11-01", "end_date": "2026-11-30"},
+        ).status_code
+        == 422
+    )
+    assert (
+        client.post(
+            f"/jobs/{a}/time-entries",
+            headers=headers,
+            json={"started_at": "2026-11-02T12:00:00", "ended_at": "2026-11-02T13:00:00"},
+        ).status_code
+        == 422
+    )

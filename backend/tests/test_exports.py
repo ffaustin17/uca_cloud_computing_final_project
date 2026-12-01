@@ -13,11 +13,23 @@ def test_dst_calendar_day_is_not_assumed_to_be_24_hours():
 
 
 def test_empty_job_headers_and_subset_and_formula_escaping():
-    data = {"timezone": "UTC", "start_date": "2026-11-01", "end_date": "2026-11-30",
-            "jobs": [{"id": "a", "name": "=SUM(1)", "position": "Engineer"},
-                     {"id": "b", "name": "Empty", "position": ""}],
-            "entries": [{"job_id": "a", "start": "2026-11-02T12:00:00+00:00",
-                         "end": "2026-11-02T13:30:00+00:00", "notes": "@formula"}]}
+    data = {
+        "timezone": "UTC",
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-30",
+        "jobs": [
+            {"id": "a", "name": "=SUM(1)", "position": "Engineer"},
+            {"id": "b", "name": "Empty", "position": ""},
+        ],
+        "entries": [
+            {
+                "job_id": "a",
+                "start": "2026-11-02T12:00:00+00:00",
+                "end": "2026-11-02T13:30:00+00:00",
+                "notes": "@formula",
+            }
+        ],
+    }
     empty, _, count, _ = render_csv(data, "b")
     assert count == 0 and len(list(csv.reader(io.StringIO(empty.decode())))) == 1
     content, _, count, checksum = render_csv(data, None)

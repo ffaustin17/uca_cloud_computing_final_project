@@ -18,32 +18,47 @@ from sqlalchemy import func, select
 from timesheet_lab.shared.broker import connect, topology
 from timesheet_lab.shared.config import settings
 from timesheet_lab.shared.db import Session
-from timesheet_lab.shared.models import OutboxMessage, now
-from timesheet_lab.shared.observability import backlog, configure_logging, event, operations
+from timesheet_lab.shared.models import ExportTask, OutboxMessage, now
+from timesheet_lab.shared.observability import (
+    backlog,
+    configure_logging,
+    event,
+    operations,
+    outbox_age,
+    task_states,
+)
 
 
 def publish_batch(channel, batch_size=100) -> int:
     """Send bounded work, holding each outbox row lock through confirmation.
 
-SKIP LOCKED makes accidental additional publisher replicas cooperate. Retry delay
-is persisted so restarting the publisher cannot reset a hot retry loop. Broker
-errors retain the intent; rows are never deleted to hide an unsuccessful publish.
+    SKIP LOCKED makes accidental additional publisher replicas cooperate. Retry delay
+    is persisted so restarting the publisher cannot reset a hot retry loop. Broker
+    errors retain the intent; rows are never deleted to hide an unsuccessful publish.
     """
     sent = 0
     for _ in range(batch_size):
         with Session() as session:
-            row = session.scalar(select(OutboxMessage).where(
-                OutboxMessage.published_at.is_(None), OutboxMessage.next_attempt_at <= now()
-            ).order_by(OutboxMessage.created_at).with_for_update(skip_locked=True).limit(1))
+            row = session.scalar(
+                select(OutboxMessage)
+                .where(OutboxMessage.published_at.is_(None), OutboxMessage.next_attempt_at <= now())
+                .order_by(OutboxMessage.created_at)
+                .with_for_update(skip_locked=True)
+                .limit(1)
+            )
             if row is None:
                 break
             row.attempts += 1
             try:
                 channel.basic_publish(
-                    exchange="", routing_key=settings.queue,
+                    exchange="",
+                    routing_key=settings.queue,
                     body=json.dumps({"version": 1, "task_id": str(row.task_id)}).encode(),
-                    properties=pika.BasicProperties(delivery_mode=2, content_type="application/json",
-                                                    message_id=str(row.task_id)),
+                    properties=pika.BasicProperties(
+                        delivery_mode=2,
+                        content_type="application/json",
+                        message_id=str(row.task_id),
+                    ),
                     mandatory=True,
                 )
             except Exception as exc:
@@ -79,8 +94,26 @@ def run():
         connection = None
         try:
             with Session() as session:
-                backlog.set(session.scalar(select(func.count()).select_from(OutboxMessage).where(
-                    OutboxMessage.published_at.is_(None))))
+                backlog.set(
+                    session.scalar(
+                        select(func.count())
+                        .select_from(OutboxMessage)
+                        .where(OutboxMessage.published_at.is_(None))
+                    )
+                )
+                oldest = session.scalar(
+                    select(func.min(OutboxMessage.created_at)).where(
+                        OutboxMessage.published_at.is_(None)
+                    )
+                )
+                outbox_age.set((now() - oldest).total_seconds() if oldest else 0)
+                counts = dict(
+                    session.execute(
+                        select(ExportTask.status, func.count()).group_by(ExportTask.status)
+                    ).all()
+                )
+                for status in ("pending", "processing", "completed", "failed"):
+                    task_states.labels(status).set(counts.get(status, 0))
             connection = connect()
             channel = connection.channel()
             topology(channel)

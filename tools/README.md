@@ -1,0 +1,44 @@
+# Operator tools
+
+Run from repository root using the backend virtual environment (`backend/.venv/Scripts/python.exe` on Windows, `backend/.venv/bin/python` on Linux). Export DATABASE_URL to the application database and configure private API/broker forwarding as needed. These tools are not end-user HTTP endpoints.
+
+```sh
+# Entry point installed by uv sync in backend/:
+timesheet-scenarios seed
+timesheet-scenarios burst --requests 20 --label fixed-1
+python tools/labctl.py --target compose scale 2
+timesheet-scenarios burst --requests 20 --label fixed-2
+```
+
+Use the full path to the entry point or activate the backend environment. `LAB_PASSWORD` supplies the demo account password; default is a disposable local-only demo password. No credentials/tokens are saved in evidence. Seed reuses named jobs and only populates an empty job; it intentionally retains one job without entries. Use an isolated account/database for reproducible experiments.
+
+## Explicit failures
+
+```sh
+python tools/labctl.py --target compose broker-outage --seconds 20
+# In another terminal while broker is down:
+timesheet-scenarios burst --requests 10 --label broker-outage
+
+# Pause consumers first, accept an export through the API, then arm its TASK id:
+python tools/labctl.py --target compose scale 0
+python tools/labctl.py arm-crash TASK_UUID
+python tools/labctl.py --target compose scale 1
+```
+
+The armed worker commits output, clears the one-shot flag, exits 86 before ACK, and restarts under Compose/Kubernetes policy. Inspect logs and restart count, and verify the saved checksum/row count. Changing target to `kubernetes` operates only in namespace timesheet-lab. Manual scaling refuses to compete with an existing ScaledObject; remove/pause autoscaling deliberately first. Broker outage restoration happens in finally, but a killed operator host still requires inspection/recovery.
+
+`python tools/verify_recovery.py` automates a functional Docker check: pause workers, accept and arm one export, verify actual exit/restart/redelivery and one correct artifact, stop RabbitMQ, accept three requests, verify pending outbox and API readiness, restart broker and verify completion. It saves `artifacts/recovery/` and restores broker/one worker in finally. Run seed first and avoid overlapping experiments; this is a correctness check, not a performance comparison.
+
+## Evidence
+
+Each burst saves a unique folder under ignored `artifacts/runs/`: config, accepted request IDs/admission timing, JSONL queue/outbox/task samples, and a summary with per-task checksum validation. Downloaded bytes are compared with deterministic rendering of the accepted DB snapshot. Global queue measurements assume no overlapping experiments. Run-scoped DB counts remain scoped to accepted IDs.
+
+Completion time uses the latest successful task timestamp minus the client workload start; synchronize clocks before multi-VM evaluation. `terminal_observed_seconds` records sampling observation separately. Throughput counts unique tasks, not requests/attempts. `p95_latency_seconds` uses nearest-rank request-acceptance-to-task-completion latency. A failed/timeout run retains partial evidence and exits unsuccessfully.
+
+Use a common `--observe-seconds 180` (or a calibrated longer window) for resource comparisons, with `--timeout` larger. The workload CLI is one producer; inspect admission timings to ensure it is faster than workers. It samples during admission, adding overhead; quantify this and increase offered concurrency in a future iteration if producer-limited.
+
+```sh
+python tools/capture_metrics.py --start 2026-11-30T18:00:00Z --end 2026-11-30T18:03:00Z --output artifacts/runs/RUN/metrics
+```
+
+The metrics exporter saves raw Prometheus queries/responses for CPU, memory, desired/ready workers, queue depth and outbox. Missing series remain missing; do not turn them into zero. Integrate CPU cores and replica counts over the same window only after checking sample coverage. Logs and `artifacts/operator-events.jsonl` supply failure markers. CPU-/worker-seconds are resource proxies, not cloud charges.

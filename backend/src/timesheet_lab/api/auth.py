@@ -19,10 +19,17 @@ bearer = HTTPBearer(auto_error=False)
 
 
 def issue_token(user: User) -> str:
-    return jwt.encode({"sub": str(user.id), "iat": now(),
-                       "exp": now() + timedelta(minutes=settings.token_minutes),
-                       "iss": "timesheet-lab", "aud": "timesheet-api"},
-                      settings.jwt_secret, algorithm="HS256")
+    return jwt.encode(
+        {
+            "sub": str(user.id),
+            "iat": now(),
+            "exp": now() + timedelta(minutes=settings.token_minutes),
+            "iss": "timesheet-lab",
+            "aud": "timesheet-api",
+        },
+        settings.jwt_secret,
+        algorithm="HS256",
+    )
 
 
 def verify_password(encoded: str, value: str) -> bool:
@@ -32,18 +39,26 @@ def verify_password(encoded: str, value: str) -> bool:
         return False
 
 
-def current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
-                 session: DBSession = Depends(get_session)) -> User:
+def current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
+    session: DBSession = Depends(get_session),
+) -> User:
     try:
         if credentials is None:
             raise ValueError("Missing token")
-        data = jwt.decode(credentials.credentials, settings.jwt_secret, algorithms=["HS256"],
-                          issuer="timesheet-lab", audience="timesheet-api",
-                          options={"require": ["sub", "exp", "iat"]})
+        data = jwt.decode(
+            credentials.credentials,
+            settings.jwt_secret,
+            algorithms=["HS256"],
+            issuer="timesheet-lab",
+            audience="timesheet-api",
+            options={"require": ["sub", "exp", "iat"]},
+        )
         user = session.get(User, UUID(data["sub"]))
         if user is None:
             raise ValueError("Unknown user")
         return user
     except (jwt.PyJWTError, ValueError) as exc:
-        raise HTTPException(401, "Invalid or expired credentials",
-                            headers={"WWW-Authenticate": "Bearer"}) from exc
+        raise HTTPException(
+            401, "Invalid or expired credentials", headers={"WWW-Authenticate": "Bearer"}
+        ) from exc

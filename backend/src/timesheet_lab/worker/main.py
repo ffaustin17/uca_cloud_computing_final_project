@@ -23,7 +23,13 @@ from timesheet_lab.shared.config import settings
 from timesheet_lab.shared.db import Session
 from timesheet_lab.shared.exports import render_csv
 from timesheet_lab.shared.models import ExportRequest, ExportResult, ExportTask, now
-from timesheet_lab.shared.observability import configure_logging, event, operations, processing
+from timesheet_lab.shared.observability import (
+    configure_logging,
+    event,
+    export_latency,
+    operations,
+    processing,
+)
 
 
 @dataclass
@@ -36,9 +42,9 @@ class Outcome:
 def process_task(task_id: UUID) -> Outcome:
     """Persist at most one result; serialize the final decision with a task-row lock.
 
-Generation occurs outside a row lock to avoid holding a DB transaction during CPU
-work. Concurrent duplicates may compute twice, but their final commits serialize.
-Only the winner inserts the result. A completed result is never overwritten.
+    Generation occurs outside a row lock to avoid holding a DB transaction during CPU
+    work. Concurrent duplicates may compute twice, but their final commits serialize.
+    Only the winner inserts the result. A completed result is never overwritten.
     """
     with Session() as session:
         task = session.scalar(select(ExportTask).where(ExportTask.id == task_id).with_for_update())
@@ -53,6 +59,7 @@ Only the winner inserts the result. A completed result is never overwritten.
         task.started_at = task.started_at or now()
         request = session.get(ExportRequest, task.request_id)
         data, job_id = request.snapshot, task.job_id
+        accepted_at = request.created_at
         session.commit()
     try:
         with processing.time():
@@ -65,24 +72,34 @@ Only the winner inserts the result. A completed result is never overwritten.
                 time.sleep(settings.work_delay_seconds)
             content, filename, rows, checksum = render_csv(data, job_id)
         with Session() as session:
-            task = session.scalar(select(ExportTask).where(
-                ExportTask.id == task_id).with_for_update())
+            task = session.scalar(
+                select(ExportTask).where(ExportTask.id == task_id).with_for_update()
+            )
             if task.status == "completed":
                 return Outcome("ack", duplicate=True)
             if task.status == "failed":
                 return Outcome("reject")
-            session.add(ExportResult(task_id=task_id, content=content, filename=filename,
-                                     row_count=rows, checksum=checksum))
+            session.add(
+                ExportResult(
+                    task_id=task_id,
+                    content=content,
+                    filename=filename,
+                    row_count=rows,
+                    checksum=checksum,
+                )
+            )
             task.status, task.completed_at, task.last_error = "completed", now(), None
             crash = task.crash_after_commit
             task.crash_after_commit = False  # The failure is one-shot, including after restart.
             session.commit()
+        export_latency.observe((task.completed_at - accepted_at).total_seconds())
         event("result_committed", task_id=task_id, checksum=checksum, rows=rows)
         return Outcome("ack", crash=crash)
     except Exception as exc:
         with Session() as session:
-            task = session.scalar(select(ExportTask).where(
-                ExportTask.id == task_id).with_for_update())
+            task = session.scalar(
+                select(ExportTask).where(ExportTask.id == task_id).with_for_update()
+            )
             if task.status == "completed":
                 return Outcome("ack", duplicate=True)
             task.last_error = type(exc).__name__
@@ -128,7 +145,9 @@ def run():
                         ch.basic_nack(method.delivery_tag, requeue=False)
                         operations.labels("worker", "malformed").inc()
                         return
-                    operations.labels("worker", "redelivery" if method.redelivered else "delivery").inc()
+                    operations.labels(
+                        "worker", "redelivery" if method.redelivered else "delivery"
+                    ).inc()
                     event("task_received", task_id=task_id, redelivered=method.redelivered)
                     delivery = method.delivery_tag
                     future = pool.submit(process_task, task_id)
@@ -158,7 +177,9 @@ def run():
                             while time.monotonic() < deadline and not stopping:
                                 connection.process_data_events(time_limit=0.2)
                             channel.basic_nack(delivery, requeue=outcome.action == "retry")
-                        operations.labels("worker", "duplicate" if outcome.duplicate else outcome.action).inc()
+                        operations.labels(
+                            "worker", "duplicate" if outcome.duplicate else outcome.action
+                        ).inc()
                         future = None
                 connection.close()
             except Exception as exc:
