@@ -104,3 +104,13 @@ Guest interface mapping: enp0s3 = NAT 10.0.2.15/24; enp0s8 = host-only. Initial 
 K3s node/advertise/Flannel interface selection has NOT yet been changed; do not assume Kubernetes is already using the private underlay. Current node registration previously showed NAT .15. Before joining another VM, explicitly inspect and configure that boundary while preserving existing config/secrets.
 
 TCP 22 on the initial DHCP address was not accepting connections during a host check; SSH installation/service/firewall state is not established. Next guided step is read-only `systemctl status ssh --no-pager` inside Ubuntu, then prepare private SSH/SCP for repository/image transfer as needed. Continue user-operated guest commands with visual verification.
+
+## Private SSH connection established - 2026-11-30
+
+User installed openssh-server 1:10.2p1-2ubuntu3.8 from Ubuntu resolute-updates after ssh.service was initially absent. Installation output completed; host TCP check to 192.168.56.10:22 succeeded. Ubuntu created ssh.socket/service/key-generation units.
+
+VM ED25519 public host-key fingerprint was read visually from `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` and independently matched over the private link: SHA256:4yQDU5h3Qn41+yVPKP4ScBRiQER82WxmXHyTZL8/KaA. Native Windows ssh-keyscan hit an unsupported sntrup key-exchange path; Git's installed ssh-keyscan succeeded. Native Windows ssh.exe itself successfully negotiated curve25519-sha256 and presented the matching key in an authentication-disabled diagnostic; no scanner workaround is needed in the ordinary login command.
+
+User manually connected from Windows PowerShell with `ssh ffaustin@192.168.56.10` and reports successful login. Commands pasted into that SSH session execute inside Ubuntu; host clipboard now supports sharing text output. Authentication remains user-operated; no user password or private SSH key was collected. Continue step-by-step guidance, with visual checks when useful.
+
+Next: inspect current node address and /etc/rancher/k3s configuration-file inventory without revealing kubeconfig contents/tokens; then deliberately pin node/advertise/Flannel networking to .10/enp0s8. This pinning has NOT been done. Repository/image transfer and any project Kubernetes deployment remain pending.
