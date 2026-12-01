@@ -1,0 +1,6 @@
+# Verified on cloud-vm (CSCI4335-VM01). Adapt IP/interface for other machines.
+node-ip: 192.168.56.10
+advertise-address: 192.168.56.10
+flannel-iface: enp0s8
+tls-san:
+  - 192.168.56.10

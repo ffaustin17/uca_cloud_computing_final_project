@@ -30,13 +30,13 @@ Working Docker prototype at `C:/dev/projects/uca_cloud_computing_final_project`,
 
 ## Next actions
 
-1. Read AGENTS.md, PROJECT_SPEC.md and DEPLOYMENT.md. The prototype already runs; do not reimplement it or repeat passed checks without a reason.
-2. Establish guest access and verify Ubuntu/K3s state. Existing VM is powered off/NAT-only/1 vCPU. Preserve classroom settings; decide whether to use fresh lab VMs or deliberately adapt the existing guest. Do not infer installed release from its OS-type label.
-3. Free host memory, establish private host-only node networking, pin compatible K3s/KEDA versions, import images and deploy. KEDA 2.21 documents Kubernetes 1.34-1.36 compatibility; verify before installation.
-4. Verify PostgreSQL/RabbitMQ PVC restart behavior, cross-node packets/DNS, NetworkPolicy allows/denies, Prometheus targets/cAdvisor RBAC, Grafana dashboard and actual 1-to-2-to-1 scaling. Rendering is not evidence these work in a cluster.
-5. Calibrate real/bounded synthetic work and offered load; run at least 3 fixed-1/fixed-2 trials and recovery/scaling trials. Schedule the second burst at a fixed offset (the current CLI does one burst plus an observation tail). Save raw metrics/logs/config; do not claim resource savings from smoke tests.
-6. Produce report, final implemented diagram, slides/live-demo script. Optional AWS requires cost/scope/access agreement before actual provisioning.
-
+1. Continue user-guided setup: normally shut down Ubuntu, set the existing infrastructure VM to 2 vCPUs, retain 4096 MiB RAM, verify settings, then boot and check node CPU capacity/health. Current allocation is still 1 vCPU; no CPU change has been made yet.
+2. Transfer the repository and versioned images over private SSH/SCP. Docker Desktop was quit to release RAM; image export may require starting it temporarily, preferably with the VM powered off. Preserve volumes and existing lab files.
+3. Deploy/test the first project workload in its own namespace; add a separate compute VM with a unique identity and matching K3s version for worker placement. Do not clone a running K3s identity unchanged.
+4. Validate pod/service DNS, private underlay/VXLAN, PVC recovery, NetworkPolicy, resource use and observability. Node IP is now private, but no cross-node traffic has been tested yet.
+5. Resolve autoscaler compatibility deliberately: existing K3s is 1.37.2, outside KEDA 2.21's published tested 1.34-1.36 range. Validate in this prototype or choose a separate matching environment; do not silently downgrade/reinstall the classroom cluster.
+6. Calibrate workload and perform at least 3 fixed-1/fixed-2 trials plus recovery/scaling experiments with raw evidence. Current workload CLI supports one burst plus observation tail; schedule/implement the second burst at a fixed offset before claiming that experiment automated.
+7. Produce the final implemented diagram, report, slides and live-demo script. Optional AWS still requires cost/scope/access agreement before provisioning.
 ## Evidence and limitations
 
 - Backend: `uv sync --extra dev` resolved/locked 41 packages; `ruff check .` passes.
@@ -114,3 +114,9 @@ VM ED25519 public host-key fingerprint was read visually from `ssh-keygen -lf /e
 User manually connected from Windows PowerShell with `ssh ffaustin@192.168.56.10` and reports successful login. Commands pasted into that SSH session execute inside Ubuntu; host clipboard now supports sharing text output. Authentication remains user-operated; no user password or private SSH key was collected. Continue step-by-step guidance, with visual checks when useful.
 
 Next: inspect current node address and /etc/rancher/k3s configuration-file inventory without revealing kubeconfig contents/tokens; then deliberately pin node/advertise/Flannel networking to .10/enp0s8. This pinning has NOT been done. Repository/image transfer and any project Kubernetes deployment remain pending.
+
+## K3s private-address checkpoint passed - 2026-11-30
+
+User created /etc/rancher/k3s/config.yaml with node-ip/advertise-address 192.168.56.10, flannel-iface enp0s8 and tls-san .10, then restarted k3s. Initial node read still showed NAT .15; later checks confirmed k3s active/running, cloud-vm Ready with InternalIP 192.168.56.10, and all active system pods healthy (Helm install jobs Completed). Service activation reported 2026-12-01 04:18:42 UTC (2026-11-30 evening America/Chicago). No override removal or cluster object deletion was needed. Exact reason for the initial stale read was not established.
+
+The verified settings are now versioned in infra/k3s/server.yaml, explained in infra/k3s/README.md. Node address update and healthy pods are observed evidence; cross-node VXLAN, remote authenticated Kubernetes API and application networking still need validation. Current hardware remains 1 vCPU/4096 MiB; next guided resource step is raising only vCPUs to 2 while powered off. No project application resources or second VM exist yet.

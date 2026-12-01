@@ -135,3 +135,7 @@ Current monitoring placement is scheduler-selected; on the 2-VM lab ensure infra
 ## Optional AWS stage
 
 Preserve the same application roles on EC2 in a VPC; map VM networking to private IPs/security groups and persistent disks to EBS. Record actual region, instance/storage allocation, access paths, budget and teardown before provisioning. Node-local storage, single control plane, and single database/broker remain limitations unless explicitly redesigned. No AWS deployment or cost result is implied by these manifests.
+
+## Existing classroom server: verified private networking checkpoint
+
+The existing cloud-vm K3s v1.37.2+k3s1 server now registers InternalIP 192.168.56.10 and is Ready with healthy active system pods after restart. See [host configuration](../infra/k3s/README.md) and [verified network YAML](../infra/k3s/server.yaml). Client kubeconfig/secrets remain outside Git. Current allocation is 1 vCPU/4096 MiB; increasing vCPUs to 2 is the next guided step. No application resources or compute VM are deployed at this checkpoint. KEDA compatibility and the actual multi-node/private-network behavior still require validation.
