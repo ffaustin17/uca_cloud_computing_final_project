@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: network-check, namespace: timesheet-lab}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 60
+  template:
+    metadata: {labels: {app: denied-probe}}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      nodeSelector: {lab-role: compute}
+      containers:
+        - name: denied-probe
+          image: timesheet-lab/backend:0.1.0
+          imagePullPolicy: Never
+          command: [python, -c]
+          args:
+            - |
+              import json, socket
+              results = {}
+              for host, port in [('postgres', 5432), ('rabbitmq', 5672), ('169.254.169.254', 80)]:
+                  address = socket.gethostbyname(host)
+                  try:
+                      connection = socket.create_connection((address, port), timeout=3)
+                  except OSError as error:
+                      results[f'{host}:{port}'] = 'blocked after name resolution: ' + type(error).__name__
+                  else:
+                      connection.close()
+                      raise AssertionError(f'Unexpected access to {host}:{port}')
+              print(json.dumps(results))
+          resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {cpu: 100m, memory: 64Mi}}

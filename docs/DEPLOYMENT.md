@@ -91,7 +91,7 @@ kubectl -n timesheet-lab create secret generic lab-secrets \
   --from-literal="GRAFANA_PASSWORD=${LAB_GRAFANA_PASS}" \
   --from-literal="DATABASE_URL=postgresql+psycopg://lab:${LAB_DB_PASS}@postgres:5432/timesheet" \
   --from-literal="AMQP_URL=amqp://lab:${LAB_MQ_PASS}@rabbitmq:5672/%2F" \
-  --from-literal="RABBITMQ_MANAGEMENT_URL=http://lab:${LAB_MQ_PASS}@rabbitmq:15672/"
+  --from-literal="RABBITMQ_MANAGEMENT_URL=http://lab:${LAB_MQ_PASS}@rabbitmq.timesheet-lab.svc.cluster.local:15672/"
 kubectl apply -k infra/k8s/base
 kubectl -n timesheet-lab wait --for=condition=complete job/migrate-v1 --timeout=180s
 kubectl -n timesheet-lab rollout status deployment/api --timeout=180s

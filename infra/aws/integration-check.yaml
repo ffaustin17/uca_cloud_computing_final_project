@@ -1,0 +1,52 @@
+# Operator-only checks against a disposable database and exports.test queue.
+# Create timesheet_test first; the test fixture refuses other database suffixes.
+apiVersion: batch/v1
+kind: Job
+metadata: {name: integration-check, namespace: timesheet-lab}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  template:
+    metadata: {labels: {app: integration-check}}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      nodeSelector: {lab-role: infrastructure}
+      containers:
+        - name: tests
+          image: timesheet-lab/backend:0.1.0
+          imagePullPolicy: IfNotPresent
+          workingDir: /app
+          command: [sh, -ec]
+          args:
+            - |
+              uv sync --locked --extra dev
+              exec python -c 'import os, pytest; os.environ["TEST_DATABASE_URL"] = os.environ["DATABASE_URL"].rsplit("/", 1)[0] + "/timesheet_test"; os.environ["TEST_AMQP_URL"] = os.environ["AMQP_URL"]; raise SystemExit(pytest.main(["-c", "/app/pyproject.toml", "-o", "cache_dir=/tmp/pytest-cache", "/checks", "-q", "--tb=short"]))'
+          envFrom: [{configMapRef: {name: lab-config}}, {secretRef: {name: lab-secrets}}]
+          # Only the ephemeral test container needs to add locked dev packages.
+          securityContext: {runAsUser: 0, allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: '1', memory: 512Mi}}
+          volumeMounts: [{name: checks, mountPath: /checks, readOnly: true}]
+      volumes:
+        - name: checks
+          hostPath: {path: /home/ubuntu/timesheet-lab/backend/tests, type: Directory}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: integration-database-access, namespace: timesheet-lab}
+spec:
+  podSelector: {matchLabels: {app: postgres}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: integration-check}}}]
+      ports: [{protocol: TCP, port: 5432}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: integration-broker-access, namespace: timesheet-lab}
+spec:
+  podSelector: {matchLabels: {app: rabbitmq}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: integration-check}}}]
+      ports: [{protocol: TCP, port: 5672}]

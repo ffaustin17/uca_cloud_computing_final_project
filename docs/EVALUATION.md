@@ -8,7 +8,7 @@
 
 ## Record the environment
 
-Save commit/image digests, Ubuntu/K3s/KEDA/tool versions, VM allocations, host RAM/paging, pod placement, per-worker CPU/memory limits, database/broker storage, time synchronization, snapshot size, synthetic settings, scrape intervals, queue policy/prefetch and producer schedule. All nodes share a physical host; explain that failure domain.
+Save commit/image digests, Ubuntu/K3s/KEDA/tool versions, VM allocations, host RAM/paging, pod placement, per-worker CPU/memory limits, database/broker storage, time synchronization, snapshot size, synthetic settings, scrape intervals, queue policy/prefetch and producer schedule. VirtualBox nodes share a physical host; EC2 physical placement is not established. Record actual Region/AZ/type, Flex performance limits and the relevant failure domains for cloud trials.
 
 Warm images and workers before fixed tests. Use the same account/input snapshot content and selection, output mode, input rows, request count and offered arrival schedule across conditions. Retain run IDs and raw files. Avoid overlapping runs; global broker metrics include other workloads. Verify the producer is not the bottleneck using recorded admission timing.
 
@@ -42,4 +42,4 @@ Queue CLI samples are run-scoped for DB counts, global for broker depth. Prometh
 
 Explain problem and one architecture diagram (~3 min); show measured 1-vs-2/resource comparison (~2 min); demonstrate a small normal export and worker crash/recovery (~3 min); show broker outage/outbox recovery and scaling timeline (~3 min); discuss limitations (~1 min). Calibrate the sequence to actual observed timing. Keep raw data, screenshots, and a recorded backup, but retain the required live technical demonstration.
 
-No quantitative class evaluation results are claimed until saved runs are repeated on the actual VirtualBox/K3s target. Docker smoke-test durations validate the implementation path; they are not the final performance experiment.
+No quantitative class evaluation results are claimed until saved runs are repeated on the approved evaluation target. VirtualBox/K3s remains the accepted baseline; instructor acceptance of EC2 as primary is pending. Docker and EC2 functional checks validate implementation/controller/recovery paths, not the final fixed-1/fixed-2 performance experiment. The EC2 KEDA smoke check uses a disclosed two-second delay and forty empty-job exports; its first failed DNS attempt is retained separately from the corrected passing run.

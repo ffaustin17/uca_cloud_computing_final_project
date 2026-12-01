@@ -41,6 +41,7 @@ Open http://127.0.0.1:8080 . Create an account, add a job, record time, then gen
 - Worker [README](backend/src/timesheet_lab/worker/README.md) and [interfaces](backend/src/timesheet_lab/worker/API.md).
 - Frontend [README](frontend/README.md) and [architecture](frontend/ARCHITECTURE.md).
 - [Deployment/runbook](docs/DEPLOYMENT.md), [evaluation protocol](docs/EVALUATION.md), [operator tools](tools/README.md).
+- Optional [EC2/K3s lab](infra/aws/README.md): deployed and functionally verified on 2026-12-01; both nodes stopped for retention. See [progress](docs/PROGRESS.md) for actual state and pending comparative trials.
 
 The Docker path is for development and correctness verification. The final class evaluation targets Ubuntu VMs on VirtualBox with K3s. Kubernetes/KEDA/network-policy/monitoring source is provided; consult the progress document for actual deployment verification. The baseline has a single database, broker, and control plane; worker replicas do not imply replicated storage or physical-host high availability.
 

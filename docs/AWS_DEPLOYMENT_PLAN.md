@@ -1,6 +1,6 @@
 # K3s on EC2 deployment plan
 
-Prepared 2026-12-01 (America/Chicago), continuing the AWS Agent Toolkit checkpoint. The user subsequently authorized deployment within **USD 20 of credits**, staying on the Free plan and retaining the scope below. The dedicated EC2 stack is now created; K3s/application verification is recorded in [PROGRESS.md](PROGRESS.md). No quantitative cloud results exist. The accepted course baseline remains VirtualBox Ubuntu + K3s; instructor acceptance is needed before EC2 becomes the primary evaluation environment.
+Prepared 2026-12-01 (America/Chicago), continuing the AWS Agent Toolkit checkpoint. The user subsequently authorized deployment within **USD 20 of credits**, staying on the Free plan and retaining the scope below. The dedicated EC2/K3s application and live functional checks passed; both nodes are now **stopped** at the user's request, with storage retained. Evidence is recorded in [PROGRESS.md](PROGRESS.md). Repeated comparative performance trials remain pending. The accepted course baseline remains VirtualBox Ubuntu + K3s; instructor acceptance is needed before EC2 becomes the primary evaluation environment.
 
 ## AWS MCP connection
 
@@ -18,7 +18,7 @@ The selected application Region is **us-east-2**. The local profile confirms tha
 | Free Tier usage | GetFreeTierUsage returned an empty list; this is not a complete bill or proof of zero accrued cost |
 | Budgets | DescribeBudgets succeeded and returned no budgets |
 | AWS Settings spend limit | No configured limit evidenced by the budget query; creating a project spend limit requires the Paid plan |
-| Regional EC2 inventory | No instances, EBS volumes, Elastic IP allocations, NAT gateways, or interface endpoints returned in us-east-2 |
+| Initial regional EC2 inventory | Before provisioning, no instances, EBS volumes, Elastic IP allocations, NAT gateways, or interface endpoints returned in us-east-2; the authorized lab now has two stopped instances and 60 GiB encrypted EBS |
 | Existing VPC | One available default VPC, 172.31.0.0/16; preserve it |
 | Standard On-Demand quota | 16 vCPUs; proposed two-node lab uses 4 vCPUs |
 
@@ -50,7 +50,7 @@ DataUnavailableException: Data is not available. Please try to adjust the time p
 If just enabled Cost Explorer, data might not be ingested yet
 ```
 
-This error does not prove that Cost Explorer was enabled or identify a guaranteed recovery time. No billing feature was enabled to try to work around it. The estimating skill prohibits substituting a hand-calculated price when its calculator fails. Consequently the requested costed plan remains incomplete; the deployment design and validated usage are ready for a later retry. No estimate is a measured bill or spending cap.
+This error does not prove that Cost Explorer was enabled or identify a guaranteed recovery time. No billing feature was enabled to try to work around it. The estimating skill prohibits substituting a hand-calculated price when its calculator fails. The official dollar estimate remains incomplete; the user subsequently authorized deployment within the explicit credit allowance and scope. Validated usage is preserved for retry. No estimate is a measured bill or spending cap.
 
 | Billing input | Quantity for the selected seven-day period |
 | --- | --- |
