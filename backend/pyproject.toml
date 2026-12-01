@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "timesheet-lab"
+version = "0.1.0"
+description = "Observable event-driven timesheet exports for a cloud systems lab"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "sqlalchemy>=2.0,<3",
+  "psycopg[binary]>=3.2,<4", "alembic>=1.14,<2", "pika>=1.3,<2",
+  "PyJWT>=2.10,<3", "argon2-cffi>=23.1,<26", "email-validator>=2.2,<3",
+  "prometheus-client>=0.21,<1", "httpx>=0.28,<1", "tzdata>=2025.1"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[project.scripts]
+timesheet-api = "timesheet_lab.api.main:run"
+timesheet-publisher = "timesheet_lab.publisher.main:run"
+timesheet-worker = "timesheet_lab.worker.main:run"
+timesheet-scenarios = "timesheet_lab.scenarios:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires isolated PostgreSQL and RabbitMQ"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
