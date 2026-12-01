@@ -1,5 +1,9 @@
 # Presentation source and saved deck
 
+The current concise presentation has **20 slides** and follows the revised question-first brief. See [its saved-deck record, routes and slide mapping](CONCISE_DECK.md). The original deck below is preserved separately as preparation material.
+
+## Original preparation deck
+
 The presentation is saved privately in Spaces, with editable shapes/connectors, one native scatter chart, twelve native tables and speaker notes on all 43 slides. Export a `.pptx` from its UI for PowerPoint. No native PowerPoint application or downloaded PPTX was checked in this authoring task.
 
 - Saved Page ID: `page_db840f54dc588191a65ca9727c60901e`.
