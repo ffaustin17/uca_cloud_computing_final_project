@@ -1,0 +1,70 @@
+# System architecture and navigation
+
+## Logical flow
+
+```mermaid
+flowchart LR
+  Browser -->|HTTP/JWT| API
+  API -->|atomic snapshot + tasks + outbox| PG[(PostgreSQL)]
+  Publisher -->|read pending / mark confirmed| PG
+  Publisher -->|AMQP persistent publish + confirm| MQ[RabbitMQ]
+  MQ -->|delivery| Workers[1-2 export workers]
+  Workers -->|commit CSV + completion| PG
+  Workers -->|manual ACK after commit| MQ
+  API -->|owned status/download| PG
+  KEDA -.->|HTTP queue metric| MQ
+  KEDA -.-> HPA
+  HPA -.->|replica count| Workers
+  Prometheus -.->|scrape| API
+  Prometheus -.-> MQ
+  Grafana -.->|queries| Prometheus
+```
+
+This diagram describes the target. See PROGRESS.md for implemented and verified portions. Monitoring will also scrape publisher/worker and Kubernetes resource metrics.
+
+## Boundaries
+
+- User data plane: browser/API -> PostgreSQL; publisher/worker -> PostgreSQL/RabbitMQ.
+- Kubernetes control plane: controllers -> desired replicas -> scheduler -> kubelet -> containerd.
+- Operator plane: workload/failure CLI with restricted cluster access, separate from application accounts.
+- Observability: Prometheus metrics + Grafana + structured logs correlated by request/task ID. Do not label every task ID in metrics (unbounded cardinality); put those in logs and persisted evidence.
+
+## Storage and transactions
+
+API commits immutable inputs and outbox intent together. Publisher confirmation is a separate transaction boundary, so duplicates are unavoidable in the crash window. Worker output and task completion commit together; uniqueness on task ID prevents multiple artifacts. ACK is outside the database transaction and always follows commit. Accepted requests remain valid after JWT expiry.
+
+Store small CSV payloads in PostgreSQL for atomicity. No distributed transaction or shared worker filesystem. Stateful database/broker storage must survive their pod restart. Single-instance durability does not provide replication or node-loss tolerance.
+
+## Network layers
+
+| Layer | Role |
+| --- | --- |
+| VirtualBox host-only | private VM underlay and host access |
+| VirtualBox NAT adapter | outbound downloads |
+| Flannel VXLAN | cross-node pod packet encapsulation (UDP 8472), no encryption |
+| CoreDNS + ClusterIP | service name lookup and stable service destinations |
+| HTTP / PostgreSQL TCP 5432 / AMQP TCP 5672 | application-level protocols |
+| RabbitMQ management HTTP 15672 | scaler queue metrics |
+| Kubernetes HTTPS 6443 | cluster administration/control |
+
+These are principal connections, not a complete firewall rule set. Pin K3s node IP/interface to the private adapter, avoid address overlap, and verify both packet path and service reachability. Do not expose database, broker, or cluster interfaces publicly.
+
+## Build and deployment
+
+Docker produces a shared backend OCI image with API/publisher/worker commands and a static frontend image. K3s/containerd executes them with explicit CPU/memory requests/limits. Application manifests use Kustomize; infrastructure installation may use pinned Helm charts. A migration job applies schema changes before application startup. Compose is for development and real-service integration checks.
+
+Baseline placement: infrastructure/server VM hosts data services, API, publisher, monitoring; compute/agent VM hosts workers. Single server K3s defaults to its own SQLite control-plane datastore, distinct from application PostgreSQL. Local-path PVCs are node-local; moving a pod does not move its data.
+
+## Failure scenarios
+
+- Broker unavailable: API commits outbox; publisher retries with backoff; queue publication resumes after broker recovery.
+- Publisher crash after confirm/before marking: message may be republished; worker handles duplicates.
+- Worker crash before commit: no output becomes authoritative; unacked work is delivered again.
+- Worker crash after commit/before ACK: output exists; next delivery verifies it and ACKs.
+- Graceful scale-in: cancel consumption and drain; forced termination still relies on redelivery and idempotence.
+- DB unavailable: API cannot accept work; consumers must not ACK uncommitted results.
+- Node/disk/physical host loss: outside baseline availability guarantees.
+
+## Component navigation
+
+The shared package owns configuration, database models, migrations, snapshots, result generation and contracts. API owns HTTP/auth/ownership. Publisher owns broker acceptance. Worker owns processing/commit/ACK. Frontend owns the three user operations. Component READMEs and interface documents are added with implementation; avoid duplicating conflicting contracts.
