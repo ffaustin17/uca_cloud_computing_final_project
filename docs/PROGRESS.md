@@ -58,3 +58,13 @@ Working Docker prototype at `C:/dev/projects/uca_cloud_computing_final_project`,
 - Docker project is `timesheet-lab`; intended handoff state is broker running and one worker. Raw runtime artifacts are ignored by Git and retained in the project directory. Named volumes are retained.
 - Tools/local environments were initially built in the chat workspace staging area because of the project-root sandbox boundary, then synchronized into the requested repository. Staging `.venv` and node_modules are intentionally NOT copied; use uv sync/npm ci in the actual checkout for host-side development. Docker execution does not depend on those host environments.
 - Important remaining prototype limits: no immediate JWT revocation; memory-only browser session; bounded inputs/no job-entry pagination; one producer may limit offered load; metrics storage ephemeral; permanent task failures have no user retry action yet; local-path storage and single DB/broker/control plane are not HA. See contracts/evaluation for exact semantics.
+
+## Guided VirtualBox integration preflight - 2026-11-30
+
+The user requests a step-by-step guided workflow: they perform setup actions, the assistant occasionally confirms UI state with computer use and requests guest command output as needed. Do not autonomously start/reconfigure VMs or proceed through multiple setup steps. Give one next action and wait for the user's report.
+
+Read-only preflight confirmed VirtualBox 7.2.16, exactly one registered VM (CSCI4335-VM01), and none running. Visual inspection confirms powered-off state, 4096 MiB RAM, NAT, and two attached disks (20 GiB + 5 GiB); two disks do not mean two VMs. VBoxManage reports Intel i7-8650U, 4 physical cores/8 logical processors, hardware virtualization and nested paging supported. Nested hardware virtualization is not reported; K3s containers do not require a nested hypervisor.
+
+Ubuntu installer found at C:/Users/fabri/Software/Disk Images/Linux/ubuntu-26.04.1-desktop-amd64.iso (about 6.04 GiB). SHA-256 601e30fbf5d97759367c632e2c33630665039b7e2158fd068403da3ccf1bda1f matches Ubuntu's published SHA256SUMS. Existing guest's installed OS release remains unverified.
+
+Host has 15.88 GiB usable RAM, about 1.9-2.1 GiB currently available, and about 94.8 GiB free disk space. All six Docker development containers are still running. Immediate next user action: quit Docker Desktop completely to release its resource allocation, then recheck available RAM before booting a VM. Do not delete images/volumes or alter the classroom VM. No VM configuration was changed during this preflight.
