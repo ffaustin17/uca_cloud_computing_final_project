@@ -1,0 +1,52 @@
+# Project-specific checks supplement cfn-lint and AWS service validation.
+# They verify the lab's cost and network boundaries, not general compliance.
+let groups = Resources.*[ Type == 'AWS::EC2::SecurityGroup' ]
+let rules = Resources.*[ Type == 'AWS::EC2::SecurityGroupIngress' ]
+let nodes = Resources.*[ Type == 'AWS::EC2::Instance' ]
+let launches = Resources.*[ Type == 'AWS::EC2::LaunchTemplate' ]
+
+rule operator_ssh_only when %groups !empty {
+  %groups.Properties.SecurityGroupIngress.* {
+    IpProtocol == 'tcp'
+    FromPort == 22
+    ToPort == 22
+    CidrIp.Ref == 'OperatorCidr'
+  }
+  Parameters.OperatorCidr.AllowedPattern == '^(?:[0-9]{1,3}\.){3}[0-9]{1,3}/32$'
+}
+
+rule private_cluster_rules when %rules !empty {
+  %rules.Properties {
+    SourceSecurityGroupId exists
+    CidrIp !exists
+    CidrIpv6 !exists
+  }
+}
+
+rule encrypted_roots_and_retention when %nodes !empty {
+  %nodes {
+    DeletionPolicy == 'Retain'
+    UpdateReplacePolicy == 'Retain'
+    Properties.BlockDeviceMappings.*.Ebs.Encrypted == true
+    Properties.BlockDeviceMappings.*.Ebs.VolumeType == 'gp3'
+    Properties.IamInstanceProfile !exists
+  }
+}
+
+rule restricted_instance_defaults when %launches !empty {
+  %launches.Properties.LaunchTemplateData {
+    InstanceType == 'm7i-flex.large'
+    MetadataOptions.HttpTokens == 'required'
+    MetadataOptions.HttpPutResponseHopLimit == 1
+    Monitoring.Enabled == false
+    InstanceInitiatedShutdownBehavior == 'stop'
+  }
+}
+
+rule no_unpriced_managed_resources {
+  Resources.*.Type NOT IN [
+    'AWS::EC2::NatGateway', 'AWS::EC2::VPCEndpoint', 'AWS::EC2::EIP',
+    'AWS::ElasticLoadBalancingV2::LoadBalancer', 'AWS::EKS::Cluster',
+    'AWS::RDS::DBInstance', 'AWS::RDS::DBCluster', 'AWS::IAM::Role'
+  ]
+}

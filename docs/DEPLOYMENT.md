@@ -136,7 +136,7 @@ Current monitoring placement is scheduler-selected; on the 2-VM lab ensure infra
 
 Preserve the same application roles on EC2 in a VPC; map VM networking to private IPs/security groups and persistent disks to EBS. Record actual region, instance/storage allocation, access paths, budget and teardown before provisioning. Node-local storage, single control plane, and single database/broker remain limitations unless explicitly redesigned. No AWS deployment or cost result is implied by these manifests.
 
-See the [AWS deployment plan](AWS_DEPLOYMENT_PLAN.md) for the 2026-12-01 live MCP/Free-plan inspection and selected us-east-2 lab assumptions. Pricing is blocked by AWS Pricing Calculator DataUnavailableException; validated usage is saved for retry. Scope selection for an estimate does not authorize launch.
+See the [AWS deployment plan](AWS_DEPLOYMENT_PLAN.md) and [implemented EC2 runbook](../infra/aws/README.md) for the us-east-2 lab. The user subsequently authorized deployment within USD 20 of credits; the dedicated EC2 stack now exists. Pricing Calculator still returns DataUnavailableException; no dollar estimate is claimed. Current readiness and running/stopped disposition are recorded in PROGRESS.md.
 
 ## Existing classroom server: verified private networking checkpoint
 

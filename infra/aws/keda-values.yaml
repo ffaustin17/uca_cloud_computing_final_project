@@ -1,0 +1,6 @@
+# Keep all scaler components away from the measured consumer node.
+nodeSelector: {lab-role: infrastructure}
+metricsServer:
+  nodeSelector: {lab-role: infrastructure}
+webhooks:
+  nodeSelector: {lab-role: infrastructure}

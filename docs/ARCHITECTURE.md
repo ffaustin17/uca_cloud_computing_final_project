@@ -55,7 +55,7 @@ Docker produces a shared backend OCI image with API/publisher/worker commands an
 
 Baseline placement: infrastructure/server VM hosts data services, API, publisher, monitoring; compute/agent VM hosts workers. Single server K3s defaults to its own SQLite control-plane datastore, distinct from application PostgreSQL. Local-path PVCs are node-local; moving a pod does not move its data.
 
-The optional [EC2 deployment plan](AWS_DEPLOYMENT_PLAN.md) preserves these roles using private VPC node addresses and EBS-backed local-path storage. It remains unprovisioned; its dollar estimate is blocked by AWS Pricing Calculator data availability. It does not change the accepted VirtualBox baseline or the reliability guarantees above.
+The optional [EC2 deployment plan](AWS_DEPLOYMENT_PLAN.md) preserves these roles using private VPC node addresses and EBS-backed local-path storage. The dedicated stack was provisioned under the user's USD 20 credit allowance; K3s/application verification is recorded in PROGRESS.md. Its dollar estimate remains blocked by Pricing Calculator data availability. It does not change the accepted VirtualBox baseline or the reliability guarantees above.
 
 ## Failure scenarios
 

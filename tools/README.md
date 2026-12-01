@@ -31,6 +31,8 @@ The armed worker commits output, clears the one-shot flag, exits 86 before ACK, 
 
 ## Evidence
 
+`python tools/verify_ec2_manifests.py` renders existing and EC2 overlays without a cluster and checks experiment placement, equal worker limits/images, fixed-versus-scaled modes, and metadata-egress policy. It needs kubectl and PyYAML (available in the pinned cfn-lint validation environment). This is a source check; it does not establish live firewall/NetworkPolicy enforcement.
+
 Each burst saves a unique folder under ignored `artifacts/runs/`: config, accepted request IDs/admission timing, JSONL queue/outbox/task samples, and a summary with per-task checksum validation. Downloaded bytes are compared with deterministic rendering of the accepted DB snapshot. Global queue measurements assume no overlapping experiments. Run-scoped DB counts remain scoped to accepted IDs.
 
 Completion time uses the latest successful task timestamp minus the client workload start; synchronize clocks before multi-VM evaluation. `terminal_observed_seconds` records sampling observation separately. Throughput counts unique tasks, not requests/attempts. `p95_latency_seconds` uses nearest-rank request-acceptance-to-task-completion latency. A failed/timeout run retains partial evidence and exits unsuccessfully.

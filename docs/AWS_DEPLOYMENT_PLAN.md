@@ -1,6 +1,6 @@
 # K3s on EC2 deployment plan
 
-Prepared 2026-12-01 (America/Chicago), continuing the AWS Agent Toolkit checkpoint. Status: **planning and read-only AWS inspection only**. No infrastructure has been created and no cloud performance results exist. The user selected the estimate assumptions below; this does not authorize provisioning, a plan upgrade, or spending. The accepted course baseline remains VirtualBox Ubuntu + K3s; instructor acceptance is needed before EC2 becomes the primary evaluation environment.
+Prepared 2026-12-01 (America/Chicago), continuing the AWS Agent Toolkit checkpoint. The user subsequently authorized deployment within **USD 20 of credits**, staying on the Free plan and retaining the scope below. The dedicated EC2 stack is now created; K3s/application verification is recorded in [PROGRESS.md](PROGRESS.md). No quantitative cloud results exist. The accepted course baseline remains VirtualBox Ubuntu + K3s; instructor acceptance is needed before EC2 becomes the primary evaluation environment.
 
 ## AWS MCP connection
 
@@ -30,7 +30,7 @@ These checks cover the selected Region and named services, not an exhaustive inv
 
 ## Selected estimate assumptions
 
-The user selected public On-Demand pricing (`BEFORE_DISCOUNTS`), two `m7i-flex.large` nodes, 60 GiB total gp3, two public IPv4 addresses, IP-restricted SSH/tunnels, and **40 running hours per node over seven days**. Both disks remain provisioned for the entire seven days, including stopped periods. This is one temporary lab, without overlapping copies. These choices are estimate inputs, not a spending authorization.
+The user selected public On-Demand pricing (`BEFORE_DISCOUNTS`), two `m7i-flex.large` nodes, 60 GiB total gp3, two public IPv4 addresses, IP-restricted SSH/tunnels, and **40 running hours per node over seven days**. Both disks remain provisioned for the entire seven days, including stopped periods. This is one temporary lab, without overlapping copies. Deployment is now authorized within USD 20 of credits; this allowance is not an estimate or an automated hard cutoff. The cloud-init shutdown timer reduces unattended sessions to two hours per boot; total hours, storage retention and credit use still require operator tracking.
 
 | Node | Allocation | Placement and storage |
 | --- | --- | --- |
@@ -85,14 +85,14 @@ Revalidate AMI availability, security updates, K3s release checksum, and the exa
 
 Create a dedicated tagged VPC, for example 10.80.0.0/16, and one 10.80.1.0/24 public subnet in one AZ, after checking overlap with client VPNs and existing networks. Attach one internet gateway and a default internet route. Both nodes get an auto-assigned public IPv4 for downloads and SSH; all cluster communication uses their private addresses. No NAT gateway or interface endpoint is part of this design.
 
-Use separate infrastructure/compute security groups. Allow only these inbound paths, using group references for node traffic:
+The implementation uses one dedicated node security group attached only to these two lab nodes. Allow only these inbound paths, using its self-reference for node traffic:
 
 | Destination | Port/protocol | Allowed source |
 | --- | --- | --- |
 | Both nodes | TCP 22 | Operator's current public IPv4 /32 only; key authentication |
-| Infrastructure | TCP 6443 | Compute security group; administration through SSH tunnel |
-| Both nodes | UDP 8472 | The two node security groups only, for Flannel VXLAN |
-| Both nodes | TCP 10250 | The two node security groups only, for metrics/kubelet paths |
+| Both nodes | TCP 6443 | Dedicated node security group only; administration through SSH tunnel |
+| Both nodes | UDP 8472 | Dedicated node security group only, for Flannel VXLAN |
+| Both nodes | TCP 10250 | Dedicated node security group only, for metrics/kubelet paths |
 
 Allow outbound traffic initially for package/image downloads and normal return traffic. Retain Kubernetes ingress NetworkPolicies. Do not expose PostgreSQL 5432, AMQP 5672, broker management 15672, Grafana, Prometheus, NodePorts, or Kubernetes API to the internet. Flannel VXLAN encapsulates private node traffic and does not encrypt it.
 
@@ -104,7 +104,7 @@ Enforce IMDSv2. The application does not call AWS APIs and needs no instance cre
 
 Use encrypted EBS roots with the default AWS-managed EBS key and no customer-managed key. Configure the infrastructure node's local-path provisioner on its EBS-backed filesystem; the existing 2 GiB PostgreSQL and 1 GiB RabbitMQ PVC requests share the root volume rather than creating additional EBS volumes. Monitor real disk consumption: local-path requests are not disk quotas. Record root DeleteOnTermination behavior explicitly before launch.
 
-Label nodes `lab-role=infrastructure` and `lab-role=compute` before binding PVCs. Pin data services, API, publisher, frontend, monitoring, and KEDA to infrastructure; workers to compute. The existing two-vm overlay selects workers/data/application placement but includes autoscaling and leaves monitoring/migration placement incomplete. Prepare separate EC2 static-1/static-2/automatic placement overlays before deployment; do not simply apply the two-vm overlay for fixed tests.
+Label nodes `lab-role=infrastructure` and `lab-role=compute` before binding PVCs. Pin data services, API, publisher, frontend, monitoring, and KEDA to infrastructure; workers to compute. Separate EC2 static-one/static-two/autoscale overlays now implement this, including migration/monitoring placement and metadata-blocking egress; use the [EC2 runbook](../infra/aws/README.md). The old two-vm overlay remains available and includes autoscaling; do not use it for fixed tests.
 
 Keep the single backend package/image with separate API/publisher/worker processes. Preserve PostgreSQL transactional outbox acceptance, publisher confirms, manual ACK after result commit, task-ID uniqueness, immutable snapshots, bounded retries, and user isolation. A worker replica is a consumer pod, not another EC2 node. KEDA changes pods only; there is no VM autoscaling group in this plan.
 
@@ -113,7 +113,7 @@ EBS/local-path supports pod/process restart and stop/start on the same instance/
 ## Deployment sequence after scope and cost agreement
 
 1. Confirm course acceptance if EC2 is to replace the approved primary target. Recheck plan/credits, AWS Settings Region and Billing, service eligibility, quota, price validity, operator /32, key ownership, and available hours. Agree a maximum duration, gross usage allowance, and cleanup/retention decision. No launch occurs merely because this document exists.
-2. Prepare reviewable EC2 infrastructure definitions, private K3s configuration, and placement overlays; pin AMI/images/install artifacts. Tag every new resource with project, owner, and planned expiry. Keep a manifest of created IDs so cleanup cannot touch unrelated resources. No infrastructure code is claimed implemented here.
+2. Review the implemented [EC2 template/bootstrap](../infra/aws/README.md) and placement overlays; pin AMI/images/install artifacts. Tag every new resource with project, owner, and planned expiry. Keep a manifest of created IDs so cleanup cannot touch unrelated resources. Local checks and the initial change-set validation passed; see progress for actual execution.
 3. Provision the dedicated network and infrastructure node first. Validate Ubuntu, time synchronization, disks, memory, CPU steal, networking, and private SSH. Install checksum-verified K3s at the selected version, explicitly setting private node/advertise IP, actual primary interface, and certificate SANs. Disable unused Traefik/ServiceLB if using tunnels only. Verify node readiness and system pods before application work.
 4. Transfer a tracked source archive and checksummed application image archive; import into containerd. Generate independent secrets. Create namespace and stateful services, run migrations to completion, then start application roles. Verify signup/login/ownership, both CSV modes, immutable snapshots, and successful accepted-to-completed flow. This single-node smoke stage is not final comparison evidence.
 5. Add the compute agent in the same AZ at the same K3s version, using private IPs and a protected join token. Import images there too. Apply static placement; validate cross-node DNS, ClusterIP/AMQP/SQL connections, actual VXLAN path, and allowed/denied NetworkPolicy connections. Pin stateful workloads before the first PVC binding.
@@ -133,7 +133,7 @@ Follow [EVALUATION.md](EVALUATION.md): fixed 1 vs fixed 2 on identical workload;
 
 ## Cleanup and cost control
 
-No resources were created in this planning session, so there is nothing new to tear down. Before a future launch, choose whether the successfully created lab will be kept temporarily or deleted after evidence collection. A calendar/duration agreement and manual checks are not an automated hard stop; any automatic stop mechanism must be implemented and tested before relying on it.
+The dedicated stack and two instances now exist. After verification, choose whether to keep the lab stopped temporarily or delete it after evidence collection. Stop both instances at handoff to reduce unattended compute/address use unless the user explicitly chooses an active demo session. A calendar/duration agreement and manual checks are not an automated dollar cutoff. Verify the installed two-hour systemd stop timers; they do not delete storage after seven days.
 
 For final cleanup, first export and verify evidence and any intentionally retained data. Discover only the tagged resource manifest, then terminate the two lab instances and verify their EBS volumes' deletion or intentional retention. Release any unexpectedly allocated Elastic IPs, delete only lab snapshots/volumes after the retention decision, and remove lab network interfaces, security groups, route tables, subnet, internet gateway and VPC in dependency order. Preserve the pre-existing default VPC and all VirtualBox assets. Re-inventory the selected Region and review AWS Settings Billing later for delayed charges. No destructive cleanup command has been executed.
 

@@ -20,7 +20,7 @@ Each of the shared backend, API, publisher, worker, and frontend must have a REA
 - Frontend: [README](../frontend/README.md), [architecture](../frontend/ARCHITECTURE.md).
 - [Generated OpenAPI](api/openapi.json): typed HTTP request/response contract.
 - [Deployment](DEPLOYMENT.md): Docker quick start, verification, K3s/VM setup and limitations.
-- [AWS deployment plan](AWS_DEPLOYMENT_PLAN.md): verified MCP/Free-plan checks, selected two-node EC2 scope, validated usage inputs, pricing blocker, deployment and cleanup sequence. No resources provisioned.
+- [AWS deployment plan](AWS_DEPLOYMENT_PLAN.md): verified Free-plan checks, authorized two-node EC2 scope, usage inputs, pricing blocker and deployment/cleanup boundaries; [EC2 implementation/runbook](../infra/aws/README.md).
 - [Evaluation](EVALUATION.md): repeatable experiments, measurement definitions, evidence.
 - [Operator tools](../tools/README.md): workloads, explicit failure control, telemetry export.
 
