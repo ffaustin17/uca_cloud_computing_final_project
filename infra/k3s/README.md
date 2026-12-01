@@ -21,6 +21,6 @@ The existing cluster has no PVCs and its listed services are Kubernetes API, DNS
 
 ## Remaining steps
 
-Increase the infrastructure VM from 1 to 2 vCPUs while powered off; retain 4096 MiB RAM and verify Kubernetes CPU capacity after boot. Transfer code/images, deploy the initial application, and add the separate compute VM before final 1-versus-2-worker/elasticity trials. KEDA 2.21 is tested on Kubernetes 1.34-1.36, so the existing 1.37 cluster requires explicit compatibility validation; keep the installed K3s intact until a deliberate alternative is selected.
+Saved infrastructure VM allocation is now 2 vCPUs/4096 MiB RAM; verify guest and Kubernetes CPU capacity after the next boot. VirtualBox reports Aborted after the last shutdown; its cause remains unestablished. Transfer code/images, deploy the initial application, and add the separate compute VM before final 1-versus-2-worker/elasticity trials. KEDA 2.21 is tested on Kubernetes 1.34-1.36, so the existing 1.37 cluster requires explicit compatibility validation; keep the installed K3s intact until a deliberate alternative is selected.
 
 References: https://docs.k3s.io/installation/configuration ; https://docs.k3s.io/cli/server ; https://docs.k3s.io/cli/agent .

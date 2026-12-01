@@ -11,8 +11,8 @@ Working Docker prototype at `C:/dev/projects/uca_cloud_computing_final_project`,
 - Git commit identity already configured for Fabrice Faustin; do not replace it.
 - Windows Python 3.13 and uv available; Node v24.15.0 / npm 11.12.1 available.
 - Docker engine 27.4.0 reachable outside the restricted command sandbox; no containers were running when checked.
-- Host RAM/CPU and existing VM observations are captured in PROJECT_SPEC.md. Guest Ubuntu release, SSH, and K3s are unverified.
-- Read-only VBoxManage inspection: CSCI4335-VM01 powered off, 4096 MiB RAM, 1 vCPU, NAT only, existing classroom port forwards 8081/8087/8093/8085. Its OS-type label is Ubuntu 25.04; that label does not verify the installed guest release. No VM settings were changed.
+- Host: 15.88 GiB usable RAM, 4 physical cores/8 logical processors. Guest reports Ubuntu 26.04.1 LTS (os-release VERSION_ID inconsistency is recorded below); private SSH and K3s v1.37.2+k3s1 are verified.
+- Current saved VM settings: CSCI4335-VM01, 4096 MiB RAM, 2 vCPUs, NAT + host-only Adapter 2. Existing classroom port forwards are preserved. VM is stopped but VirtualBox reports Aborted after the latest shutdown; the cause remains unestablished. Guest CPU capacity after this change still needs verification.
 - Project location is outside the initial chat writable roots, so filesystem/Git/Docker operations may require tool escalation. The user explicitly requested this location and authorized local incremental commits.
 
 ## Milestones
@@ -30,8 +30,8 @@ Working Docker prototype at `C:/dev/projects/uca_cloud_computing_final_project`,
 
 ## Next actions
 
-1. Continue user-guided setup: normally shut down Ubuntu, set the existing infrastructure VM to 2 vCPUs, retain 4096 MiB RAM, verify settings, then boot and check node CPU capacity/health. Current allocation is still 1 vCPU; no CPU change has been made yet.
-2. Transfer the repository and versioned images over private SSH/SCP. Docker Desktop was quit to release RAM; image export may require starting it temporarily, preferably with the VM powered off. Preserve volumes and existing lab files.
+1. Image export is complete. User quits Docker Desktop, then boots the existing VM and reconnects over SSH. Verify guest/Kubernetes CPU capacity (saved allocation is now 2 vCPUs), private IP and system pod health; investigate the repeated Aborted shutdown status if it recurs.
+2. Transfer the repository and exported images over private SSH/SCP; verify the archive checksum and import into K3s/containerd. The image archive and metadata are under ignored artifacts/. Preserve volumes, snapshots and existing lab files.
 3. Deploy/test the first project workload in its own namespace; add a separate compute VM with a unique identity and matching K3s version for worker placement. Do not clone a running K3s identity unchanged.
 4. Validate pod/service DNS, private underlay/VXLAN, PVC recovery, NetworkPolicy, resource use and observability. Node IP is now private, but no cross-node traffic has been tested yet.
 5. Resolve autoscaler compatibility deliberately: existing K3s is 1.37.2, outside KEDA 2.21's published tested 1.34-1.36 range. Validate in this prototype or choose a separate matching environment; do not silently downgrade/reinstall the classroom cluster.
@@ -53,9 +53,9 @@ Working Docker prototype at `C:/dev/projects/uca_cloud_computing_final_project`,
 
 ## Runtime and handoff details
 
-- Local app is available at http://127.0.0.1:8080 ; API docs at http://127.0.0.1:8000/docs . The seeded disposable account is demo with default LAB_PASSWORD from tools/README.md. Browser test accounts are separate.
+- When Compose is running, the local app is at http://127.0.0.1:8080 and API docs at http://127.0.0.1:8000/docs. Currently no Docker containers are running. The seeded disposable account is demo with default LAB_PASSWORD from tools/README.md. Browser test accounts are separate.
 - `.env` contains the generated local JWT secret and is ignored by Git. Do not overwrite it casually. Compose lab-only DB/broker account is lab/lab, loopback-bound. No cloud credentials were requested or stored.
-- Docker project is `timesheet-lab`; intended handoff state is broker running and one worker. Raw runtime artifacts are ignored by Git and retained in the project directory. Named volumes are retained.
+- Docker project is `timesheet-lab`; its containers are stopped during guided VM integration to conserve host memory. Raw runtime artifacts are ignored by Git and retained in the project directory. Named volumes are retained.
 - Tools/local environments were initially built in the chat workspace staging area because of the project-root sandbox boundary, then synchronized into the requested repository. Staging `.venv` and node_modules are intentionally NOT copied; use uv sync/npm ci in the actual checkout for host-side development. Docker execution does not depend on those host environments.
 - Important remaining prototype limits: no immediate JWT revocation; memory-only browser session; bounded inputs/no job-entry pagination; one producer may limit offered load; metrics storage ephemeral; permanent task failures have no user retry action yet; local-path storage and single DB/broker/control plane are not HA. See contracts/evaluation for exact semantics.
 
@@ -120,3 +120,11 @@ Next: inspect current node address and /etc/rancher/k3s configuration-file inven
 User created /etc/rancher/k3s/config.yaml with node-ip/advertise-address 192.168.56.10, flannel-iface enp0s8 and tls-san .10, then restarted k3s. Initial node read still showed NAT .15; later checks confirmed k3s active/running, cloud-vm Ready with InternalIP 192.168.56.10, and all active system pods healthy (Helm install jobs Completed). Service activation reported 2026-12-01 04:18:42 UTC (2026-11-30 evening America/Chicago). No override removal or cluster object deletion was needed. Exact reason for the initial stale read was not established.
 
 The verified settings are now versioned in infra/k3s/server.yaml, explained in infra/k3s/README.md. Node address update and healthy pods are observed evidence; cross-node VXLAN, remote authenticated Kubernetes API and application networking still need validation. Current hardware remains 1 vCPU/4096 MiB; next guided resource step is raising only vCPUs to 2 while powered off. No project application resources or second VM exist yet.
+
+## Image export and saved CPU allocation - 2026-11-30
+
+User increased the existing VM to 2 vCPUs and retained 4096 MiB RAM; read-only VBoxManage confirms these settings and the stopped state (reported Aborted). Guest CPU capacity/startup after the change is not verified yet. Do not assume the shutdown cause has been diagnosed.
+
+With the VM stopped, user started Docker Desktop. Engine 27.4.0 is reachable and docker ps lists no running containers. Existing linux/amd64 images timesheet-lab/backend:0.1.0 and timesheet-lab/frontend:0.1.0 were exported without rebuilding to artifacts/timesheet-images.tar (126827520 bytes). Archive manifest contains both expected tags. SHA-256: 19ff3540748158a8a80c8624197646699e9267b6d643b633b3ba68ed2f289cf8. Image IDs and archive metadata are in ignored artifacts/timesheet-images.metadata.json. This is a host export, not a successful K3s import or deployment.
+
+Next user action: quit Docker Desktop completely, then start the existing VM and reconnect via SSH. Verify 2 CPUs, node Ready/private address and system pods before source/archive transfer. Do not boot a second VM or deploy workloads as part of this checkpoint.
