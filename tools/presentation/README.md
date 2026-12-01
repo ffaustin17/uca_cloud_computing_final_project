@@ -2,6 +2,8 @@
 
 The current finalized presentation has **32 audience slides**, including **27 slides with editable system/workflow diagrams**, one native evidence table and one native scatter chart. It follows the scenario, evolving design, implemented lab/evidence, further AWS considerations and conclusion, then ends with Thank you / Questions are appreciated. See [its saved-deck record](CONCISE_DECK.md) and [full narration transcript](PRESENTATION_TRANSCRIPT.txt). The original deck below is preserved separately as preparation material.
 
+For a deeper explanation of what each diagram and stage means, use the [32-slide learning companion](../../docs/PRESENTATION_LEARNING_COMPANION.md). It includes TL;DRs, expanded talk-throughs, concrete examples and the reasoning connecting adjacent slides.
+
 ## Original preparation deck
 
 The presentation is saved privately in Spaces, with editable shapes/connectors, one native scatter chart, twelve native tables and speaker notes on all 43 slides. Export a `.pptx` from its UI for PowerPoint. No native PowerPoint application or downloaded PPTX was checked in this authoring task.

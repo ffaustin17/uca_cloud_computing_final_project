@@ -8,6 +8,7 @@
 - [PRESENTATION_STORY.md](PRESENTATION_STORY.md): conceptual overview and presentation order, comparison with the shared architecture discussion, and when to choose alternative designs.
 - [PRESENTATION_HANDOFF.md](PRESENTATION_HANDOFF.md): standalone engineering PowerPoint build brief, demo-inclusive 20–25/12–15 minute routes, visual design and speaker-note requirements.
 - [Final presentation and saved-deck record](../tools/presentation/CONCISE_DECK.md): 32-slide scenario-to-design-to-demo-to-AWS sequence, editable diagrams, full narration and local fallback; original 43-slide preparation deck preserved.
+- [PRESENTATION_LEARNING_COMPANION.md](PRESENTATION_LEARNING_COMPANION.md): beginner-friendly explanations for all 32 slides, diagram walkthroughs, expanded talk-throughs and demo observations.
 - [LIVE_DEMO.md](LIVE_DEMO.md): current laptop/EC2 presentation instructions, repeatable helpers, timing and fallback.
 - [LIVE_DEMO_RESULTS.md](LIVE_DEMO_RESULTS.md): measured repeated rehearsals, workload disclosure and evidence references.
 - [ARCHITECTURE.md](ARCHITECTURE.md): logical/physical design and failure boundaries.

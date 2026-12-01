@@ -7,6 +7,7 @@ The current saved deck has **32 audience slides** with **27 editable system/work
 - Builder: [build_final_slides.mjs](build_final_slides.mjs).
 - Narrative and scripts: [final_narration.mjs](final_narration.mjs).
 - Standalone full script: [PRESENTATION_TRANSCRIPT.txt](PRESENTATION_TRANSCRIPT.txt), synchronized from the same narration as native speaker notes.
+- Expanded learning companion: [understand all 32 slides](../../docs/PRESENTATION_LEARNING_COMPANION.md), with plain-language mechanisms, diagram walkthroughs and deeper explanations for synthesis and rehearsal.
 - Existing drawing/exhibit helpers: [build_submission_slides.mjs](build_submission_slides.mjs) and [build_concise_slides.mjs](build_concise_slides.mjs).
 - Governing [handoff](../../docs/PRESENTATION_HANDOFF.md), authoritative [saved measurements](../../docs/LIVE_DEMO_RESULTS.md) and actual [demo operations](../../docs/LIVE_DEMO.md).
 - Export `.pptx` through the saved presentation UI. Native PowerPoint and a downloaded PPTX were not tested during authoring.
