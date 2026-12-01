@@ -68,3 +68,11 @@ Read-only preflight confirmed VirtualBox 7.2.16, exactly one registered VM (CSCI
 Ubuntu installer found at C:/Users/fabri/Software/Disk Images/Linux/ubuntu-26.04.1-desktop-amd64.iso (about 6.04 GiB). SHA-256 601e30fbf5d97759367c632e2c33630665039b7e2158fd068403da3ccf1bda1f matches Ubuntu's published SHA256SUMS. Existing guest's installed OS release remains unverified.
 
 Host has 15.88 GiB usable RAM, about 1.9-2.1 GiB currently available, and about 94.8 GiB free disk space. All six Docker development containers are still running. Immediate next user action: quit Docker Desktop completely to release its resource allocation, then recheck available RAM before booting a VM. Do not delete images/volumes or alter the classroom VM. No VM configuration was changed during this preflight.
+
+## Guest inspection and clipboard attempt - 2026-11-30
+
+After quitting Docker Desktop, host available RAM increased to 7.67 GiB; a smaller vmmemWSL process remained (~767 MiB). User booted the existing VM and logged in. Visual guest checks show containerd.service and k3s.service running, existing CNI/flannel interfaces, and about 8.8 GiB free on the 20 GiB root disk. Existing Kubernetes workloads/resources have not yet been inventoried.
+
+Guest /etc/os-release reports PRETTY_NAME Ubuntu 26.04.1 LTS and resolute, but VERSION_ID visibly remains 25.04; verify this inconsistency before any OS upgrade or repository changes. Apt package candidates came from resolute. VBoxControl was initially unavailable and no VBoxClient process was found; session type was Wayland. User installed virtualbox-guest-utils and virtualbox-guest-x11 7.2.6-dfsg-4 via apt and logged out/in; installation completed, but shared clipboard still did not work.
+
+User explicitly chose to stop clipboard troubleshooting and proceed with visual computer-use checks. Do not resume that detour unless requested. User runs guest commands manually; assistant reads visible output. Next: read-only node/version, all-namespace pod and resource inventory, then choose an isolated project deployment plan that preserves classroom workloads. No Kubernetes resources have been changed yet.
