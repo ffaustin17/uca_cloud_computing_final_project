@@ -86,3 +86,11 @@ No Kubernetes PVCs are present. Listed services: default/kubernetes (443), kube-
 KEDA 2.21's published tested range is Kubernetes 1.34-1.36 (https://keda.sh/docs/2.21/operate/cluster/). This existing 1.37 cluster is outside that tested range; do not describe it as vendor-tested compatibility. Version 2.22 documentation is currently unreleased. Preserve the installed K3s; core fixed-worker/recovery deployment can proceed independently, but automatic-scaling installation requires deliberate compatibility validation or a separately chosen matching cluster. No downgrade or cluster reinstall is authorized by this inventory.
 
 Next guided action: user normally shuts down Ubuntu, then take an offline pre-project snapshot before private-network/CPU configuration changes. Snapshot has not been taken yet. No Kubernetes resources have been changed. VirtualBox display scale was set to 150% to make terminal output legible; clipboard troubleshooting remains abandoned.
+
+## Pre-project snapshot verified - 2026-11-30
+
+User normally shut down the VM and created snapshot **Before Final Cloud Project** (actual name differs from the suggested Before-Cloud-Project). Computer-use inspection verified it under Lab4-Before-Change, with Current State below it and VM Powered Off. Do not restore/delete either snapshot as part of ordinary setup.
+
+Read-only host inventory found existing VirtualBox Host-Only Ethernet Adapter at 192.168.56.1/24, link Up. Its VirtualBox DHCP server is enabled at 192.168.56.100 with pool 192.168.56.101-254. The host adapter's own DHCP flag is Disabled because its .1 address is static; this does not mean the VirtualBox DHCP server is disabled.
+
+Next user-guided step: leave Adapter 1 as NAT; enable Adapter 2 as Host-only Adapter attached to VirtualBox Host-Only Ethernet Adapter, Cable Connected. This attachment has NOT yet been confirmed. Keep VM powered off until settings are verified. Stable guest/private node addresses and K3s interface selection will be configured later.
