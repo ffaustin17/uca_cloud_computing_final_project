@@ -17,6 +17,9 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
+from demo_control import database_counts
+from kubernetes_demo_support import announce, prepare_run, restore_baseline, start_forward
+
 
 def timestamp():
     return datetime.now(UTC).isoformat()
@@ -36,7 +39,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    args.output.mkdir(parents=True, exist_ok=True)
+    lock, args.output = prepare_run(args.output, "recovery")
     kube = ["/usr/local/bin/k3s", "kubectl", "-n", "timesheet-lab"]
 
     def command(*values, check=True, stdin=None):
@@ -50,6 +53,9 @@ def main():
     existing = command("get", "scaledobject", "export-workers", check=False)
     if existing.returncode == 0 or "NotFound" not in existing.stderr:
         raise RuntimeError("Fixed recovery check requires no ScaledObject and readable cluster state")
+    counts = database_counts()
+    if counts["unfinished_tasks"] or counts["pending_outbox"]:
+        raise RuntimeError("Previous work has not drained. Wait or run Reset before a new rehearsal.")
     token = ""
 
     def api(method, path, payload=None, binary=False):
@@ -57,7 +63,7 @@ def main():
         headers = {"Content-Type": "application/json"}
         if token:
             headers["Authorization"] = f"Bearer {token}"
-        request = Request("http://127.0.0.1:18080/api" + path, body, headers, method=method)
+        request = Request(base_url + path, body, headers, method=method)
         with urlopen(request, timeout=20) as response:
             content = response.read()
         return content if binary else json.loads(content)
@@ -113,16 +119,17 @@ print(json.dumps(result))
             assert hashlib.sha256(content).hexdigest() == task["checksum"]
 
     evidence = {"started_at": timestamp(), "environment": "K3s on EC2; functional recovery only", "passed": False}
-    forwarding_log = (args.output / "frontend-forward.log").open("w")
-    forward = subprocess.Popen([*kube, "port-forward", "service/frontend", "18080:80", "--address=127.0.0.1"],
-                               stdout=forwarding_log, stderr=subprocess.STDOUT)
+    forward, forwarding_log, base_url = start_forward(kube, args.output)
     try:
         def reachable():
+            if forward.poll() is not None:
+                raise RuntimeError("Private helper port-forward exited; inspect its saved log")
             try:
                 return api("GET", "/health/ready")
             except OSError:
                 return None
         wait_for(reachable, 30)
+        announce("Frontend/API ready; creating an isolated rehearsal account")
         username = "cloudcheck_" + uuid4().hex[:10]
         password = secrets.token_urlsafe(32)
         api("POST", "/auth/signup", {"username": username, "email": username + "@example.com", "password": password, "timezone": "UTC"})
@@ -137,6 +144,7 @@ print(json.dumps(result))
         database("arm", [task_id])
         evidence["crash_task_id"] = task_id
         evidence["crash_armed_at"] = timestamp()
+        announce("Task accepted and armed: worker will crash after committing, before ACK")
         command("scale", "deployment/worker", "--replicas=1")
         result = wait_for(lambda: completed(export["id"]))
 
@@ -157,6 +165,7 @@ print(json.dumps(result))
         verify_download(result)
         evidence["worker_results"] = database("verify", [task_id])
         evidence["worker_recovered_at"] = timestamp()
+        announce("PASS: worker redelivery recovered with one checksum-correct result")
 
         command("scale", "statefulset/rabbitmq", "--replicas=0")
         command("wait", "--for=delete", "pod/rabbitmq-0", "--timeout=90s")
@@ -166,6 +175,7 @@ print(json.dumps(result))
         assert database("pending", task_ids)["pending"] == 3
         api("GET", "/health/ready")
         evidence["outbox_pending_during_outage"] = 3
+        announce("Broker stopped: API stayed ready; three requests are durable in the outbox")
         evidence["accepted_during_outage"] = [request["id"] for request in accepted]
         command("scale", "statefulset/rabbitmq", "--replicas=1")
         command("rollout", "status", "statefulset/rabbitmq", "--timeout=180s")
@@ -174,16 +184,17 @@ print(json.dumps(result))
         evidence["broker_results"] = database("verify", task_ids)
         evidence["broker_recovered_at"] = timestamp()
         evidence["passed"] = True
+        announce("PASS: broker restored and all three accepted requests completed correctly")
     finally:
-        restored = [command("scale", "statefulset/rabbitmq", "--replicas=1", check=False),
-                    command("scale", "deployment/worker", "--replicas=1", check=False)]
-        evidence["restore_requests_succeeded"] = all(result.returncode == 0 for result in restored)
+        announce("Restoring broker and fixed-one worker; preserving data and evidence")
+        evidence["restore_requests_succeeded"] = restore_baseline(command)
         evidence["passed"] = evidence["passed"] and evidence["restore_requests_succeeded"]
         forward.terminate()
         forward.wait(timeout=15)
         forwarding_log.close()
         evidence["finished_at"] = timestamp()
         (args.output / "summary.json").write_text(json.dumps(evidence, indent=2))
+        lock.close()
     print(json.dumps(evidence, indent=2))
     if not evidence["passed"]:
         raise RuntimeError("Recovery verification or restoration failed; inspect saved evidence")
