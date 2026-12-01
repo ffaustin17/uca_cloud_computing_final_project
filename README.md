@@ -9,6 +9,7 @@ The central mechanisms are a PostgreSQL transactional outbox, RabbitMQ competing
 - [Accepted specification](docs/PROJECT_SPEC.md) - what we are building and why.
 - [Current progress](docs/PROGRESS.md) - what actually exists and what to do next.
 - [Complete system study guide](docs/SYSTEM_GUIDE.md) - explained architecture, code, infrastructure, diagrams, demo reasoning and cloud tradeoffs.
+- [Question-first presentation story](docs/PRESENTATION_STORY.md) - why this design, how it matches the shared explanations, and when alternatives fit.
 - [Live presentation guide](docs/LIVE_DEMO.md) - laptop startup, repeated rehearsals, technical narration and safe shutdown.
 - [Presentation creation handoff](docs/PRESENTATION_HANDOFF.md) - detailed PowerPoint brief, diagrams, evidence and full/short delivery routes.
 - [Generated presentation record](tools/presentation/README.md) - saved 43-slide deck, editable source, PowerPoint export and delivery routes.

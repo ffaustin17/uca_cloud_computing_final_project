@@ -8,6 +8,8 @@ The explanations below describe the actual repository and the EC2 deployment ver
 
 ## Reading paths
 
+For a question-first introduction matching the shared architecture discussion, start with [From a document request to a reliable cloud workflow](PRESENTATION_STORY.md). It asks why waiting becomes difficult, why accepted work needs durable state, and when different deployment choices fit. It also distinguishes our implemented CSV/PostgreSQL lab from a larger PDF/object-storage service.
+
 Read the first five chapters for the purpose and complete application flow. Chapters 6–12 explain the correctness mechanisms. Chapters 13–19 explain packaging, Kubernetes, storage, networking and scaling. Chapters 20–25 connect the repository, measurements, helpers and demo. Chapters 26–28 prepare you to explain the system and evaluate alternatives.
 
 | Part | Chapters |

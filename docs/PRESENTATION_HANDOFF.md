@@ -10,6 +10,8 @@ The repository is `C:\dev\projects\uca_cloud_computing_final_project`. Read AGEN
 
 ## 2. Sources in priority order
 
+An initial 43-slide saved presentation now exists; read its [editing/export record](../tools/presentation/README.md) before creating a replacement. This brief also governs subsequent revisions. The question-first narrative refinement below was added after that initial deck was generated; do not claim it is already applied to the saved slides.
+
 1. [PROJECT_SPEC.md](PROJECT_SPEC.md): durable intent, course context and accepted functional/reliability requirements. Do not rewrite the accepted baseline because the presenter wants a longer preparation deck.
 2. [PROGRESS.md](PROGRESS.md): actual implementation, verified state, limitations, stopped resources and commit history. Later entries supersede older checkpoints.
 3. [SYSTEM_GUIDE.md](SYSTEM_GUIDE.md): the comprehensive explanation, with definitions and 23 source diagrams; this is the conceptual/content backbone.
@@ -32,6 +34,14 @@ The argument is:
 Begin with the engineering question and a concrete user workflow. Introduce the high-level pipeline before showing transaction boundaries. Introduce pods/nodes before the physical deployment diagram. Introduce the feedback loop before presenting automatic-scaling results. End with limits and alternative designs rather than a generic “cloud is scalable” conclusion.
 
 Do not assume the audience understands broker, publisher, consumer, ACK, snapshot, outbox, pod, node, cluster or control plane. Define each as it first becomes necessary, using one short familiar explanation plus its exact role. Keep deeper definitions in notes/appendix so slides remain legible.
+
+### Preferred narrative refinement from the shared discussion
+
+Read [PRESENTATION_STORY.md](PRESENTATION_STORY.md) before revising the opening or alternatives. Follow its progression: why not return the finished file immediately; what returning early requires; how the outbox closes the acceptance/publication gap; what a broker and worker contribute; why commit-before-ACK permits recoverable duplicates; and when a different architecture would fit. Preserve the full/short route budgets and keep the concrete timesheet workflow and measured evidence central.
+
+Present synchronous generation as a valid simpler option for predictably short work. Our small CSV format does not inherently require this distributed design: the project uses it to study broader reliability and elasticity mechanisms. Introduce tools only after identifying the responsibility they implement. In alternatives, explain the conditions that favor each choice alongside its operational burden; avoid a list of cloud product names without a decision framework. Split comparisons across focused slides or notes/appendices as needed.
+
+Qualify generalizations from the shared conversation: RabbitMQ basic_consume pushes deliveries over a subscription, while SQS consumers/event source mappings poll; our three-attempt threshold is application logic; duplicate deliveries are safe only within our enforced persistence boundary, not for every external side effect; SKIP LOCKED coordinates claims without eliminating republishing; PostgreSQL deliberately holds small CSV bytes here, with S3 only an alternative; function runtime/startup limits must be verified for the selected current service mode. Do not add managed services, PDF/ZIP output, SSE/WebSockets, public URLs or VM autoscaling to diagrams of the current implementation.
 
 ## 4. Verified facts and prohibited overclaims
 
