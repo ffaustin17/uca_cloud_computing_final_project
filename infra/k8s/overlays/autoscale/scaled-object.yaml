@@ -1,0 +1,35 @@
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: rabbitmq-scaler
+  namespace: timesheet-lab
+spec:
+  secretTargetRef:
+    - {parameter: host, name: lab-secrets, key: RABBITMQ_MANAGEMENT_URL}
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: export-workers
+  namespace: timesheet-lab
+spec:
+  scaleTargetRef: {name: worker}
+  minReplicaCount: 1
+  maxReplicaCount: 2
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 0
+        scaleDown:
+          stabilizationWindowSeconds: 60
+          policies: [{type: Pods, value: 1, periodSeconds: 15}]
+  triggers:
+    - type: rabbitmq
+      metadata:
+        protocol: http
+        queueName: exports
+        mode: QueueLength
+        value: "5"
+        excludeUnacknowledged: "false"
+      authenticationRef: {name: rabbitmq-scaler}

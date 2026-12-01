@@ -1,4 +1,13 @@
 name: timesheet-lab
+x-backend: &backend
+  build: ../backend
+  image: timesheet-lab/backend:0.1.0
+  environment: &backend-env
+    DATABASE_URL: postgresql+psycopg://lab:lab@postgres:5432/timesheet
+    AMQP_URL: amqp://lab:lab@rabbitmq:5672/%2F
+    JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the root .env file}
+    WORK_ITERATIONS: ${WORK_ITERATIONS:-0}
+    WORK_DELAY_SECONDS: ${WORK_DELAY_SECONDS:-0}
 services:
   postgres:
     image: postgres:17.7-alpine
@@ -13,6 +22,45 @@ services:
       interval: 3s
       timeout: 3s
       retries: 20
+  migrate:
+    <<: *backend
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres: {condition: service_healthy}
+  api:
+    <<: *backend
+    command: ["timesheet-api"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  publisher:
+    <<: *backend
+    command: ["timesheet-publisher"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      rabbitmq: {condition: service_healthy}
+  worker:
+    <<: *backend
+    command: ["timesheet-worker"]
+    restart: unless-stopped
+    stop_grace_period: 60s
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      rabbitmq: {condition: service_healthy}
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 256M}
+  frontend:
+    build: ../frontend
+    image: timesheet-lab/frontend:0.1.0
+    ports: ["127.0.0.1:8080:80"]
+    depends_on:
+      api: {condition: service_healthy}
   rabbitmq:
     image: rabbitmq:4.2.1-management-alpine
     environment:

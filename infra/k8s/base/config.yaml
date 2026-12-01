@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lab-config
+data:
+  EXPORT_QUEUE: exports
+  TOKEN_MINUTES: "30"
+  MAX_ATTEMPTS: "3"
+  RETRY_SECONDS: "2"
+  WORK_ITERATIONS: "0"
+  WORK_DELAY_SECONDS: "0"

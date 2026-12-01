@@ -4,7 +4,7 @@ Updated: 2026-11-30 (America/Chicago). Read PROJECT_SPEC.md for accepted intent;
 
 ## Current milestone
 
-Repository initialized on `main` at `C:/dev/projects/uca_cloud_computing_final_project`. Design foundation committed as `014860f`. Backend correctness milestone implemented and verified against real PostgreSQL/RabbitMQ; component documentation accompanies it. No remote configured; no Kubernetes/cloud deployment claimed.
+Working Docker prototype at `C:/dev/projects/uca_cloud_computing_final_project`, branch `main`. Design foundation `014860f`, backend `fb29845`, typed API `58035c3`, frontend `848cab1`; subsequent focused commits add tools/telemetry, browser checks and deployment/runbooks. No remote configured; no Kubernetes/cloud deployment claimed.
 
 ## Verified environment
 
@@ -12,6 +12,7 @@ Repository initialized on `main` at `C:/dev/projects/uca_cloud_computing_final_p
 - Windows Python 3.13 and uv available; Node v24.15.0 / npm 11.12.1 available.
 - Docker engine 27.4.0 reachable outside the restricted command sandbox; no containers were running when checked.
 - Host RAM/CPU and existing VM observations are captured in PROJECT_SPEC.md. Guest Ubuntu release, SSH, and K3s are unverified.
+- Read-only VBoxManage inspection: CSCI4335-VM01 powered off, 4096 MiB RAM, 1 vCPU, NAT only, existing classroom port forwards 8081/8087/8093/8085. Its OS-type label is Ubuntu 25.04; that label does not verify the installed guest release. No VM settings were changed.
 - Project location is outside the initial chat writable roots, so filesystem/Git/Docker operations may require tool escalation. The user explicitly requested this location and authorized local incremental commits.
 
 ## Milestones
@@ -20,18 +21,21 @@ Repository initialized on `main` at `C:/dev/projects/uca_cloud_computing_final_p
 - [x] Initialize Git before implementation.
 - [x] Capture durable specification, architecture, documentation policy, and agent/handoff instructions.
 - [x] Shared backend models/migrations, immutable snapshots, auth and HTTP contracts.
-- [x] Publisher confirms/retries and worker persistence/ACK/recovery (core integration verified; process-level crash test still follows).
-- [x] Three-view frontend and export progress/downloads (TypeScript/build verified; browser interaction pending).
-- [ ] Compose run path and meaningful real-service integration checks.
-- [ ] K3s manifests, monitoring dashboard, scenario/evidence tools.
+- [x] Publisher confirms/retries and worker persistence/ACK/recovery, including actual process crash/restart.
+- [x] Three-view frontend and export progress/downloads, including desktop/mobile browser workflow check.
+- [x] Compose run path and meaningful real-service integration checks.
+- [x] K3s manifests, monitoring dashboard, scenario/evidence tools (configuration rendered; NOT cluster-deployed).
 - [ ] Actual VirtualBox deployment, repeated experiments, results/report/presentation.
 - [ ] Optional real cloud deployment after budget/scope agreement.
 
 ## Next actions
 
-1. Build/run the containerized full-stack path and verify actual process crash/recovery.
-2. Add deployment, telemetry and scenario CLI.
-3. Inspect guest Ubuntu/SSH/K3s and deploy the lab before recording evaluation results.
+1. Read AGENTS.md, PROJECT_SPEC.md and DEPLOYMENT.md. The prototype already runs; do not reimplement it or repeat passed checks without a reason.
+2. Establish guest access and verify Ubuntu/K3s state. Existing VM is powered off/NAT-only/1 vCPU. Preserve classroom settings; decide whether to use fresh lab VMs or deliberately adapt the existing guest. Do not infer installed release from its OS-type label.
+3. Free host memory, establish private host-only node networking, pin compatible K3s/KEDA versions, import images and deploy. KEDA 2.21 documents Kubernetes 1.34-1.36 compatibility; verify before installation.
+4. Verify PostgreSQL/RabbitMQ PVC restart behavior, cross-node packets/DNS, NetworkPolicy allows/denies, Prometheus targets/cAdvisor RBAC, Grafana dashboard and actual 1-to-2-to-1 scaling. Rendering is not evidence these work in a cluster.
+5. Calibrate real/bounded synthetic work and offered load; run at least 3 fixed-1/fixed-2 trials and recovery/scaling trials. Schedule the second burst at a fixed offset (the current CLI does one burst plus an observation tail). Save raw metrics/logs/config; do not claim resource savings from smoke tests.
+6. Produce report, final implemented diagram, slides/live-demo script. Optional AWS requires cost/scope/access agreement before actual provisioning.
 
 ## Evidence and limitations
 
@@ -40,5 +44,17 @@ Repository initialized on `main` at `C:/dev/projects/uca_cloud_computing_final_p
 - Covered ownership/all-or-nothing selection, range clipping, edit-resistant snapshots, empty files, consolidated task count, concurrent duplicate persistence, publication failure retention, broker redelivery after result commit, and validation; two pure tests cover DST/CSV determinism.
 - Integration services: PostgreSQL 17.7 and RabbitMQ 4.2.1 on Docker Desktop, Compose project `timesheet-lab`. These are development checks, not VirtualBox/K3s results.
 - Initial sandbox network failures were resolved by running localhost integration checks with permitted tool escalation. Dependency warnings include Pika BlockingConnection deprecation and Starlette/httpx test client deprecation; APIs currently work, but review before upgrading to future major versions. Alembic configuration warning corrected.
-- Frontend TypeScript/Vite build passes; browser interaction and production image checks are pending.
-- No image builds, Kubernetes deployment, repeated scaling trials, report, presentation, or AWS experiment yet. Do not present expected outcomes as measurements.
+- Frontend: TypeScript/Vite build passes after source formatting. `npx playwright test --reporter=line`: **1 browser workflow passed**, exercising signup, 3 jobs, one entry, selected subset (excluding another job), empty CSV, download, consolidated export; desktop/mobile screenshots visually inspected. Uses isolated headless Edge on Windows.
+- Both Docker images build. Full Compose stack starts with migrations/API health sequencing. Three-request smoke burst completed and all 3 downloads matched deterministic snapshot rendering byte-for-byte. Raw smoke runs under `artifacts/runs/`; one interrupted earlier run is retained, not treated as success. Smoke timing is not class evaluation evidence.
+- `python tools/verify_recovery.py`: **passed**. Actual worker exited 86 after result commit, Compose restarted it, real broker delivery had redelivered=true, one result remained with matching checksum. Broker stopped; API accepted 3 requests and stayed ready, all 3 intents remained pending; after broker restart all completed with matching checksums. Raw summary/log in `artifacts/recovery/`.
+- `kubectl kustomize` base, static-two/autoscale/two-vm and monitoring render locally. Prometheus v3.2.1 promtool `check config --syntax-only` passes. Full offline check correctly cannot validate cluster service-account files; no cluster scrape/RBAC/network-policy behavior is verified. Queue dashboards use RabbitMQ per-object metrics filtered to exports (excluding DLQ/test queues), and publisher gauges are role-filtered.
+- `tools/generate_openapi.py --check` passes; checked-in typed OpenAPI at docs/api/openapi.json. Local Markdown links checked and resolve. Root/backend/tools Ruff checks pass.
+- No Kubernetes deployment, repeated scaling trials, report, presentation, or AWS experiment yet. Do not present expected outcomes as measurements.
+
+## Runtime and handoff details
+
+- Local app is available at http://127.0.0.1:8080 ; API docs at http://127.0.0.1:8000/docs . The seeded disposable account is demo with default LAB_PASSWORD from tools/README.md. Browser test accounts are separate.
+- `.env` contains the generated local JWT secret and is ignored by Git. Do not overwrite it casually. Compose lab-only DB/broker account is lab/lab, loopback-bound. No cloud credentials were requested or stored.
+- Docker project is `timesheet-lab`; intended handoff state is broker running and one worker. Raw runtime artifacts are ignored by Git and retained in the project directory. Named volumes are retained.
+- Tools/local environments were initially built in the chat workspace staging area because of the project-root sandbox boundary, then synchronized into the requested repository. Staging `.venv` and node_modules are intentionally NOT copied; use uv sync/npm ci in the actual checkout for host-side development. Docker execution does not depend on those host environments.
+- Important remaining prototype limits: no immediate JWT revocation; memory-only browser session; bounded inputs/no job-entry pagination; one producer may limit offered load; metrics storage ephemeral; permanent task failures have no user retry action yet; local-path storage and single DB/broker/control plane are not HA. See contracts/evaluation for exact semantics.

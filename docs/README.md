@@ -18,5 +18,9 @@ Each of the shared backend, API, publisher, worker, and frontend must have a REA
 - Publisher: [README](../backend/src/timesheet_lab/publisher/README.md), [architecture](../backend/src/timesheet_lab/publisher/ARCHITECTURE.md), [interfaces](../backend/src/timesheet_lab/publisher/API.md).
 - Worker: [README](../backend/src/timesheet_lab/worker/README.md), [architecture](../backend/src/timesheet_lab/worker/ARCHITECTURE.md), [interfaces](../backend/src/timesheet_lab/worker/API.md).
 - Frontend: [README](../frontend/README.md), [architecture](../frontend/ARCHITECTURE.md).
+- [Generated OpenAPI](api/openapi.json): typed HTTP request/response contract.
+- [Deployment](DEPLOYMENT.md): Docker quick start, verification, K3s/VM setup and limitations.
+- [Evaluation](EVALUATION.md): repeatable experiments, measurement definitions, evidence.
+- [Operator tools](../tools/README.md): workloads, explicit failure control, telemetry export.
 
 Report verification honestly; source/configuration availability is different from a deployed and measured system.

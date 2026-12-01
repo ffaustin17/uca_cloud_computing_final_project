@@ -22,4 +22,30 @@ The central mechanisms are a PostgreSQL transactional outbox, RabbitMQ competing
 | `tools/` | Reproducible workloads, controlled failures, evidence collection |
 | `docs/` | Architecture, contracts, evaluation, deployment, progress |
 
-Implementation and run instructions are added alongside the corresponding milestone. Check the progress document for verified commands and limitations; this initial commit establishes the agreed design, not a working deployment.
+## Run the application
+
+With Python and Docker Linux containers available, create a private environment file once on a fresh checkout:
+
+```sh
+python -c "from pathlib import Path; import secrets; Path('.env').write_text('JWT_SECRET='+secrets.token_urlsafe(48)+'\nWORK_ITERATIONS=0\nWORK_DELAY_SECONDS=0\n', encoding='utf-8')"
+docker compose --env-file .env -f infra/compose.yaml up -d --build --wait
+```
+
+Open http://127.0.0.1:8080 . Create an account, add a job, record time, then generate exports in Timesheets. API reference: http://127.0.0.1:8000/docs . Tokens are memory-only in the browser; reloading requires signing in again. Do not overwrite an existing `.env` when restarting the stack.
+
+## Components and operations
+
+- Backend [README](backend/README.md) and [architecture](backend/ARCHITECTURE.md).
+- API [README](backend/src/timesheet_lab/api/README.md) and [HTTP contract](backend/src/timesheet_lab/api/API.md); checked-in [OpenAPI JSON](docs/api/openapi.json).
+- Publisher [README](backend/src/timesheet_lab/publisher/README.md) and [interfaces](backend/src/timesheet_lab/publisher/API.md).
+- Worker [README](backend/src/timesheet_lab/worker/README.md) and [interfaces](backend/src/timesheet_lab/worker/API.md).
+- Frontend [README](frontend/README.md) and [architecture](frontend/ARCHITECTURE.md).
+- [Deployment/runbook](docs/DEPLOYMENT.md), [evaluation protocol](docs/EVALUATION.md), [operator tools](tools/README.md).
+
+The Docker path is for development and correctness verification. The final class evaluation targets Ubuntu VMs on VirtualBox with K3s. Kubernetes/KEDA/network-policy/monitoring source is provided; consult the progress document for actual deployment verification. The baseline has a single database, broker, and control plane; worker replicas do not imply replicated storage or physical-host high availability.
+
+## Development and verification
+
+From backend: `uv sync --extra dev --locked`, `uv run ruff check .`, `uv run pytest -m 'not integration'`. Real-service tests require a dedicated PostgreSQL database ending in `_test`; see the deployment guide before enabling them. From frontend: `npm ci`, `npm run build`, `npx playwright test` with the local stack running. The root Ruff configuration covers Python operator tools too.
+
+Regenerate OpenAPI with the installed backend environment: `python tools/generate_openapi.py`; verify freshness with `--check`. Keep component docs/contracts aligned with code. Local focused commits are the working record; raw runs/browser artifacts and secrets are ignored by Git. No results should be described as measured until their evidence exists.
