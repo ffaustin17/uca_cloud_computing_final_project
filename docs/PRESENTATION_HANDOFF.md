@@ -6,6 +6,8 @@ Create a professional, technically substantive PowerPoint presentation for **A L
 
 The requested output is the presentation deliverable, suitable for PowerPoint/.pptx, with editable text, tables/charts and preferably editable system diagrams, detailed speaker notes, and both delivery routes. Follow the presentation skill and currently supported destination/export workflow in your own chat. Do not silently substitute a PDF, screenshots or a prose outline for the requested presentation. Do not start a new chat or publish/share externally unless the user asks. This file is a build brief, not an existing slide deck.
 
+**Latest editorial direction:** this is a cloud-computing presentation supported by a working application. Select the essential mechanisms and explain them clearly. The comprehensive study guide is preparation/reference material, not a script to reproduce on slides. The voice and scope rules in section 3 govern the more granular reference material later in this brief.
+
 The repository is `C:\dev\projects\uca_cloud_computing_final_project`. Read AGENTS.md first and preserve its boundaries. Local commits are authorized; public pushing/publishing is separate. Read the current sources below before making factual claims. **Do not start AWS nodes, rebuild images, change workloads, run destructive test fixtures or deploy infrastructure merely to create the slides.** Use saved evidence. The last verified state was both retained EC2 instances stopped by user request on December 1, 2026.
 
 ## 2. Sources in priority order
@@ -42,6 +44,50 @@ Read [PRESENTATION_STORY.md](PRESENTATION_STORY.md) before revising the opening 
 Present synchronous generation as a valid simpler option for predictably short work. Our small CSV format does not inherently require this distributed design: the project uses it to study broader reliability and elasticity mechanisms. Introduce tools only after identifying the responsibility they implement. In alternatives, explain the conditions that favor each choice alongside its operational burden; avoid a list of cloud product names without a decision framework. Split comparisons across focused slides or notes/appendices as needed.
 
 Qualify generalizations from the shared conversation: RabbitMQ basic_consume pushes deliveries over a subscription, while SQS consumers/event source mappings poll; our three-attempt threshold is application logic; duplicate deliveries are safe only within our enforced persistence boundary, not for every external side effect; SKIP LOCKED coordinates claims without eliminating republishing; PostgreSQL deliberately holds small CSV bytes here, with S3 only an alternative; function runtime/startup limits must be verified for the selected current service mode. Do not add managed services, PDF/ZIP output, SSE/WebSockets, public URLs or VM autoscaling to diagrams of the current implementation.
+
+### Explanatory voice to use throughout
+
+Synthesize the voice of the shared answers: conversational, concrete, technically confident and easy to follow. Sound like an engineer patiently walking someone through what actually happens. Use original wording in this voice rather than copying the answers. Apply it consistently to slide titles, captions, transitions, spoken notes and tradeoff explanations.
+
+- Start from a recognizable situation or a practical question: a user asks for a document; requests arrive together; a worker stops halfway through. Let the technical concept answer a need the audience already understands.
+- Explain the action before naming the mechanism: “We save the request and the promise to send its work ticket together. That saved promise is the outbox.” Introduce vocabulary at the moment it becomes useful.
+- Build a causal chain in short connected sentences: what happens, why it matters, and what follows. Prefer “The queue grows, so the system starts another worker” to a stack of product names and abstract nouns.
+- Use a familiar picture briefly, then connect it to the actual component. “Think of the queue as waiting work tickets” helps; extending the analogy through every database and network detail becomes distracting. A diagram's arrows and captions should carry the same explanation.
+- Use occasional plain-language restatements such as “Basically, the API records the order; the worker makes the file.” Keep the important precision: recording an order is different from finishing it, and retrying work may repeat computation.
+- Introduce a tradeoff with “This works well when...” and “The cost is...”. Acknowledge that a simpler synchronous design can be reasonable. Explain why we selected this architecture for the experiment without claiming everyone needs it.
+- Be direct about evidence: “We stopped the broker and checked that the saved requests completed after it returned.” Keep limitations close to the claim they qualify, in one useful sentence rather than a long defensive detour.
+- Avoid acronym-heavy definitions, textbook paragraphs, marketing superlatives and a tone that assumes the audience already knows the answer. Clear language should preserve technical meaning; it does not require a lecture on every implementation detail.
+
+Examples of the intended voice, written for this system:
+
+| Topic | Example phrasing |
+| --- | --- |
+| Accepting work | “The browser gets a receipt first. It can check back for the file instead of keeping the original request open.” |
+| Broker and workers | “RabbitMQ keeps the work tickets until workers can handle them. Each worker takes a task and generates its file.” |
+| Acknowledgement | “The worker saves the result before telling the queue it is finished. If it crashes between those steps, the task can come back; the saved result lets us recognize it.” |
+| Orchestration | “We tell Kubernetes how many copies should be running. It places them on the machines and replaces a failed pod.” |
+| Scaling | “KEDA watches the queue. When more work is waiting, it supplies the signal used to request more worker pods. Our lab allows one or two, on the same compute machine.” |
+| Alternative designs | “If files became large, object storage would be a better candidate. We would also need to coordinate the uploaded file with the database record that says it is ready.” |
+
+### Main presentation scope: the cloud essentials
+
+The audience should leave able to explain the problem, trace one request through the architecture, understand communication and persistent state, describe orchestration and scaling, interpret the scenario tests, and discuss alternative cloud choices. The timesheet app provides a concrete example and live evidence. Its internal feature catalogue, helper implementation and database concurrency mechanics do not need equal airtime.
+
+| Essential question | Main presentation treatment | Depth to reserve for notes, appendix or questions |
+| --- | --- | --- |
+| Why separate accepting work from doing it? | Short synchronous-versus-asynchronous comparison, then a brief user workflow | Full endpoint catalogue, authentication internals, CSV formatting and date-range edge cases |
+| What runs where? | One logical pipeline and one two-node EC2/K3s placement view; define container, pod, node and cluster as needed | Every manifest, process entrypoint, build command, resource value and Kubernetes internal component |
+| How do components communicate? | Trace browser HTTP, database reads/writes and broker task delivery; distinguish user requests from background work and control signals | Port inventory, VXLAN packet wrapping, detailed DNS names and SSH command mechanics |
+| What keeps work and results safe? | Saved inputs, durable outbox, result-before-ACK and duplicate-safe persistence, explained as one concise reliability story | Isolation-level theory, row-lock sequence, SQL constraints, thread/heartbeat details and every failure window |
+| How is it orchestrated and scaled? | Kubernetes maintains desired pods; KEDA/HPA reacts to queue demand; show the one–two–one loop and its bounds | Scheduler/kubelet internals, every controller setting and a derivation of the scaling formula |
+| What did we test and observe? | State each scenario's question, introduce the controlled action, show the outcome; include the measured one/two/automatic comparison and synthetic-workload caveat | Helper code, polling loops, temporary users/ports, raw logs and all per-run samples |
+| What would we choose differently? | Conditions favoring simpler synchronous work, managed containers/queues, functions and object storage; explain a few meaningful tradeoffs | Exhaustive service catalogues, speculative pricing and a second complete deployment design |
+
+Keep a short explanation of persistent storage, private access and the single-node failure boundary in the main route. Keep orchestration and communication understandable even when optional slides are skipped. The main audience does not need to learn every step the operator performs to prepare the lab.
+
+For each live scenario, explain **question -> controlled action -> visible observation -> supported conclusion**. For example: “Can accepted requests survive a broker outage? We stop the broker, submit work, bring it back, and check the completed results.” Show enough output to establish that outcome; the helper's implementation belongs in reserve. Prefer one understandable architecture diagram with a highlighted path to several detailed code walkthroughs.
+
+Use the longer route for clearer explanations, diagram builds, tradeoffs and audience discussion, rather than filling every extra minute with lower-level internals. Use the shorter route to preserve the same argument with fewer examples. This scope direction supersedes any reading of the section 6/7 reference plan that would require all its technical details to be spoken or placed on main slides.
 
 ## 4. Verified facts and prohibited overclaims
 
@@ -83,7 +129,7 @@ Prefer native tables and charts for measured results. Show seconds and tasks/sec
 
 ## 6. Main deck structure and route timing
 
-The following is a content/route specification, not a requirement to crowd one idea onto one slide. Split a slide into focused views if needed, preserve stable IDs such as S08a/S08b, and keep the combined timing budget. A zero in the short column means skip without breaking the core argument. Put route guidance in presenter notes or hidden agenda/navigation, not as distracting audience-facing scaffolding.
+The following records the initial deck's content map and route budgets. It is a reference for editing that saved deck, not a requirement that every topic retain a standalone main slide. Apply section 3's essential-scope rule when revising: combine reliability explanations, move deeper views to the appendix, and reuse time for the cloud story and tradeoffs. Split a diagram when needed for legibility. Preserve stable IDs or document a clear mapping if slides move. Recompute and rehearse both route totals after restructuring; the totals below describe the existing route until that work is actually done. A zero in the short column means skip without breaking the core argument. Put route guidance in presenter notes or hidden agenda/navigation, not as distracting audience-facing scaffolding.
 
 | ID | Audience-facing subject | Principal visual | Full seconds | Short seconds |
 | --- | --- | --- | ---: | ---: |
@@ -124,11 +170,13 @@ S14 runs **Recovery once**, because that helper already includes both worker and
 
 ## 7. Content and speaker-note directions by section
 
+These are factual reference and reserve-content directions, selected according to section 3. They do not require teaching every detail during the talk. In particular, S06–S13 should form a compact reliability explanation, not dominate the presentation with transaction internals. Use the core spoken explanation first and put implementation detail in a clearly optional deeper-note paragraph or appendix.
+
 ### S01–S05: make the problem and the units concrete
 
 Use the exact project title and presenter/course identity. On S02 distinguish the product from the experiment: timesheets supply a real workflow, while reliability and elasticity are the research questions. Avoid implying that tiny CSVs inherently require a distributed platform; acknowledge that the prototype deliberately exposes mechanisms relevant to heavier/burstier document work.
 
-For S03, use a prepared personal presentation account with three jobs and an eight-hour entry already present. Show owned data, select Acme/Empty Studio but not Burger King, generate separate files including the header-only file, then consolidated output and a download. Do not spend the short route typing every signup field live. The app's token is memory-only and expires after thirty minutes; sign in shortly before presenting. If showing signup, explain that frontend signup/login are separate HTTP operations.
+For S03, use prepared data and briefly show selecting jobs, requesting an export, observing completion and downloading a file. One clear path is sufficient; separate/consolidated and empty-job behavior can support a question or a longer demonstration if useful. Avoid turning the UI segment into a feature tour. Operator preparation: the app's token is memory-only and expires after thirty minutes; sign in shortly before presenting. Signup fields and authentication mechanics belong outside the main flow.
 
 S04 should visually count **one request -> two tasks -> two files** versus **one request -> one task -> one combined file**. Define “job” as employment relationship so it is not confused with an export task or Kubernetes Job. In S05 keep the first overview focused on the data flow. Explain the publisher/broker/worker as dispatcher/waiting-ticket server/executor, then use the exact names. PostgreSQL is authoritative; RabbitMQ is the work notification queue.
 
@@ -219,7 +267,7 @@ After the actual talk, export and stop both existing nodes; do not terminate ret
 
 ## 10. Speaker notes and appendix requirements
 
-Every substantive slide needs notes containing a complete explanation, not just a repeat of its title. Include the term definition, how to read the visual, the main causal relationship, the evidence or assumption, and a transition to the next core slide. For optional slides, include the one-sentence bridge to use when skipping. For demo slides, include command, expected stages, pass criteria, total timing and fallback. Short-route notes should say what to omit without leaving an unexplained pronoun or acronym in the following slide.
+Every substantive slide needs notes containing a useful explanation, not just a repeat of its title. Write a concise **spoken core** in section 3's voice: explain the visual, causal relationship, evidence and transition, defining new terms only as needed. Separate optional **deeper reference** from that spoken core so preparation material is not mistaken for narration. Operator-only demo notes can contain commands, expected stages, pass criteria, timing and fallback; the audience-facing explanation should stay focused on the scenario's question and outcome. For optional slides, include the one-sentence bridge to use when skipping. Short-route notes should say what to omit without leaving an unexplained pronoun or acronym in the following slide.
 
 Suggested appendix material, separate from timed main content:
 
@@ -240,10 +288,12 @@ The appendix may be several more slides if a diagram requires it. It is not a du
 
 Before delivery, verify the deck's factual claims against source and recompute chart values. Confirm that the actual architecture contains no invented managed services, extra clusters, replicated databases or autoscaled EC2 nodes. Check both route totals including the live execution overlap; rehearse short-route transitions by reading only core slides and notes.
 
+Also read the spoken core aloud as an audience member: can someone explain the architecture, communication, orchestration, scaling, tests and tradeoffs without hearing the appendix? Does every technical detail in the main route support one of those points? Move details that do not earn that airtime into reserve. Check that the preferred explanatory voice persists through infrastructure/results slides as well as the opening.
+
 Render and visually inspect **every slide**, including appendix, at presentation and thumbnail scales. Fix clipped/overlapping text, dangling connectors, tiny labels, low contrast and overly wide/shallow decorative cards. Diagram labels must remain readable when projected. Check notes, route markers, table alignment, chart units, source attribution and image quality. Verify text/editability and export/save success using the available presentation tooling. Say PowerPoint itself was checked only if it was actually opened there.
 
 Deliver the requested PowerPoint-compatible presentation through the supported workflow, with a concise indication of how to use the long/short route and any material remaining limitation. Preserve a local source/build record if appropriate. Do not leave placeholder screenshots or fabricate a live demo video. No need to ask the presenter to approve an outline before producing the already-authorized concrete deck unless a genuinely necessary input is missing.
 
 ## 12. Copyable opening instruction for the next chat
 
-> Read AGENTS.md and docs/PRESENTATION_HANDOFF.md in C:\dev\projects\uca_cloud_computing_final_project, then the sources listed there. Create the professional engineering PowerPoint presentation described in that handoff, including its 20–25 minute and 12–15 minute routes, live-demo integration, many explained system diagrams, measured results, detailed speaker notes and neutral/sharp/near-square design constraints. Use the actual implementation and saved evidence; keep AWS nodes stopped and do not deploy or run cloud experiments to make slides. Follow the currently available presentation skill and validate every slide. Build the presentation, rather than returning another outline.
+> Read AGENTS.md and docs/PRESENTATION_HANDOFF.md in C:\dev\projects\uca_cloud_computing_final_project, then the sources listed there and the existing saved-deck record. Produce or revise the professional engineering PowerPoint presentation described in that handoff, including its 20–25 minute and 12–15 minute routes, live-demo integration, explained diagrams, measured results and neutral/sharp/near-square design constraints. Apply section 3's conversational, concrete technical voice throughout. Focus the main route on the problem, architecture, communication, orchestration, scaling, scenario evidence and tradeoffs. Keep detailed implementation and helper mechanics in optional notes/appendices; do not turn the system study guide into a slide-by-slide lecture. Use actual implementation and saved evidence; keep AWS nodes stopped and do not deploy or run cloud experiments to make slides. Follow the presentation skill, validate every slide and recompute timings after restructuring. Deliver the concrete presentation rather than another outline.
