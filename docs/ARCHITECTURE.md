@@ -20,7 +20,7 @@ flowchart LR
   Grafana -.->|queries| Prometheus
 ```
 
-This diagram describes the target. See PROGRESS.md for implemented and verified portions. Monitoring will also scrape publisher/worker and Kubernetes resource metrics.
+This logical flow is implemented. See PROGRESS.md for actual deployed verification and limitations. Monitoring also scrapes publisher/worker, Kubernetes object state and container resource metrics. The [complete system study guide](SYSTEM_GUIDE.md) explains these mechanisms, the current EC2 mapping and their failure boundaries in depth.
 
 ## Boundaries
 

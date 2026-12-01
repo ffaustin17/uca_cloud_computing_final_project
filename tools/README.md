@@ -48,3 +48,16 @@ python tools/capture_metrics.py --start 2026-11-30T18:00:00Z --end 2026-11-30T18
 ```
 
 The metrics exporter saves raw Prometheus queries/responses for CPU, memory, desired/ready workers, queue depth and outbox. Missing series remain missing; do not turn them into zero. Integrate CPU cores and replica counts over the same window only after checking sample coverage. Logs and `artifacts/operator-events.jsonl` supply failure markers. CPU-/worker-seconds are resource proxies, not cloud charges.
+
+## Offline system study reader
+
+The canonical [system guide](../docs/SYSTEM_GUIDE.md) contains explained Mermaid diagrams. `render_system_guide.mjs` builds `artifacts/system-guide/index.html`, a standalone offline reader with embedded SVGs, chapter navigation and expandable diagrams. It also exports all SVGs and `diagram-manifest.json` for presentation reuse. Opening the generated HTML needs no AWS connection, CDN or JavaScript package installation.
+
+To rebuild from repository root, use Node.js and the frontend's locked Playwright development dependency (installed Edge on Windows, or an installed Playwright Chromium on Linux). Install renderer-only pinned libraries into ignored artifacts, then run:
+
+```powershell
+npm install --prefix artifacts/system-guide-renderer --save-exact --ignore-scripts --no-audit --no-fund mermaid@12.4.0 marked@18.4.0
+node tools/render_system_guide.mjs
+```
+
+The renderer serves only its Mermaid build assets on temporary loopback HTTP while rendering in a headless browser, then closes browser/server. The final document embeds the rendered SVG and needs none of that runtime. It does not start AWS, change application dependencies/images, use the private SSH key or deploy anything. Preserve the canonical Markdown and regenerate after editing it so the embedded source hash remains current.
