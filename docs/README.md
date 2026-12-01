@@ -6,6 +6,7 @@
 - [PROGRESS.md](PROGRESS.md): living milestone status, checks, limitations, handoff instructions.
 - [SYSTEM_GUIDE.md](SYSTEM_GUIDE.md): extensive end-to-end study guide with explained diagrams, terminology, actual deployment and alternative cloud designs.
 - [PRESENTATION_HANDOFF.md](PRESENTATION_HANDOFF.md): standalone engineering PowerPoint build brief, demo-inclusive 20–25/12–15 minute routes, visual design and speaker-note requirements.
+- [Presentation source and saved-deck record](../tools/presentation/README.md): generated 43-slide deck, delivery routes, editing instructions and local screenshot fallback.
 - [LIVE_DEMO.md](LIVE_DEMO.md): current laptop/EC2 presentation instructions, repeatable helpers, timing and fallback.
 - [LIVE_DEMO_RESULTS.md](LIVE_DEMO_RESULTS.md): measured repeated rehearsals, workload disclosure and evidence references.
 - [ARCHITECTURE.md](ARCHITECTURE.md): logical/physical design and failure boundaries.

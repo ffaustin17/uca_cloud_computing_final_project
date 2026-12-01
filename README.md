@@ -11,6 +11,7 @@ The central mechanisms are a PostgreSQL transactional outbox, RabbitMQ competing
 - [Complete system study guide](docs/SYSTEM_GUIDE.md) - explained architecture, code, infrastructure, diagrams, demo reasoning and cloud tradeoffs.
 - [Live presentation guide](docs/LIVE_DEMO.md) - laptop startup, repeated rehearsals, technical narration and safe shutdown.
 - [Presentation creation handoff](docs/PRESENTATION_HANDOFF.md) - detailed PowerPoint brief, diagrams, evidence and full/short delivery routes.
+- [Generated presentation record](tools/presentation/README.md) - saved 43-slide deck, editable source, PowerPoint export and delivery routes.
 - [Architecture](docs/ARCHITECTURE.md) - system boundaries, data flow, networking, persistence, and deployment.
 - [Documentation map](docs/README.md) - component and operational navigation.
 - [Agent instructions](AGENTS.md) - working and handoff rules.
@@ -44,7 +45,7 @@ Open http://127.0.0.1:8080 . Create an account, add a job, record time, then gen
 - Worker [README](backend/src/timesheet_lab/worker/README.md) and [interfaces](backend/src/timesheet_lab/worker/API.md).
 - Frontend [README](frontend/README.md) and [architecture](frontend/ARCHITECTURE.md).
 - [Deployment/runbook](docs/DEPLOYMENT.md), [evaluation protocol](docs/EVALUATION.md), [operator tools](tools/README.md).
-- Optional [EC2/K3s lab](infra/aws/README.md): deployed and functionally verified on 2026-12-01; both nodes stopped for retention. See [progress](docs/PROGRESS.md) for actual state and pending comparative trials.
+- Optional [EC2/K3s lab](infra/aws/README.md): deployed and functionally verified on 2026-12-01; both nodes stopped for retention. See [progress](docs/PROGRESS.md) for saved concurrency trials and pending representative resource evaluation.
 
 The Docker path is for development and correctness verification. The final class evaluation targets Ubuntu VMs on VirtualBox with K3s. Kubernetes/KEDA/network-policy/monitoring source is provided; consult the progress document for actual deployment verification. The baseline has a single database, broker, and control plane; worker replicas do not imply replicated storage or physical-host high availability.
 
