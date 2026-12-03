@@ -25,8 +25,10 @@ from timesheet_lab.shared.exports import render_csv
 from timesheet_lab.shared.models import ExportRequest, ExportResult, ExportTask, now
 from timesheet_lab.shared.observability import (
     configure_logging,
+    csv_rendering,
     event,
     export_latency,
+    modeled_wait,
     operations,
     processing,
 )
@@ -63,14 +65,32 @@ def process_task(task_id: UUID) -> Outcome:
         session.commit()
     try:
         with processing.time():
+            started = time.perf_counter()
+            content, filename, rows, checksum = render_csv(data, job_id)
+            render_seconds = time.perf_counter() - started
+            csv_rendering.observe(render_seconds)
             # Optional disclosed synthetic work is controlled by operator environment,
-            # not public API input. Defaults perform real CSV generation only.
+            # not public API input. Cost uses this task's actual output row count;
+            # consolidated exports include all selected jobs. No DB lock is held.
             digest = b"timesheet-lab"
             for _ in range(settings.work_iterations):
                 digest = hashlib.sha256(digest).digest()
-            if settings.work_delay_seconds:
-                time.sleep(settings.work_delay_seconds)
-            content, filename, rows, checksum = render_csv(data, job_id)
+            delay = settings.modeled_delay(rows)
+            started = time.perf_counter()
+            if delay:
+                time.sleep(delay)
+            wait_seconds = time.perf_counter() - started if delay else 0
+            modeled_wait.observe(wait_seconds)
+            event(
+                "task_work_finished",
+                task_id=task_id,
+                rows=rows,
+                csv_render_seconds=render_seconds,
+                work_model=settings.work_model,
+                modeled_wait_seconds=delay,
+                observed_wait_seconds=wait_seconds,
+                legacy_iterations=settings.work_iterations,
+            )
         with Session() as session:
             task = session.scalar(
                 select(ExportTask).where(ExportTask.id == task_id).with_for_update()

@@ -14,8 +14,8 @@ Complete gates in order. A gate passes when its acceptance evidence is recorded 
 | --- | --- | --- |
 | 0 | Record the accepted scope and gate criteria | Complete: planning only |
 | 1 | Establish the local baseline and environment | Complete: see GATE1_BASELINE.md |
-| 2 | Seed meaningful users and calibrate task sizes | In progress |
-| 3 | Implement live traffic and publisher controls | Pending |
+| 2 | Seed meaningful users and calibrate task sizes | Complete: see GATE2_RESULTS.md |
+| 3 | Implement live traffic and publisher controls | Next |
 | 4 | Separate and verify recovery scenarios | Pending |
 | 5 | Make Grafana explain each stage | Pending |
 | 6 | Rehearse locally with Compose and validate Kubernetes configuration | Pending |
@@ -57,6 +57,8 @@ Define the small controller contract before implementation: session lifecycle, c
 **Exit evidence:** baseline check results on isolated Compose services, environment inventory and the controller contract. A local Kubernetes installation is not required.
 
 ## Gate 2 Seed users and calibrate task sizes
+
+Completed December 3, 2026. [GATE2_RESULTS.md](GATE2_RESULTS.md) records full dataset/API verification, measured rendering and observed two-consumer size/concurrency behavior. [DEMO_DATA.md](DEMO_DATA.md) documents the reproducible commands.
 
 Create repeatable, isolated fixtures for three users with different job counts, dates, notes and work patterns. Use plausible working hours across approximately 18-24 months. Seed outside timed demonstrations; repeat preparation safely without replacing other users' data.
 
@@ -154,4 +156,4 @@ Export and checksum cloud evidence. Verify interruption/reset, zero unfinished w
 
 ## Next execution step
 
-Begin Gate 2 with repeatable user fixtures and measured rendering/processing calibration. Use the Gate 1 isolated setup and preserve its baseline evidence. Update this gate table as evidence is obtained; do not mark later gates complete based on this plan.
+Begin Gate 3 using the seeded fixture recipe, calibrated candidate profiles and controller contract. Implement live controls against an isolated Compose environment and preserve earlier evidence. Update this gate table as evidence is obtained; do not mark later gates complete based on this plan.

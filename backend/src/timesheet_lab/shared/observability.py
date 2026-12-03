@@ -8,6 +8,10 @@ from prometheus_client import Counter, Gauge, Histogram
 
 operations = Counter("lab_operations_total", "Role operation outcomes", ["role", "outcome"])
 processing = Histogram("lab_processing_seconds", "CSV processing duration")
+csv_rendering = Histogram("lab_csv_render_seconds", "Actual CSV rendering wall time")
+modeled_wait = Histogram(
+    "lab_modeled_wait_seconds", "Observed synthetic wait wall time, not CPU work"
+)
 backlog = Gauge("lab_outbox_pending", "Unpublished outbox rows")
 task_states = Gauge("lab_tasks", "Durable task count by status", ["status"])
 outbox_age = Gauge("lab_outbox_oldest_seconds", "Age of oldest unpublished intent")

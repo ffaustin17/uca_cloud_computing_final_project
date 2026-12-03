@@ -53,6 +53,16 @@ backend/.venv/Scripts/python.exe -m timesheet_lab.demo.calibration --output arti
 
 The command renders thirty repetitions of each of thirty-nine task cases. It verifies deterministic output and independent fixture expectations, then saves raw render samples, median/p95 times, row counts, checksums and proposed row-model waits. It does not sleep or claim a CPU speedup. Run it against a fresh output filename.
 
-Actual local rendering on December 3 was submillisecond to several milliseconds for these inputs, so a visible document-generation stage needs an explicit service-time model. The pure rows-v1 model proposes one second plus 0.02 seconds per actual output row, capped at eighteen seconds. Its implementation hard-limits the configurable maximum to thirty seconds. Runtime worker integration and observed concurrent-processing evidence are the next part of Gate 2.
+Actual local rendering on December 3 was submillisecond to several milliseconds for these inputs, so a visible document-generation stage needs an explicit service-time model. WORK_MODEL=rows-v1 adds one second plus 0.02 seconds per actual output row, capped at eighteen seconds by default. Its implementation hard-limits the configurable maximum to thirty seconds and rejects mixing with legacy fixed-delay/iteration controls. Defaults leave the model disabled. Rendering and modeled wait are measured separately, outside database locks, and completed redeliveries skip both.
+
+The calibration report includes the exact six-request mix and candidate normal/busy/burst per-user intervals of 30/10/3 seconds. Across all three users these offer 0.411/1.233/4.11 modeled service-seconds per second. They are sizing estimates for Gate 3/6 calibration, not observed autoscaling or CPU throughput.
+
+For a live size/concurrency check, configure two real consumers with the default rows-v1 settings and run:
+
+```powershell
+backend/.venv/Scripts/python.exe -m timesheet_lab.demo.size_check --state-file artifacts/demo-data/private.json --output artifacts/demo-data/size-check.json
+```
+
+This starts Alice's 738-row annual consolidated export, waits until it is processing, then submits Bob's 36-row monthly export. It requires Bob to finish while Alice remains processing, validates both files against fixture expectations, records acceptance-to-commit times, and retains accepted IDs on failure. Worker counts are operator-configured; this is actual consumer concurrency with modeled service time. It neither provisions nor proves Kubernetes autoscaling.
 
 The same snapshot and output mode always determine the same task row count. A consolidated report includes all selected rows; separate reports each bear their own selected job's rows. Keep fixture version, seed, request schedule, model settings and per-worker resources fixed within comparisons. Local measurements remain separate from AWS evidence.

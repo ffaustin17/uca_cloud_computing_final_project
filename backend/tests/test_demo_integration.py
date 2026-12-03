@@ -114,3 +114,48 @@ def test_fixture_oracle_checks_real_immutable_exports_across_dst(client):
             total_seconds += result["seconds"]
             assert process_task(UUID(task["id"])).duplicate
         assert total_seconds == 18000  # Three hours across DST plus two before month end.
+
+
+def test_worker_model_uses_task_rows_and_completed_redelivery_skips_wait(client, monkeypatch):
+    import time
+    from types import SimpleNamespace
+    from uuid import UUID
+
+    from timesheet_lab.demo.fixtures import END, START, expected_rows
+    from timesheet_lab.worker import main as worker
+
+    person = build_persona("alice")
+    person = replace(person, entries=person.entries[:20])
+    owner = credentials("fixture_model")
+    seed_persona(client, person, owner, lambda: None)
+    delays = []
+    monkeypatch.setattr(
+        worker,
+        "settings",
+        replace(worker.settings, work_model="rows-v1", work_delay_seconds=0, work_iterations=0),
+    )
+    monkeypatch.setattr(
+        worker, "time", SimpleNamespace(perf_counter=time.perf_counter, sleep=delays.append)
+    )
+    reverse = {value: key for key, value in owner["jobs"].items()}
+    for mode in ("separate", "consolidated"):
+        export = request(
+            client,
+            "POST",
+            "/exports",
+            json={
+                "job_ids": list(owner["jobs"].values()),
+                "start_date": START.isoformat(),
+                "end_date": END.isoformat(),
+                "output_mode": mode,
+            },
+        ).json()
+        for task in export["tasks"]:
+            keys = [reverse[task["job_id"]]] if task["job_id"] else list(owner["jobs"])
+            count = len(expected_rows(person, keys, START, END))
+            previous = len(delays)
+            assert worker.process_task(UUID(task["id"])).action == "ack"
+            assert delays[-1] == 1 + 0.02 * count
+            assert worker.process_task(UUID(task["id"])).duplicate
+            assert len(delays) == previous + 1
+    assert delays[-1] > max(delays[:-1])

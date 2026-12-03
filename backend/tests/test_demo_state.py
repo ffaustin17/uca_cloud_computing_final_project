@@ -45,3 +45,17 @@ def test_credentials_and_non_http_urls_are_rejected(tmp_path, url):
     with pytest.raises(ValueError):
         load_state(path, "test_fixture", 6397, url)
     assert not path.exists()
+
+
+def test_size_check_missing_state_does_not_create_evidence_or_private_file(tmp_path, monkeypatch):
+    from timesheet_lab.demo.size_check import main
+
+    private = tmp_path / "artifacts/private.json"
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        "sys.argv", ["size-check", "--state-file", str(private), "--output", str(private)]
+    )
+    with pytest.raises(SystemExit) as result:
+        main()
+    assert result.value.code == 2
+    assert not private.exists()

@@ -52,5 +52,11 @@ Tests may reset the configured test database. They must never target the applica
 | RETRY_SECONDS | 2 | Consumer dependency retry delay |
 | WORK_ITERATIONS | 0 | Disclosed synthetic SHA-256 loop per new result |
 | WORK_DELAY_SECONDS | 0 | Disclosed synthetic wait per new result |
+| WORK_MODEL | none | rows-v1 enables a bounded wait based on actual output rows |
+| WORK_BASE_SECONDS | 1 | Fixed overhead for rows-v1 |
+| WORK_SECONDS_PER_ROW | 0.02 | Added seconds per actual task output row |
+| WORK_MAX_SECONDS | 18 | rows-v1 cap; configuration permits at most 30 seconds |
 
 Synthetic work defaults to zero and is operator-controlled. Generation errors consume attempts; an unavailable DB before attempt recording does not. Publisher retries remain durable and unbounded with capped backoff because accepted work must not be discarded during an outage.
+
+WORK_MODEL=rows-v1 requires the legacy iteration/fixed-delay controls to remain zero. It waits after actual CSV generation, outside database locks, using min(maximum, base + row count * cost). Consolidated tasks count all selected rows; completed redeliveries skip generation and the wait. Model settings are startup configuration, fixed within a run. [Demo data and calibration](../docs/DEMO_DATA.md) documents measured rendering separately from modeled service time.

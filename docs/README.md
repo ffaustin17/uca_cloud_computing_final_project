@@ -8,6 +8,7 @@
 - [GATE1_BASELINE.md](GATE1_BASELINE.md): actual local source, real-service and browser baseline checks, isolation and cleanup; the local VM proposal is withdrawn.
 - [DEMO_CONTROL_CONTRACT.md](DEMO_CONTROL_CONTRACT.md): planned private controller API, live configuration acknowledgement, bot scheduling and operator fault boundaries.
 - [DEMO_DATA.md](DEMO_DATA.md): seeded Alice/Bob/Charlie histories, API-only preparation/resume, independent CSV verification and calibration commands.
+- [GATE2_RESULTS.md](GATE2_RESULTS.md): verified fixture counts, rendering/model calibration, actual two-consumer overlap, tests and evidence.
 - [SYSTEM_GUIDE.md](SYSTEM_GUIDE.md): extensive end-to-end study guide with explained diagrams, terminology, actual deployment and alternative cloud designs.
 - [PRESENTATION_STORY.md](PRESENTATION_STORY.md): conceptual overview and presentation order, comparison with the shared architecture discussion, and when to choose alternative designs.
 - [PRESENTATION_HANDOFF.md](PRESENTATION_HANDOFF.md): standalone engineering PowerPoint build brief, demo-inclusive 20–25/12–15 minute routes, visual design and speaker-note requirements.

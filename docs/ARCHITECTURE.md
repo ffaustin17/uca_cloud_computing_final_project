@@ -73,6 +73,8 @@ The accepted [local verification and rebuild plan](DEMO_REBUILD_PLAN.md) adds a 
 
 The [controller contract](DEMO_CONTROL_CONTRACT.md) defines its planned private HTTP interface and desired/applied revisions. A controller process has application credentials for bot traffic; infrastructure faults remain the separate operator adapter's responsibility. The [Gate 1 baseline](GATE1_BASELINE.md) records the current implementation's Compose verification. The local VM proposal was withdrawn; genuine Kubernetes scaling is verified during AWS acceptance.
 
+[Gate 2](GATE2_RESULTS.md) implements repeatable nonempty user histories and a default-disabled row-based worker service-time model. Actual CSV rendering and simulated wait are measured separately; existing snapshot, result-uniqueness and ACK boundaries remain. Interactive traffic/publisher controls are still Gate 3 work.
+
 ## Component navigation
 
 The shared package owns configuration, database models, migrations, snapshots, result generation and contracts. API owns HTTP/auth/ownership. Publisher owns broker acceptance. Worker owns processing/commit/ACK. Frontend owns the three user operations. Component READMEs and interface documents are added with implementation; avoid duplicating conflicting contracts.

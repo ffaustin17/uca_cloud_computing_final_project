@@ -8,6 +8,10 @@ x-backend: &backend
     JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the root .env file}
     WORK_ITERATIONS: ${WORK_ITERATIONS:-0}
     WORK_DELAY_SECONDS: ${WORK_DELAY_SECONDS:-0}
+    WORK_MODEL: ${WORK_MODEL:-none}
+    WORK_BASE_SECONDS: ${WORK_BASE_SECONDS:-1}
+    WORK_SECONDS_PER_ROW: ${WORK_SECONDS_PER_ROW:-0.02}
+    WORK_MAX_SECONDS: ${WORK_MAX_SECONDS:-18}
 services:
   postgres:
     image: postgres:17.7-alpine
