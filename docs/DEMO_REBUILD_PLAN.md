@@ -2,6 +2,8 @@
 
 Accepted direction: December 3, 2026. Build and verify the redesigned demonstration from this repository, package a reproducible release, then provision a fresh EC2 lab. Deployment uses explicit operator commands and checksummed release artifacts. CI/CD, Flux and a remote Git repository are outside this rebuild.
 
+Local means Docker Compose on this laptop. The user excluded further VirtualBox/local Kubernetes setup because earlier VM attempts were unreliable and time-consuming. Verify locally testable application behavior before deployment; verify actual Kubernetes/KEDA behavior on AWS in Gates 9-10.
+
 The presentation sequence is a normal browser export, a second export alongside Grafana, independent recovery scenarios, and interactive scaling controlled from PowerShell. Grafana becomes the main visual after the two browser examples.
 
 ## Gate tracking
@@ -16,7 +18,7 @@ Complete gates in order. A gate passes when its acceptance evidence is recorded 
 | 3 | Implement live traffic and publisher controls | Pending |
 | 4 | Separate and verify recovery scenarios | Pending |
 | 5 | Make Grafana explain each stage | Pending |
-| 6 | Rehearse the complete flow on local K3s | Pending |
+| 6 | Rehearse locally with Compose and validate Kubernetes configuration | Pending |
 | 7 | Build and verify the deployment release | Pending |
 | 8 | Archive the old lab and review replacement scope | Pending |
 | 9 | Provision and deploy the fresh EC2 lab | Pending |
@@ -44,15 +46,15 @@ The existing one-to-two-worker deployment and recorded forty-task tests remain h
 
 ## Gate 1 Establish the local baseline
 
-Completed December 3, 2026. See [GATE1_BASELINE.md](GATE1_BASELINE.md) for execution evidence and the local resource preconditions, and [DEMO_CONTROL_CONTRACT.md](DEMO_CONTROL_CONTRACT.md) for the planned runtime interface.
+Completed December 3, 2026. See [GATE1_BASELINE.md](GATE1_BASELINE.md) for execution evidence and [DEMO_CONTROL_CONTRACT.md](DEMO_CONTROL_CONTRACT.md) for the planned runtime interface. The subsequently rejected local VM resource proposal is withdrawn.
 
-Read the affected component contracts and inventory local Docker, Python/uv, Node, VirtualBox, available RAM/disk, active containers and existing VMs. Select isolated test ports, volumes, databases and queues. Preserve existing environments, secrets and unrelated workloads.
+Read the affected component contracts and inventory local Docker, Python/uv, Node, available RAM/disk and active containers. Select isolated test ports, volumes, databases and queues. Preserve existing environments, secrets and unrelated workloads. The historical Gate 1 VM inventory was read-only and does not authorize future VM operations.
 
 Run the current source checks, frontend build/browser checks and real PostgreSQL/RabbitMQ integration checks using the documented dedicated test database. Establish a normal export through the existing application before changing the workload machinery. Record actual failures rather than attributing new failures to the redesign later.
 
 Define the small controller contract before implementation: session lifecycle, configuration revision, requested/applied state, authentication, transport, interruption handling and ownership of operator actions. Choose and document a private control channel that works in Compose and K3s; application JWTs retain application-only permissions.
 
-**Exit evidence:** baseline check results, environment inventory, an achievable local K3s resource allocation and the controller contract. If the host cannot support an isolated K3s rehearsal, record the precise resource blocker and resolve the local test environment before Gate 6; Compose does not satisfy that gate.
+**Exit evidence:** baseline check results on isolated Compose services, environment inventory and the controller contract. A local Kubernetes installation is not required.
 
 ## Gate 2 Seed users and calibrate task sizes
 
@@ -100,29 +102,29 @@ Add annotations for traffic changes, publication cycles and actual fault/recover
 
 Walk through one UI export with Grafana visible and confirm the audience can follow its admission, waiting/processing and completion. Independently walk through each recovery scenario. Review the UI and dashboard together before finalizing timing.
 
-**Exit evidence:** inspected dashboard screenshots, matched annotations/event timestamps, verified query meanings and visible stage transitions. Record sample coverage and any brief events represented by durable counters or logs.
+**Exit evidence:** inspected dashboard screenshots, matched annotations/event timestamps, verified application-metric query meanings and visible stage transitions in Compose. Kubernetes-specific panels remain explicitly unavailable until AWS verification; do not populate them with fabricated local series. Record sample coverage and any brief events represented by durable counters or logs.
 
-## Gate 6 Rehearse on local K3s
+## Gate 6 Rehearse with Compose and validate Kubernetes configuration
 
-Use an isolated local Ubuntu/K3s environment after Gate 1 inventory and resource review. Reuse the application images and shared manifests planned for cloud; limit environment overlays to genuine differences such as node addresses, placement and capacity. Verify the pinned K3s/KEDA compatibility, cross-node traffic, storage and readiness.
+Use an isolated Docker Compose project for the complete locally testable application flow. Reuse the application images and configuration contracts planned for cloud. No VirtualBox VM or other local Kubernetes installation is part of this gate.
 
-Enable genuine KEDA/HPA scaling from one to four workers. Calibrate queue target, publisher pacing, arrivals, processing model, rate limits and stabilization. Preserve manual ACK, prefetch one and graceful drain. The runner changes demand; KEDA determines replicas. Observe the actual controller sampling interval rather than assuming Grafana refresh or KEDA polling controls it.
+Verify interactive traffic, publisher pacing, recovery, result correctness, dashboard annotations, interruption handling and cleanup. Exercise fixed one/two/four Compose worker counts and graceful drain. Local operator-driven replica changes are manual container allocation, with their origin labelled in evidence. Use measured task durations/arrivals to prepare the proposed KEDA policy; actual autoscaler timing and behavior remain AWS acceptance checks.
 
-Rehearse the accepted presentation sequence: UI happy path, UI with Grafana, separate recovery scenarios, then interactive normal/burst/normal scaling. Require actual Ready capacity under the heavy preset, backlog drain and return to baseline. Test a second burst and an interrupted session. Save observed transitions without requiring an exact decorative replica staircase.
+Rehearse UI happy path, UI with Grafana, separate recovery scenarios and interactive normal/burst/normal demand. Test a second burst, drain and an interrupted session. Verify that the producer changes demand without directly setting worker replicas in automatic mode. Leave the automatic capacity demonstration explicitly pending until AWS.
 
-Replay the same recorded workload for fixed one, fixed two and automatic one-to-four capacity; add fixed four for context. Repeat evaluation conditions at least three times, retaining failed trials and actual configuration. Compare latency, drain time, correctness and resource use over equal observation windows.
+Replay the same recorded workload for fixed one/two/four capacity and repeat the local conditions at least three times, retaining failures and actual configuration. Compare latency, drain time, correctness and resource use over equal windows. Render and validate all Kubernetes overlays, resource budgets, node placement, NetworkPolicies and KEDA/HPA configuration against pinned schemas/CRDs where available. Syntax-check bootstrap/deployment scripts and test command construction/failure handling. Static checks do not establish cross-node networking, pod scheduling, PVC behavior or KEDA scaling.
 
-**Exit evidence:** real local K3s/KEDA observations, complete rehearsals, repeated comparison results, presenter review of pacing and a clean baseline. Compose-only success or manifest rendering cannot pass this gate. Local timings do not become AWS measurements.
+**Exit evidence:** passing Compose rehearsals and fixed-worker comparisons, validated deployment artifacts, presenter review of local pacing and a clean baseline. Record the remaining AWS-only verification matrix explicitly. Real one-to-four KEDA/HPA, Kubernetes-specific dashboard panels, pod readiness/scheduling and node networking/storage must pass Gates 9-10. Local timings do not become AWS measurements.
 
 ## Gate 7 Package the release
 
 Commit the reviewed implementation in small boundaries. Build versioned linux/amd64 images and a tracked source archive from a specific commit. Save image identities, archive checksums, manifest/configuration versions, dependency/tool pins and a release inventory. Exclude credentials and generated environments.
 
-Provide explicit package/deploy/verify operations separate from demo controls. Rehearse installation into an isolated clean local lab and an update of an existing deployment. Verify image loading, source/manifests installation, secret creation/preservation, migration ordering, rollout checks and deployed-version reporting. Repeated deployment must preserve existing data. Define failure recovery and the limits of rollback when migrations change a schema.
+Provide explicit package/deploy/verify operations separate from demo controls. Rehearse clean installation and update in isolated Compose projects; verify image loading, secret creation/preservation, migration ordering, data retention and deployed-version reporting. Statically validate Kubernetes installation/rollout commands and manifests; actual execution belongs to Gate 9. Define failure recovery and the limits of rollback when migrations change a schema.
 
 Run checks appropriate to the final changes, including OpenAPI freshness when affected. Synchronize component contracts, architecture, operator commands and runbooks. Freeze the exact release intended for cloud and retain a local recorded demonstration/evidence fallback.
 
-**Exit evidence:** a checksummed release that can be installed through documented commands, reports its identity correctly and passes the local acceptance checks.
+**Exit evidence:** a checksummed release with passing Compose installation/update checks, correct identity reporting and validated cloud deployment artifacts. Actual Kubernetes rollout remains Gate 9 evidence.
 
 ## Gate 8 Archive and review replacement scope
 
@@ -144,7 +146,7 @@ Verify source/image versions, migrations, persistent volumes, permitted/denied n
 
 ## Gate 10 Verify cloud behavior and retire the old lab
 
-Repeat the complete presentation flow and independent recovery checks on the fresh EC2 cluster. Measure interactive normal/burst/normal behavior, real one-to-four capacity and safe scale-in. Repeat fixed/automatic comparisons with the same inputs and report actual cloud timing separately from local measurements.
+Run the complete presentation flow and independent recovery checks on the fresh EC2 cluster. Prove genuine KEDA/HPA one-to-four scaling, desired versus Ready capacity, safe scale-in and the Kubernetes-specific dashboard panels. Calibrate and then freeze the policy using actual controller timing, task durations and measured demand. The runner changes traffic; KEDA determines replicas. Repeat fixed/automatic comparisons at least three times with identical inputs/schedules and report actual cloud timing separately from local measurements.
 
 Export and checksum cloud evidence. Verify interruption/reset, zero unfinished work, zero pending outbox records and baseline restoration. Stop fresh instances when unused. After new-lab acceptance, retire only the recorded old resources under the Gate 8 decision and verify deletion/retention inventory. Exported evidence and backups remain available locally.
 

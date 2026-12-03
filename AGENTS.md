@@ -16,7 +16,7 @@ This is an individual CSCI 6397 cloud computing prototype. The architecture and 
 - Use professional docstrings/comments to explain invariants, transaction boundaries, concurrency, retry/ACK decisions, failure windows, and non-obvious choices. Avoid narrating obvious syntax.
 - Run meaningful tests for ownership, snapshots, export modes, outbox recovery, duplicate deliveries, worker failure after commit, and real PostgreSQL/RabbitMQ integration. SQLite is not evidence of PostgreSQL concurrency semantics.
 - Keep one backend package and separate API/publisher/worker processes. Worker count means consumer pods, not VM count.
-- Pin dependencies/images and record build/deployment instructions. Docker Compose is development/integration infrastructure; the final evaluation target is VirtualBox Ubuntu + K3s.
+- Pin dependencies/images and record build/deployment instructions. Docker Compose is local development/integration infrastructure; AWS EC2 Ubuntu + K3s is the user's selected Kubernetes deployment/evaluation environment (2026-12-03). Do not set up or require VirtualBox or another local Kubernetes environment. Record outstanding instructor acceptance separately.
 - Keep application user operations separate from operator scenario control. Never give an application JWT cluster privileges.
 - Do not deploy paid cloud infrastructure or claim cloud results without recording the agreed scope, cost bounds, and actual evidence. Public publishing/pushing is separate from authorized local commits.
 - Do not change VM configuration or existing user workloads casually. Check current state and preserve unrelated work.

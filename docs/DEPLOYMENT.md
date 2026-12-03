@@ -1,5 +1,7 @@
 # Deployment and execution
 
+Current rebuild environment decision (December 3, 2026): use Docker Compose locally and AWS EC2/K3s for actual Kubernetes/KEDA verification. The user excluded further VirtualBox/local Kubernetes setup because earlier attempts were unreliable. Section 3 is historical classroom context; follow [DEMO_REBUILD_PLAN.md](DEMO_REBUILD_PLAN.md) and the AWS runbook for current work.
+
 Read PROGRESS.md first: rendered configuration is not proof of a deployed Kubernetes system. Commands below run from the repository root unless stated otherwise. Keep the final diagram aligned with the deployment actually evaluated.
 
 ## 1. Docker development deployment (verified path)
@@ -53,7 +55,7 @@ docker compose --env-file .env -f infra/compose.yaml exec -T postgres createdb -
 
 Set TEST_DATABASE_URL to `postgresql+psycopg://lab:lab@127.0.0.1:5432/timesheet_test` and TEST_AMQP_URL to `amqp://lab:lab@127.0.0.1:5672/%2F`, then run `uv run pytest` from backend. The fixture refuses database names without `_test`, runs migrations, and truncates test tables. Test queue is exports.test. Do not run destructive fixture tests against application data.
 
-## 3. VirtualBox/K3s target (requires actual guest setup)
+## 3. Historical VirtualBox reference excluded from the rebuild
 
 Planning host: 16 GiB RAM, 4 physical cores/8 logical CPUs. Tentative lab: infra VM 2 vCPU/4 GiB, compute VM 2 vCPU/2-3 GiB; close memory-heavy applications and measure paging. Verify installed guest release, available disk/RAM, unique hostnames, SSH, kernel/cgroup support, time synchronization and any existing K3s before modifying anything.
 

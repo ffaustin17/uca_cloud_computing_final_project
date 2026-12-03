@@ -6,7 +6,7 @@ Status: accepted design captured from the project conversation on 2026-11-30 (Am
 
 Project: **A Look into Reliability and Elasticity in Event-Driven Document Generation Systems**, using a personal timesheet application. Student: Fabrice Faustin; individual CSCI 6397 project.
 
-The provided course materials require a working cloud prototype, source/configuration, reproducible deployment instructions, sample data, architecture diagram matching the implementation, technical evaluation, approximately 6-8 page graduate report, and 10-15 minute presentation with a live technical demonstration. Course-grade weights: prototype 12%, report 8%, presentation/demo 5%. VirtualBox Ubuntu + Docker + K3s/Kubernetes is the approved baseline; another primary environment requires course approval.
+The provided course materials require a working cloud prototype, source/configuration, reproducible deployment instructions, sample data, architecture diagram matching the implementation, technical evaluation, approximately 6-8 page graduate report, and 10-15 minute presentation with a live technical demonstration. Course-grade weights: prototype 12%, report 8%, presentation/demo 5%. The course's original approved baseline is VirtualBox Ubuntu + Docker + K3s/Kubernetes; instructor acceptance of AWS as the primary environment remains unconfirmed. The user selected AWS because the VirtualBox setup was unreliable and explicitly excluded further VirtualBox/local Kubernetes setup on December 3, 2026.
 
 Teacher feedback requires quantitative 1 versus 2 worker comparison using completion time/throughput and queue depth, plus recovery behavior after broker and worker failures. Scaling triggers must be explicit. If time permits, compare fixed allocation and queue-depth automatic scaling for completion time and resource use. The user prioritizes project quality; do not invent a deadline.
 
@@ -63,13 +63,13 @@ This is at-least-once delivery plus idempotent persistence, not exactly-once exe
 
 Verified Windows host at planning time: 15.88 GiB usable RAM, 4 physical cores/8 logical processors; approximately 103.5 GiB free on C:. Existing VM CSCI4335-VM01 is configured for 4 GiB RAM and NAT; guest release and K3s state were not verified.
 
-Preferred small lab after freeing host RAM: infrastructure VM (2 vCPU, 4 GiB, K3s server + data/API/publisher/monitoring) and compute VM (2 vCPU, 2-3 GiB, K3s agent + workers). One-VM development is acceptable. Verify memory and host paging before measurements.
+Use isolated Docker Compose projects locally for application development, PostgreSQL/RabbitMQ correctness, controller/publisher behavior, failure recovery and dashboard rehearsal. Preserve existing workloads and data. Local VM allocations are no longer part of the rebuild; do not provision or start a VirtualBox/local Kubernetes lab.
 
-Use host-only networking for node/host connectivity, separate NAT adapter for outbound downloads; explicitly select the private K3s node/flannel interface. Explain underlay VM network, pod overlay, service virtual IP/DNS, and process-level TCP connections. HTTP for isolated local demo; TLS for remote exposure. Default Flannel VXLAN is encapsulation, not encryption.
+Run actual K3s/KEDA, pod scheduling, cross-node networking and storage verification on AWS after local acceptance and cloud scope review. Use the EC2 private VPC network for nodes. Explain the underlay VM network, pod overlay, service virtual IP/DNS, and process-level TCP connections. HTTP for isolated local demo; TLS for remote exposure. Default Flannel VXLAN is encapsulation, not encryption.
 
 Baseline has one PostgreSQL instance and one persistent RabbitMQ instance. Worker replication is not data replication. Persistent volumes protect relevant pod restarts but not disk/node/physical-host loss. The K3s server is a single control plane; local-path storage has node affinity. Do not claim high availability or multi-host fault tolerance.
 
-Optional extension: three RabbitMQ nodes with quorum queues across VMs; still one physical-host failure domain. Optional actual AWS deployment: same K3s system on EC2 in a VPC with security groups and EBS, after scope/cost/teardown are established. Planned AWS mappings are not measured cloud results. Pod elasticity does not provision new VMs.
+Optional extension: three RabbitMQ nodes with quorum queues across VMs; failure-domain claims must match actual placement. The selected AWS deployment uses K3s on EC2 in a VPC with security groups and EBS, after scope/cost/teardown are established. Planned AWS mappings are not measured cloud results. Pod elasticity does not provision new VMs.
 
 ## Scaling policy (initial experiment parameters)
 
@@ -95,7 +95,7 @@ Implement and verify the richer demonstration locally before a fresh EC2 deploym
 
 The presentation establishes the application through one normal UI export and a second export alongside Grafana, then uses PowerShell/Grafana for independent publisher, broker and worker recovery scenarios and an interactive scaling session. Seed three independently authenticated users with meaningful nonempty histories and mixed separate/consolidated exports. Commands change future traffic pacing and publisher publication interval/batch size while the session continues; acknowledge requested and applied state. Keep application credentials separate from operator failure control.
 
-The scaling session supports normal activity, operator-triggered bursts, return to normal, repetition, drain and cleanup. KEDA/HPA determines replicas from measured demand. Recovery scenarios allow observation time and bounded presenter checkpoints before restoration. Preserve the existing transaction/ACK/snapshot/idempotency boundaries, disclose any modeled processing cost, and verify all results. Require real local K3s/KEDA evidence before cloud provisioning and actual cloud acceptance afterward. Archive prior evidence and verify a restorable backup before destructive retirement; record the replacement resource/cost scope before spending.
+The scaling session supports normal activity, operator-triggered bursts, return to normal, repetition, drain and cleanup. KEDA/HPA determines replicas from measured demand. Recovery scenarios allow observation time and bounded presenter checkpoints before restoration. Preserve the existing transaction/ACK/snapshot/idempotency boundaries, disclose any modeled processing cost, and verify all results. Complete locally testable behavior with Docker Compose, verify the release and Kubernetes configuration statically, then require real K3s/KEDA acceptance on AWS. Local Compose replica changes do not establish automatic Kubernetes scaling. Archive prior evidence and verify a restorable backup before destructive retirement; record the replacement resource/cost scope before spending.
 
 ## Documentation and Git requirements
 

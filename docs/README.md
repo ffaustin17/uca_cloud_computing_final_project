@@ -4,8 +4,8 @@
 
 - [PROJECT_SPEC.md](PROJECT_SPEC.md): static scope, functional semantics, cloud mechanisms, evaluation requirements.
 - [PROGRESS.md](PROGRESS.md): living milestone status, checks, limitations, handoff instructions.
-- [DEMO_REBUILD_PLAN.md](DEMO_REBUILD_PLAN.md): gated local implementation and K3s verification, packaged release, archival and fresh EC2 deployment; interactive demo redesign without CI/CD.
-- [GATE1_BASELINE.md](GATE1_BASELINE.md): actual local source, real-service and browser baseline checks, isolation, cleanup and K3s resource preconditions.
+- [DEMO_REBUILD_PLAN.md](DEMO_REBUILD_PLAN.md): gated Compose development/rehearsal, release packaging, archival and fresh AWS K3s verification; interactive demo redesign without CI/CD or local Kubernetes.
+- [GATE1_BASELINE.md](GATE1_BASELINE.md): actual local source, real-service and browser baseline checks, isolation and cleanup; the local VM proposal is withdrawn.
 - [DEMO_CONTROL_CONTRACT.md](DEMO_CONTROL_CONTRACT.md): planned private controller API, live configuration acknowledgement, bot scheduling and operator fault boundaries.
 - [SYSTEM_GUIDE.md](SYSTEM_GUIDE.md): extensive end-to-end study guide with explained diagrams, terminology, actual deployment and alternative cloud designs.
 - [PRESENTATION_STORY.md](PRESENTATION_STORY.md): conceptual overview and presentation order, comparison with the shared architecture discussion, and when to choose alternative designs.

@@ -16,7 +16,7 @@ Executed December 3, 2026 against source commit 2680e51. Gate 1 checks the exist
 | VirtualBox | 7.2.16r174877 |
 | Existing classroom VM | CSCI4335-VM01, powered off, configured two vCPU/four GiB with NAT and host-only adapters |
 
-The existing VM's configured guest type is Ubuntu 25.04; its installed guest OS was not booted or reverified. VBoxManage and hardware queries required execution outside the restricted shell. No VM settings or networks were changed. Helm is not on PATH; Gate 6 must use a verified pinned installation in the isolated lab.
+The existing VM's configured guest type is Ubuntu 25.04; its installed guest OS was not booted or reverified. VBoxManage and hardware queries required execution outside the restricted shell. No VM settings or networks were changed. Helm is not on PATH; a pinned installation needed for Kubernetes deployment belongs in the AWS bootstrap. The user subsequently excluded further VirtualBox/local Kubernetes work.
 
 Docker Desktop initially was off. Starting it resumed four unrelated containers under their existing restart policies. No test/operator mutation targeted those containers; later read-only inventory observed them exited. Existing timesheet/timeflow projects and volumes were preserved. After stopping the Gate 1 stack, docker ps returned no running containers and the Docker Desktop session started for verification was stopped with docker desktop stop. AWS was not contacted or changed.
 
@@ -63,16 +63,16 @@ An additional read-only check verified the downloaded one-row Acme CSV contains 
 
 The first ad hoc cross-check incorrectly expected checksum uniqueness and failed because separate and consolidated output can contain identical rows/bytes. Corrected the evidence check to verify result uniqueness by task ID. The corrected check passed with two matching byte sequences across distinct exports; no application fix was needed. The correction is retained in happy-path.json.
 
-## Local K3s allocation for Gate 6
+## Withdrawn local VM proposal
 
-Use a separate lab rather than repurposing the classroom VM. Initial budget: infrastructure two vCPU/2.5 GiB, compute four vCPU/two GiB, with dynamically allocated disks of approximately 20/16 GiB. This allocates 4.5 GiB guest RAM and gives four 500m worker requests a four-vCPU compute node. Keep per-worker application resource limits consistent across trials.
+The initial Gate 1 write-up proposed a local VM allocation. The user rejected further VirtualBox/local Kubernetes setup on December 3 because earlier attempts were unreliable and time-consuming. That proposal and its memory preconditions are withdrawn. No VM or disk was created, started or reconfigured.
 
-Require at least 6.5 GiB available host RAM before boot, reserving approximately two GiB for VirtualBox overhead and further Windows activity. The initial 7.89 GiB inventory fits that budget. The immediate post-Docker shutdown snapshot was about 6.11 GiB; a subsequent check after shutdown settled found 8.36 GiB available, meeting the budget. Gate 6 must still recheck headroom before boot. Keep the Compose stack stopped during the VM rehearsal and preserve unrelated workloads. Avoid paging and record actual guest/control-plane memory before the trial. Disk capacity is within the observed free-space envelope; no disk/VM has been created yet.
+The final observed available RAM was 8.36 GiB after Docker shutdown settled. This is inventory evidence, not a requirement to boot local VMs. Future local gates use isolated Docker Compose projects and preserve other workloads.
 
-This is an allocation plan supported by host inventory, not proof of a running local K3s cluster. Hypervisor sharing and laptop CPU constraints make local timing unsuitable as AWS performance evidence. Gate 6 verifies actual readiness, metrics and one-to-four scaling; an infeasible allocation leaves that gate open.
+Gate 6 verifies application rehearsal/fixed-worker behavior with Compose and validates cloud artifacts statically. Genuine K3s/KEDA, pod scheduling, cross-node networking/storage and one-to-four automatic scaling are AWS-only acceptance checks in Gates 9-10. Local timing remains separate from AWS performance evidence.
 
 ## Contract and handoff
 
 [DEMO_CONTROL_CONTRACT.md](DEMO_CONTROL_CONTRACT.md) defines the private HTTP control channel, actor permissions, session lifecycle, desired/applied revisions, live publisher settings, traffic scheduling, command idempotence, interruption behavior and independent operator fault restoration. Those interfaces remain unimplemented until Gate 3.
 
-Gate 1 is complete: baseline checks passed, the isolated stack was stopped with volumes retained, source remained unchanged, the local K3s allocation/preconditions are explicit and the controller contract is recorded. Next is Gate 2: fixture generation and processing calibration. Real Kubernetes verification, live controls, replacement cloud resources, latest old-lab exports and backup restoration remain later gates.
+Gate 1 remains complete under the corrected environment scope: isolated Compose baseline checks passed, the stack was stopped with volumes retained, application source remained unchanged and the controller contract is recorded. Next is Gate 2: fixture generation and processing calibration. No local Kubernetes prerequisite remains. Live controls, actual AWS Kubernetes verification, replacement resources, latest old-lab exports and backup restoration remain later gates.

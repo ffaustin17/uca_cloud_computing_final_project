@@ -1,5 +1,7 @@
 # Understanding Timesheet Lab from the application to the cloud
 
+Current rebuild direction, December 3, 2026: use Docker Compose locally and AWS EC2/K3s for Kubernetes/KEDA acceptance. The user excluded further VirtualBox setup. Older VirtualBox examples in this study guide are historical explanations; they are not setup tasks for the rebuild. Follow [DEMO_REBUILD_PLAN.md](DEMO_REBUILD_PLAN.md) for execution.
+
 This is the engineering and study guide for **A Look into Reliability and Elasticity in Event-Driven Document Generation Systems**, Fabrice Faustin's individual CSCI 6397 project. The visible product is a timesheet application. The engineering subject is what happens after someone asks for a document: how the system accepts the work, keeps the inputs stable, survives selected failures, produces one authoritative result and changes processing capacity as demand changes.
 
 You can understand this system without memorizing every command or Kubernetes object. Concentrate first on **who owns each responsibility, where the authoritative state lives, and what must happen before a component says it succeeded**. The configuration and commands then become implementations of those decisions.

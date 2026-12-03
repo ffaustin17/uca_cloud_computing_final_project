@@ -49,7 +49,7 @@ Open http://127.0.0.1:8080 . Create an account, add a job, record time, then gen
 - [Deployment/runbook](docs/DEPLOYMENT.md), [evaluation protocol](docs/EVALUATION.md), [operator tools](tools/README.md).
 - Optional [EC2/K3s lab](infra/aws/README.md): deployed and functionally verified on 2026-12-01; both nodes stopped for retention. See [progress](docs/PROGRESS.md) for saved concurrency trials and pending representative resource evaluation.
 
-The Docker path is for development and correctness verification. The final class evaluation targets Ubuntu VMs on VirtualBox with K3s. Kubernetes/KEDA/network-policy/monitoring source is provided; consult the progress document for actual deployment verification. The baseline has a single database, broker, and control plane; worker replicas do not imply replicated storage or physical-host high availability.
+Docker Compose is the local development and correctness environment. AWS EC2 with K3s is the selected Kubernetes demonstration/evaluation environment; the rebuild does not require VirtualBox or local Kubernetes. Instructor acceptance of AWS as the primary course environment remains unconfirmed. Kubernetes/KEDA/network-policy/monitoring source is provided; consult the progress document for actual deployment verification. The baseline has a single database, broker, and control plane; worker replicas do not imply replicated storage or physical-host high availability.
 
 ## Development and verification
 

@@ -39,8 +39,8 @@ Store small CSV payloads in PostgreSQL for atomicity. No distributed transaction
 
 | Layer | Role |
 | --- | --- |
-| VirtualBox host-only | private VM underlay and host access |
-| VirtualBox NAT adapter | outbound downloads |
+| EC2 private VPC network | private VM underlay and node connectivity |
+| EC2 internet route and operator SSH tunnel | outbound downloads and private laptop access |
 | Flannel VXLAN | cross-node pod packet encapsulation (UDP 8472), no encryption |
 | CoreDNS + ClusterIP | service name lookup and stable service destinations |
 | HTTP / PostgreSQL TCP 5432 / AMQP TCP 5672 | application-level protocols |
@@ -55,7 +55,7 @@ Docker produces a shared backend OCI image with API/publisher/worker commands an
 
 Baseline placement: infrastructure/server VM hosts data services, API, publisher, monitoring; compute/agent VM hosts workers. Single server K3s defaults to its own SQLite control-plane datastore, distinct from application PostgreSQL. Local-path PVCs are node-local; moving a pod does not move its data.
 
-The optional [EC2 deployment plan](AWS_DEPLOYMENT_PLAN.md) preserves these roles using private VPC node addresses and EBS-backed local-path storage. The dedicated stack was provisioned under the user's USD 20 credit allowance; K3s/application verification is recorded in PROGRESS.md. Its dollar estimate remains blocked by Pricing Calculator data availability. It does not change the accepted VirtualBox baseline or the reliability guarantees above.
+The selected [EC2 deployment plan](AWS_DEPLOYMENT_PLAN.md) preserves these roles using private VPC node addresses and EBS-backed local-path storage. The existing dedicated stack was provisioned under the user's USD 20 credit allowance; K3s/application verification is recorded in PROGRESS.md. Its dollar estimate remains blocked by Pricing Calculator data availability. Local work uses Docker Compose; actual Kubernetes verification uses AWS. The user excluded further VirtualBox/local Kubernetes setup. Instructor acceptance of AWS as the primary course environment remains unconfirmed; reliability guarantees remain those stated above.
 
 ## Failure scenarios
 
@@ -71,7 +71,7 @@ The optional [EC2 deployment plan](AWS_DEPLOYMENT_PLAN.md) preserves these roles
 
 The accepted [local verification and rebuild plan](DEMO_REBUILD_PLAN.md) adds a remote workload/controller process, live publisher pacing controls, independent recovery scenarios and a one-to-four-worker scaling session. It retains the application data path and operator isolation described above. Current deployed behavior remains the initial one-to-two-worker prototype until the plan's implementation and deployment gates pass. Fresh delivery will use versioned source/image artifacts and explicit operator deployment commands.
 
-The [controller contract](DEMO_CONTROL_CONTRACT.md) defines its planned private HTTP interface and desired/applied revisions. A controller process has application credentials for bot traffic; infrastructure faults remain the separate operator adapter's responsibility. The [Gate 1 baseline](GATE1_BASELINE.md) records the current implementation's local verification and the isolated K3s resource plan.
+The [controller contract](DEMO_CONTROL_CONTRACT.md) defines its planned private HTTP interface and desired/applied revisions. A controller process has application credentials for bot traffic; infrastructure faults remain the separate operator adapter's responsibility. The [Gate 1 baseline](GATE1_BASELINE.md) records the current implementation's Compose verification. The local VM proposal was withdrawn; genuine Kubernetes scaling is verified during AWS acceptance.
 
 ## Component navigation
 
