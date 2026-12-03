@@ -11,8 +11,8 @@ Complete gates in order. A gate passes when its acceptance evidence is recorded 
 | Gate | Outcome | Status |
 | --- | --- | --- |
 | 0 | Record the accepted scope and gate criteria | Complete: planning only |
-| 1 | Establish the local baseline and environment | Next |
-| 2 | Seed meaningful users and calibrate task sizes | Pending |
+| 1 | Establish the local baseline and environment | Complete: see GATE1_BASELINE.md |
+| 2 | Seed meaningful users and calibrate task sizes | Next |
 | 3 | Implement live traffic and publisher controls | Pending |
 | 4 | Separate and verify recovery scenarios | Pending |
 | 5 | Make Grafana explain each stage | Pending |
@@ -43,6 +43,8 @@ The existing one-to-two-worker deployment and recorded forty-task tests remain h
 **Exit evidence:** this plan, synchronized specification/navigation and a progress checkpoint. No application or cloud behavior is changed at this gate.
 
 ## Gate 1 Establish the local baseline
+
+Completed December 3, 2026. See [GATE1_BASELINE.md](GATE1_BASELINE.md) for execution evidence and the local resource preconditions, and [DEMO_CONTROL_CONTRACT.md](DEMO_CONTROL_CONTRACT.md) for the planned runtime interface.
 
 Read the affected component contracts and inventory local Docker, Python/uv, Node, VirtualBox, available RAM/disk, active containers and existing VMs. Select isolated test ports, volumes, databases and queues. Preserve existing environments, secrets and unrelated workloads.
 
@@ -148,6 +150,6 @@ Export and checksum cloud evidence. Verify interruption/reset, zero unfinished w
 
 **Exit evidence:** passing cloud acceptance and repeated results, an updated runbook and architecture, preserved evidence, verified old-resource retirement, explicit current instance states and next cleanup dates.
 
-## First execution step
+## Next execution step
 
-Begin Gate 1 with read-only local inventory and baseline checks. Record commands and results before changing application behavior. Update this gate table as evidence is obtained; do not mark later gates complete based on this plan.
+Begin Gate 2 with repeatable user fixtures and measured rendering/processing calibration. Use the Gate 1 isolated setup and preserve its baseline evidence. Update this gate table as evidence is obtained; do not mark later gates complete based on this plan.
