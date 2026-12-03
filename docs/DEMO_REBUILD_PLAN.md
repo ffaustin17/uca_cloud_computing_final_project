@@ -14,7 +14,7 @@ Complete gates in order. A gate passes when its acceptance evidence is recorded 
 | --- | --- | --- |
 | 0 | Record the accepted scope and gate criteria | Complete: planning only |
 | 1 | Establish the local baseline and environment | Complete: see GATE1_BASELINE.md |
-| 2 | Seed meaningful users and calibrate task sizes | Next |
+| 2 | Seed meaningful users and calibrate task sizes | In progress |
 | 3 | Implement live traffic and publisher controls | Pending |
 | 4 | Separate and verify recovery scenarios | Pending |
 | 5 | Make Grafana explain each stage | Pending |

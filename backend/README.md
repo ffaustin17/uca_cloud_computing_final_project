@@ -10,6 +10,7 @@ Python package `timesheet_lab` contains three independently deployed application
 - Worker: [README](src/timesheet_lab/worker/README.md), [architecture](src/timesheet_lab/worker/ARCHITECTURE.md), [interfaces](src/timesheet_lab/worker/API.md)
 - `shared/models.py`: ownership and uniqueness constraints; `shared/exports.py`: snapshot and CSV semantics.
 - `migrations/`: versioned historical database DDL; `tests/`: correctness/recovery checks.
+- `demo/`: seeded Alice/Bob/Charlie histories, resumable API preparation, independent CSV expectations and rendering calibration; see [demo data instructions](../docs/DEMO_DATA.md).
 
 ## Local Python setup
 

@@ -12,6 +12,8 @@
 | `shared/exports.py` | Consistent input capture, interval clipping, deterministic CSV |
 | `shared/broker.py` | AMQP connection/topology |
 | `shared/observability.py` | Low-cardinality counters/histograms, JSON events |
+| `demo/` | Operator-only deterministic fixtures, API reconciliation and independent CSV verification/calibration |
+| `shared/workload.py` | Pure bounded row-based service-time model for disclosed experiments |
 
 ## Relational ownership
 
