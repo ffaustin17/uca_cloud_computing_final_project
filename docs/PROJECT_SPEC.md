@@ -89,6 +89,14 @@ Use real API traffic and synthetic timesheet data. Any deliberate extra compute/
 
 Dashboards show demand, progress, capacity, and recovery/correctness. Durable database timestamps establish completion evidence; metrics and logs complement them. Save raw measurements and configuration, not only screenshots. A small live workload and pre-recorded quantitative results fit the presentation window.
 
+## Accepted demo redesign on December 3 2026
+
+Implement and verify the richer demonstration locally before a fresh EC2 deployment, following [DEMO_REBUILD_PLAN.md](DEMO_REBUILD_PLAN.md). Delivery uses explicit, reproducible release commands; CI/CD and GitOps are outside this rebuild. Existing initial scaling parameters and results above describe the earlier prototype. The redesigned demonstration targets one-to-four workers, with calibrated policy settings frozen across each comparison.
+
+The presentation establishes the application through one normal UI export and a second export alongside Grafana, then uses PowerShell/Grafana for independent publisher, broker and worker recovery scenarios and an interactive scaling session. Seed three independently authenticated users with meaningful nonempty histories and mixed separate/consolidated exports. Commands change future traffic pacing and publisher publication interval/batch size while the session continues; acknowledge requested and applied state. Keep application credentials separate from operator failure control.
+
+The scaling session supports normal activity, operator-triggered bursts, return to normal, repetition, drain and cleanup. KEDA/HPA determines replicas from measured demand. Recovery scenarios allow observation time and bounded presenter checkpoints before restoration. Preserve the existing transaction/ACK/snapshot/idempotency boundaries, disclose any modeled processing cost, and verify all results. Require real local K3s/KEDA evidence before cloud provisioning and actual cloud acceptance afterward. Archive prior evidence and verify a restorable backup before destructive retirement; record the replacement resource/cost scope before spending.
+
 ## Documentation and Git requirements
 
 Professional root, backend-shared, API, publisher, worker, and frontend READMEs; architecture/navigation documents for each; HTTP/OpenAPI docs for the API; event/configuration/lifecycle/metrics interface docs for publisher and worker. Document important invariants and failure windows in code. Keep master intent separate from living progress for context compaction/handoff. Initialize Git first, make focused commits as work progresses, and never replace incremental history with one giant commit.

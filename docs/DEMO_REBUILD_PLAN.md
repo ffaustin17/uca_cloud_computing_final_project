@@ -1,0 +1,153 @@
+# Local verification and fresh deployment plan
+
+Accepted direction: December 3, 2026. Build and verify the redesigned demonstration from this repository, package a reproducible release, then provision a fresh EC2 lab. Deployment uses explicit operator commands and checksummed release artifacts. CI/CD, Flux and a remote Git repository are outside this rebuild.
+
+The presentation sequence is a normal browser export, a second export alongside Grafana, independent recovery scenarios, and interactive scaling controlled from PowerShell. Grafana becomes the main visual after the two browser examples.
+
+## Gate tracking
+
+Complete gates in order. A gate passes when its acceptance evidence is recorded in [PROGRESS.md](PROGRESS.md), with the relevant commit, commands, environment, artifact locations and remaining limitations. A failed check leaves the gate open; preserve its output and fix the cause before proceeding.
+
+| Gate | Outcome | Status |
+| --- | --- | --- |
+| 0 | Record the accepted scope and gate criteria | Complete: planning only |
+| 1 | Establish the local baseline and environment | Next |
+| 2 | Seed meaningful users and calibrate task sizes | Pending |
+| 3 | Implement live traffic and publisher controls | Pending |
+| 4 | Separate and verify recovery scenarios | Pending |
+| 5 | Make Grafana explain each stage | Pending |
+| 6 | Rehearse the complete flow on local K3s | Pending |
+| 7 | Build and verify the deployment release | Pending |
+| 8 | Archive the old lab and review replacement scope | Pending |
+| 9 | Provision and deploy the fresh EC2 lab | Pending |
+| 10 | Verify cloud behavior and retire the old lab | Pending |
+
+The agent performs repository work and local verification autonomously within the working agreement. Presenter feedback concerns the usability of the demonstration. Cloud spending and destructive retirement are reviewed against concrete resource and archive records at Gate 8. Existing cloud nodes can remain stopped through Gate 7.
+
+## Gate 0 Record the accepted scope
+
+The redesigned demo preserves PostgreSQL snapshots and transactional outbox, RabbitMQ, publisher confirms, manual ACK after persistence, duplicate-safe results, user isolation and separate API/publisher/worker processes. One backend package/image continues to serve those application roles.
+
+The new demonstration requires:
+
+- Alice, Bob and Charlie using their own application credentials and nonempty timesheet data.
+- Independent request schedules with mixed separate and consolidated exports.
+- Runtime changes to submission pacing and publisher interval/batch size.
+- Distinct publisher, broker and worker recovery commands with observation periods.
+- A persistent scaling session: normal activity, an operator-triggered burst, return to normal, optional second burst, then drain and cleanup.
+- One to four worker pods, with the same per-worker resources across comparisons.
+- Current-run metrics, scenario annotations, saved settings and correctness evidence.
+
+The existing one-to-two-worker deployment and recorded forty-task tests remain historical evidence. New commands and behaviors described here are planned until their implementation gates pass.
+
+**Exit evidence:** this plan, synchronized specification/navigation and a progress checkpoint. No application or cloud behavior is changed at this gate.
+
+## Gate 1 Establish the local baseline
+
+Read the affected component contracts and inventory local Docker, Python/uv, Node, VirtualBox, available RAM/disk, active containers and existing VMs. Select isolated test ports, volumes, databases and queues. Preserve existing environments, secrets and unrelated workloads.
+
+Run the current source checks, frontend build/browser checks and real PostgreSQL/RabbitMQ integration checks using the documented dedicated test database. Establish a normal export through the existing application before changing the workload machinery. Record actual failures rather than attributing new failures to the redesign later.
+
+Define the small controller contract before implementation: session lifecycle, configuration revision, requested/applied state, authentication, transport, interruption handling and ownership of operator actions. Choose and document a private control channel that works in Compose and K3s; application JWTs retain application-only permissions.
+
+**Exit evidence:** baseline check results, environment inventory, an achievable local K3s resource allocation and the controller contract. If the host cannot support an isolated K3s rehearsal, record the precise resource blocker and resolve the local test environment before Gate 6; Compose does not satisfy that gate.
+
+## Gate 2 Seed users and calibrate task sizes
+
+Create repeatable, isolated fixtures for three users with different job counts, dates, notes and work patterns. Use plausible working hours across approximately 18-24 months. Seed outside timed demonstrations; repeat preparation safely without replacing other users' data.
+
+Exercise monthly, quarterly and longer reports. Use a starting five-to-one separate/consolidated request mix, with staggered user schedules and varied job selections. Record requests and processing tasks separately: separate mode creates one task per selected job; consolidated mode creates one task for the entire selection.
+
+Measure actual rendering first. If additional processing duration is needed for visibility, implement a bounded, operator-configured model based on actual snapshot rows. Record the model and distinguish its added duration from actual CSV generation. A consolidated task's modeled cost must reflect all included rows. Preserve the current pure renderer and all saved-result invariants.
+
+Verify expected row counts, time totals, ownership, snapshot immutability, output modes and checksums. Derive expected fixture results independently of calling the renderer under test. Check that larger consolidated exports occupy one worker longer while other consumers can process independent tasks.
+
+**Exit evidence:** fixture seed/version, data summary, expected outputs, processing calibration and passing semantic checks on real services. Keep the model configurable and frozen within each comparison.
+
+## Gate 3 Implement live controls
+
+Introduce one remote demo process with three independently authenticated bot clients. Each follows a scheduled arrival stream; accepted exports are tracked separately from future submissions. Record planned and actual submission times, enforce bounded traffic and expose missed submissions or admission failures. Seeded schedules support replay.
+
+Provide start, status, set normal/busy/burst, pause submissions, drain and stop operations. Start returns the PowerShell prompt while the session continues remotely. A change acknowledges its revision and reports when the running actor applies it. Keep credentials outside source and command output. Only one modifying session can own the lab at a time.
+
+Expose publisher interval and maximum eligible records per cycle. Retain one-row transactions with SKIP LOCKED, persisted retry eligibility, broker confirms and commit after confirmation. Wait outside transactions. Settings apply at safe cycle boundaries, including documented behavior when an interval changes during a wait. Metrics update independently of publication pacing. A graceful pause finishes an in-flight publication; an outage action stops the process through the operator plane.
+
+Document disconnection and controller-restart behavior. Bound orphaned traffic and fault duration; recover the saved session state and provide a safe reset. A tunnel disconnect must not silently change the offered workload. Keep publisher pacing fixed during the primary scaling comparison.
+
+**Exit evidence:** live changes alter real request/publication behavior without rebuilding images or restarting the whole session; requested/applied revisions agree; duplicate starts are rejected; stop/drain, interruption and restart checks preserve accepted work.
+
+## Gate 4 Verify independent recovery scenarios
+
+Give each scenario its own command, account scope, event timeline, evidence directory and cleanup:
+
+- Publisher outage: keep the broker healthy, accept exports while publication is stopped, observe outbox count/age, restore publication and verify drain.
+- Broker outage: keep requests arriving for a calibrated observation period, verify committed outbox records and API readiness, restore RabbitMQ and verify all results.
+- Worker crash after commit/before ACK: target a one-shot failure during a nontrivial workload, observe restart and redelivery, and verify one saved result and unchanged output.
+
+Each scenario has healthy, failure, observation, recovery and verification stages. Allow a presenter checkpoint before restoration, with a maximum outage duration and cleanup independent of a waiting prompt. Restore the known baseline on completion or interruption. Keep recovery capacity fixed initially to isolate the failure being explained.
+
+Retain real PostgreSQL/RabbitMQ tests for ownership, snapshots, modes, failed publication/retry, duplicate and concurrent delivery, worker failure after commit and uncommitted-result ACK prevention. Re-run relevant checks after changes to these mechanisms.
+
+**Exit evidence:** each scenario passes independently with enough observation time to narrate, correct output verification and successful restoration. Deliberate outages do not leave unexplained pending work or secret-bearing logs in exported evidence.
+
+## Gate 5 Make the dashboard explain the demonstration
+
+Provide current-run views of request/task admission, outbox count and oldest age, ready/unacknowledged messages, unique completions, latency, worker desired/Ready/busy counts, CPU/memory and recovery evidence. Keep UUIDs in logs/evidence; use bounded metric labels. Label units and modeled processing explicitly. Missing telemetry remains unavailable.
+
+Add annotations for traffic changes, publication cycles and actual fault/recovery transitions. Align independent metric refresh with observation needs. Historical totals remain available, while run summaries make current activity easy to assess despite earlier exports.
+
+Walk through one UI export with Grafana visible and confirm the audience can follow its admission, waiting/processing and completion. Independently walk through each recovery scenario. Review the UI and dashboard together before finalizing timing.
+
+**Exit evidence:** inspected dashboard screenshots, matched annotations/event timestamps, verified query meanings and visible stage transitions. Record sample coverage and any brief events represented by durable counters or logs.
+
+## Gate 6 Rehearse on local K3s
+
+Use an isolated local Ubuntu/K3s environment after Gate 1 inventory and resource review. Reuse the application images and shared manifests planned for cloud; limit environment overlays to genuine differences such as node addresses, placement and capacity. Verify the pinned K3s/KEDA compatibility, cross-node traffic, storage and readiness.
+
+Enable genuine KEDA/HPA scaling from one to four workers. Calibrate queue target, publisher pacing, arrivals, processing model, rate limits and stabilization. Preserve manual ACK, prefetch one and graceful drain. The runner changes demand; KEDA determines replicas. Observe the actual controller sampling interval rather than assuming Grafana refresh or KEDA polling controls it.
+
+Rehearse the accepted presentation sequence: UI happy path, UI with Grafana, separate recovery scenarios, then interactive normal/burst/normal scaling. Require actual Ready capacity under the heavy preset, backlog drain and return to baseline. Test a second burst and an interrupted session. Save observed transitions without requiring an exact decorative replica staircase.
+
+Replay the same recorded workload for fixed one, fixed two and automatic one-to-four capacity; add fixed four for context. Repeat evaluation conditions at least three times, retaining failed trials and actual configuration. Compare latency, drain time, correctness and resource use over equal observation windows.
+
+**Exit evidence:** real local K3s/KEDA observations, complete rehearsals, repeated comparison results, presenter review of pacing and a clean baseline. Compose-only success or manifest rendering cannot pass this gate. Local timings do not become AWS measurements.
+
+## Gate 7 Package the release
+
+Commit the reviewed implementation in small boundaries. Build versioned linux/amd64 images and a tracked source archive from a specific commit. Save image identities, archive checksums, manifest/configuration versions, dependency/tool pins and a release inventory. Exclude credentials and generated environments.
+
+Provide explicit package/deploy/verify operations separate from demo controls. Rehearse installation into an isolated clean local lab and an update of an existing deployment. Verify image loading, source/manifests installation, secret creation/preservation, migration ordering, rollout checks and deployed-version reporting. Repeated deployment must preserve existing data. Define failure recovery and the limits of rollback when migrations change a schema.
+
+Run checks appropriate to the final changes, including OpenAPI freshness when affected. Synchronize component contracts, architecture, operator commands and runbooks. Freeze the exact release intended for cloud and retain a local recorded demonstration/evidence fallback.
+
+**Exit evidence:** a checksummed release that can be installed through documented commands, reports its identity correctly and passes the local acceptance checks.
+
+## Gate 8 Archive and review replacement scope
+
+Before retiring the old lab, export its latest remote evidence and create a database backup. The locally observed evidence archive on December 3 was still the December 1 archive; pasted December 3 summaries do not substitute for exporting those raw runs. Starting old nodes briefly for archival is a separate, recorded cloud operation within the agreed allowance.
+
+Check archive contents/checksums and restore the database backup into an isolated local PostgreSQL instance. Inventory exact old instance/volume/stack identities and decide which user data should be restored versus regenerated fixtures. Record the intended retirement order and handling of retained resources. The old template deletes root volumes on explicit instance termination.
+
+Review a concrete replacement plan in us-east-2: infrastructure about two vCPU/eight GiB; compute about four vCPU/at least eight GiB, with exact types selected from current compatibility, plan eligibility and pricing. Include disks, running hours, temporary overlap, retained storage, shutdown guards and cleanup dates. Account for the original USD 20 credit allowance and usage already incurred; a larger replacement configuration is not covered by an assumed new allowance.
+
+**Exit evidence:** verified archives and restored backup, exact resource scope, reviewed cost/credit bounds, retirement plan and authorization for the specified cloud actions. Prepare everything reviewable before requesting any required spending or destructive-action approval.
+
+## Gate 9 Provision and deploy from scratch
+
+Create the reviewed fresh lab through versioned infrastructure/bootstrap configuration. Verify host identities, private networking, storage placement, node readiness and shutdown guards. Deploy the Gate 7 release using the explicit deployment operation. Generate independent secrets privately and preserve the operator/application boundary.
+
+Verify source/image versions, migrations, persistent volumes, permitted/denied network paths, monitoring targets, normal exports and all readiness conditions. Seed the new demonstration accounts. Record any environment-specific change; rebuild and reverify changed release artifacts rather than making untracked fixes on the VM.
+
+**Exit evidence:** the intended release running on the fresh nodes with healthy services, correct data, verified access and recorded resource/version identities.
+
+## Gate 10 Verify cloud behavior and retire the old lab
+
+Repeat the complete presentation flow and independent recovery checks on the fresh EC2 cluster. Measure interactive normal/burst/normal behavior, real one-to-four capacity and safe scale-in. Repeat fixed/automatic comparisons with the same inputs and report actual cloud timing separately from local measurements.
+
+Export and checksum cloud evidence. Verify interruption/reset, zero unfinished work, zero pending outbox records and baseline restoration. Stop fresh instances when unused. After new-lab acceptance, retire only the recorded old resources under the Gate 8 decision and verify deletion/retention inventory. Exported evidence and backups remain available locally.
+
+**Exit evidence:** passing cloud acceptance and repeated results, an updated runbook and architecture, preserved evidence, verified old-resource retirement, explicit current instance states and next cleanup dates.
+
+## First execution step
+
+Begin Gate 1 with read-only local inventory and baseline checks. Record commands and results before changing application behavior. Update this gate table as evidence is obtained; do not mark later gates complete based on this plan.

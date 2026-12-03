@@ -67,6 +67,10 @@ The optional [EC2 deployment plan](AWS_DEPLOYMENT_PLAN.md) preserves these roles
 - DB unavailable: API cannot accept work; consumers must not ACK uncommitted results.
 - Node/disk/physical host loss: outside baseline availability guarantees.
 
+## Planned interactive demonstration
+
+The accepted [local verification and rebuild plan](DEMO_REBUILD_PLAN.md) adds a remote workload/controller process, live publisher pacing controls, independent recovery scenarios and a one-to-four-worker scaling session. It retains the application data path and operator isolation described above. Current deployed behavior remains the initial one-to-two-worker prototype until the plan's implementation and deployment gates pass. Fresh delivery will use versioned source/image artifacts and explicit operator deployment commands.
+
 ## Component navigation
 
 The shared package owns configuration, database models, migrations, snapshots, result generation and contracts. API owns HTTP/auth/ownership. Publisher owns broker acceptance. Worker owns processing/commit/ACK. Frontend owns the three user operations. Component READMEs and interface documents are added with implementation; avoid duplicating conflicting contracts.
