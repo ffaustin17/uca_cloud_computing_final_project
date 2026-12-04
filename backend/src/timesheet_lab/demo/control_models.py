@@ -16,9 +16,12 @@ class Message(BaseModel):
 class Command(Message):
     command_id: UUID
     expected_revision: int = Field(ge=0)
+    operation_id: UUID | None = None
 
 
 class Start(Command):
+    paused: bool = False
+    initial_sequence: int | None = Field(default=None, ge=0, le=1000)
     profile: Literal["normal", "busy", "burst"] = "normal"
     interval_seconds: float | None = Field(default=None, ge=0.1, le=300)
     active_personas: list[PersonaKey] = Field(
@@ -99,3 +102,12 @@ class PublisherObservation(Message):
 class OperatorEvent(Command):
     resource: Literal["publisher", "broker", "worker", "baseline"]
     observed_state: Literal["stopped", "restored", "fault_armed", "cleanup_failed"]
+
+
+class RecoveryClaim(Command):
+    operation_id: UUID
+    scenario: Literal["publisher", "broker", "worker"]
+
+
+class RecoveryRelease(Command):
+    operation_id: UUID

@@ -153,9 +153,10 @@ def run():
                 channel.basic_qos(prefetch_count=1)
                 future = None
                 delivery = None
+                delivery_task = None
 
                 def received(ch, method, properties, body):
-                    nonlocal future, delivery
+                    nonlocal future, delivery, delivery_task
                     try:
                         message = json.loads(body)
                         if message.get("version") != 1:
@@ -170,6 +171,7 @@ def run():
                     ).inc()
                     event("task_received", task_id=task_id, redelivered=method.redelivered)
                     delivery = method.delivery_tag
+                    delivery_task = str(task_id)
                     future = pool.submit(process_task, task_id)
 
                 consumer = channel.basic_consume(settings.queue, received, auto_ack=False)
@@ -188,10 +190,17 @@ def run():
                             event("worker_dependency_unavailable", error=type(exc).__name__)
                             outcome = Outcome("retry")
                         if outcome.crash:
-                            event("injected_crash_after_commit", delivery_tag=delivery)
+                            event(
+                                "injected_crash_after_commit",
+                                task_id=delivery_task,
+                                delivery_tag=delivery,
+                            )
                             os._exit(86)
                         if outcome.action == "ack":
                             channel.basic_ack(delivery)
+                            event(
+                                "task_ack_sent", task_id=delivery_task, duplicate=outcome.duplicate
+                            )
                         else:
                             deadline = time.monotonic() + settings.retry_seconds
                             while time.monotonic() < deadline and not stopping:

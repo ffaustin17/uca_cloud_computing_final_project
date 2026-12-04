@@ -215,6 +215,7 @@ def test_rejects_duplicate_job_ids_and_invalid_time_ranges(client):
         ).status_code
         == 422
     )
+
     assert (
         client.post(
             f"/jobs/{a}/time-entries",
@@ -223,3 +224,66 @@ def test_rejects_duplicate_job_ids_and_invalid_time_ranges(client):
         ).status_code
         == 422
     )
+
+
+def test_operator_arm_enforces_request_owner_and_clears_after_commit(client):
+    from timesheet_lab.demo.operator_db import execute
+    from timesheet_lab.shared.models import ExportRequest
+    from timesheet_lab.worker.main import process_task
+
+    headers = account(client, "operator_target")
+    export = request_export(client, headers, [job(client, headers, "Acme")])
+    task_id = export["tasks"][0]["id"]
+    with Session() as session:
+        owner = str(session.get(ExportRequest, UUID(export["id"])).user_id)
+    body = {"task_id": task_id, "request_id": export["id"], "user_id": str(UUID(int=0))}
+    with pytest.raises(ValueError):
+        execute({"action": "arm", **body})
+    body["user_id"] = owner
+    assert execute({"action": "arm", **body})["armed"]
+    assert process_task(UUID(task_id)).crash
+    assert not execute({"action": "clear", **body})["armed"]
+    with pytest.raises(ValueError):
+        execute({"action": "arm", **body})
+    observed = execute({"action": "inspect", "request_ids": [export["id"]]})
+    assert len(observed["results"]) == 1 and observed["results"][0]["checksum_valid"]
+
+
+def test_failed_result_commit_cannot_produce_ack_or_partial_result(client, broker, monkeypatch):
+    from sqlalchemy.orm import Session as DatabaseSession
+
+    from timesheet_lab.publisher.main import publish_batch
+    from timesheet_lab.shared.broker import connect
+    from timesheet_lab.shared.config import settings
+    from timesheet_lab.worker.main import process_task
+
+    headers = account(client, "failed_result_commit")
+    export = request_export(client, headers, [job(client, headers, "Acme")])
+    task_id = UUID(export["tasks"][0]["id"])
+    assert publish_batch(broker) == 1
+    delivery, _, _ = broker.basic_get(settings.queue, auto_ack=False)
+    assert delivery is not None
+    original = DatabaseSession.commit
+
+    def fail_result_commit(session):
+        if any(isinstance(row, ExportResult) for row in session.new):
+            raise RuntimeError("Injected failure before result transaction commit")
+        return original(session)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(DatabaseSession, "commit", fail_result_commit)
+        assert process_task(task_id).action == "retry"
+    with Session() as session:
+        assert session.get(ExportResult, task_id) is None
+        assert session.get(ExportTask, task_id).status == "pending"
+    # The failed attempt remains unacknowledged and is recoverable on a real broker.
+    broker.close()
+    connection = connect()
+    try:
+        channel = connection.channel()
+        redelivery, _, body = channel.basic_get(settings.queue, auto_ack=False)
+        assert redelivery.redelivered and json.loads(body)["task_id"] == str(task_id)
+        assert process_task(task_id).action == "ack"
+        channel.basic_ack(redelivery.delivery_tag)
+    finally:
+        connection.close()

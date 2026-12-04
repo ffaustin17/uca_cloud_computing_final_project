@@ -17,6 +17,8 @@ from .control_models import (
     OperatorEvent,
     PublisherChange,
     PublisherObservation,
+    RecoveryClaim,
+    RecoveryRelease,
     Start,
     Traffic,
 )
@@ -122,6 +124,14 @@ def create_app(store, operator_token, publisher_token, engine=None):
     @app.post("/v1/operator-events", dependencies=operator, status_code=202)
     def operator_event(body: OperatorEvent):
         return store.command("operator_event", body.model_dump(mode="json"))
+
+    @app.post("/v1/recovery/claim", dependencies=operator, status_code=202)
+    def claim(body: RecoveryClaim):
+        return store.command("recovery_claim", body.model_dump(mode="json"))
+
+    @app.post("/v1/recovery/release", dependencies=operator, status_code=202)
+    def release(body: RecoveryRelease):
+        return store.command("recovery_release", body.model_dump(mode="json"))
 
     @app.get("/metrics")
     def metrics():

@@ -91,6 +91,7 @@ class Store:
         data["events"] = data["events"][-1000:]
 
     def _recover(self, data):
+        data.setdefault("operation", None)
         data["publisher_observation"] = None  # A pre-crash heartbeat cannot establish freshness.
         session = data["session"]
         if session and session["state"] != "Completed":
@@ -146,25 +147,56 @@ class Store:
                 )
             revision = data["revision"] + 1
             actor = "traffic"
-            if kind == "start":
+            owner = data.get("operation")
+            if owner and payload.get("operation_id") != owner["id"]:
+                raise ControlError(409, "A recovery operation owns the lab")
+            if not owner and payload.get("operation_id") and kind != "recovery_claim":
+                raise ControlError(409, "Recovery operation is no longer the lab owner")
+            if kind == "recovery_claim":
+                previous = data["session"]
+                if owner or (
+                    previous
+                    and (previous["state"] not in ("Completed", "Failed") or self.pending(previous))
+                ):
+                    raise ControlError(
+                        409, "The lab already has an active owner or unresolved work"
+                    )
+                if not self.idle(data) or not data["publisher_observation"]["using_defaults"]:
+                    raise ControlError(
+                        409, "Recovery requires a healthy idle baseline and publisher defaults"
+                    )
+                actor = "operator"
+                data["operation"] = {
+                    "id": payload["operation_id"],
+                    "scenario": payload["scenario"],
+                    "claimed_at": self.clock(),
+                }
+            elif kind == "recovery_release":
+                session = data["session"]
+                if (
+                    not owner
+                    or not self.idle(data)
+                    or (
+                        session
+                        and (
+                            session["state"] not in ("Completed", "Failed") or self.pending(session)
+                        )
+                    )
+                ):
+                    raise ControlError(
+                        409, "Restore services and resolve accepted work before release"
+                    )
+                if not data["publisher_observation"]["using_defaults"]:
+                    raise ControlError(409, "Restore publisher defaults before release")
+                actor = "operator"
+                data["operation"] = None
+            elif kind == "start":
                 previous = data["session"]
                 if previous and (
                     previous["state"] not in ("Completed", "Failed") or self.pending(previous)
                 ):
                     raise ControlError(409, "Existing session still owns or has unresolved work")
-                observation = data["publisher_observation"]
-                if (
-                    data["fault_active"]
-                    or not observation
-                    or self.clock() - observation["received_at"] > 5
-                    or abs(self.clock() - observation["metrics_at"]) > 5
-                    or not observation["db_ready"]
-                    or observation["broker"] != "available"
-                    or abs(self.clock() - observation["broker_checked_at"]) > 5
-                    or observation["paused"]
-                    or observation["outbox_pending"] != 0
-                    or observation["unfinished_tasks"] != 0
-                ):
+                if not self.idle(data):
                     raise ControlError(
                         409, "Require a fresh healthy idle publisher/database baseline"
                     )
@@ -186,7 +218,8 @@ class Store:
                 data["session"] = {
                     "id": str(uuid4()),
                     "state": "Starting",
-                    "desired": "run",
+                    "desired": "pause" if payload.get("paused") else "run",
+                    "operation_id": payload.get("operation_id"),
                     "started_at": self.clock(),
                     "deadline": self.clock() + payload["duration_seconds"],
                     "traffic": traffic,
@@ -202,7 +235,12 @@ class Store:
                         )
                     },
                     "requests": [],
-                    "next_sequence": {"alice": 0, "bob": 2, "charlie": 4},
+                    "next_sequence": {
+                        key: payload["initial_sequence"]
+                        if payload.get("initial_sequence") is not None
+                        else offset
+                        for key, offset in (("alice", 0), ("bob", 2), ("charlie", 4))
+                    },
                     "missed_arrivals": 0,
                     "observation_errors": 0,
                     "drain_deadline": None,
@@ -287,6 +325,22 @@ class Store:
             return ack
 
         return self.edit(apply)
+
+    def idle(self, data):
+        """Fresh independent database/broker observations establish the start/release boundary."""
+        observation = data["publisher_observation"]
+        return bool(
+            not data["fault_active"]
+            and observation
+            and abs(self.clock() - observation["received_at"]) <= 5
+            and abs(self.clock() - observation["metrics_at"]) <= 5
+            and abs(self.clock() - observation["broker_checked_at"]) <= 5
+            and observation["db_ready"]
+            and observation["broker"] == "available"
+            and not observation["paused"]
+            and observation["outbox_pending"] == 0
+            and observation["unfinished_tasks"] == 0
+        )
 
     def begin_drain(self, data, reason, revision=None):
         session = data["session"]
@@ -401,4 +455,5 @@ class Store:
             "publisher": self.publisher_payload(data),
             "publisher_observation": data["publisher_observation"],
             "fault_active": data["fault_active"],
+            "operation": data.get("operation"),
         }
