@@ -28,11 +28,15 @@ def sha256(path):
 
 def save(path, value):
     """Atomically replace private state; a failed rollout leaves its previous pointer intact."""
+    save_text(path, json.dumps(value, indent=2, sort_keys=True) + "\n")
+
+
+def save_text(path, content):
+    """A process interruption never leaves a partially written secret at its final path."""
     temporary = path.with_suffix(".tmp")
     descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
-        json.dump(value, handle, indent=2, sort_keys=True)
-        handle.write("\n")
+        handle.write(content)
         handle.flush()
         os.fsync(handle.fileno())
     os.replace(temporary, path)
@@ -171,13 +175,19 @@ class Deployment:
             "demo_enabled": False,
         }
         self.assert_owned()
-        credentials = {key: secrets.token_hex(32) for key in ("database", "broker", "jwt")}
-        save(self.folder / "credentials.private.json", credentials)
+        self.checkpoint("initializing")
+        self.complete_initialization()
+
+    def complete_initialization(self):
+        """Resume only the recorded initial secret creation; existing values are preserved."""
+        if not (self.folder / "credentials.private.json").exists():
+            credentials = {key: secrets.token_hex(32) for key in ("database", "broker", "jwt")}
+            save(self.folder / "credentials.private.json", credentials)
         for name in ("operator", "publisher", "grafana"):
             path = self.folder / f"{name}.token"
-            descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-            with os.fdopen(descriptor, "w") as handle:
-                handle.write(secrets.token_hex(32))
+            if path.exists():
+                continue
+            save_text(path, secrets.token_hex(32))
             if os.name != "nt":
                 # Compose mounts file secrets with host modes. Parent remains operator-only.
                 path.chmod(0o444)
@@ -314,6 +324,14 @@ class Deployment:
             with urllib.request.urlopen(f"http://127.0.0.1:{port}{route}", timeout=10) as response:
                 if json.load(response) != expected:
                     raise ValueError("HTTP deployed version differs from release")
+        for port, route in (
+            (base + 3, "/health/ready"),
+            (base + 6, "/api/health"),
+            (base + 7, "/-/ready"),
+        ):
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}{route}", timeout=10) as response:
+                if response.status != 200:
+                    raise ValueError("Release HTTP service is not ready")
         services = [
             "postgres",
             "rabbitmq",
@@ -364,7 +382,11 @@ class Deployment:
             },
         }
         if self.state["pending"]:
-            if not resume or self.state["pending"] != target:
+            if (
+                not resume
+                or self.state["pending"] != target
+                or self.state.get("pending_action", action) != action
+            ):
                 raise ValueError("Interrupted rollout: resume using the identical target bundle")
         elif action == "update":
             if not self.state["active"]:
@@ -397,6 +419,7 @@ class Deployment:
         if self.secrets_fingerprint() != self.state["secrets_sha256"]:
             raise ValueError("Credentials changed")
         self.state["pending"] = target
+        self.state["pending_action"] = action
         self.checkpoint("preparing-" + action)
         if action == "update" and "before" not in self.state:
             # Stop admissions first. Publisher/workers remain available to finish accepted work.
@@ -488,6 +511,7 @@ class Deployment:
             )
         self.state["previous"] = self.state["active"]
         self.state["active"], self.state["pending"] = target, None
+        self.state.pop("pending_action", None)
         self.state["verification"] = result
         self.checkpoint("verified")
         return result
@@ -516,6 +540,8 @@ def main():
             parser.error("No private deployment journal")
         elif args.action == "install" and (deployment.state["active"] or not args.resume):
             parser.error("Existing deployment: use update or install --resume")
+        if args.action == "install" and deployment.state.get("phase") == "initializing":
+            deployment.complete_initialization()
         if args.action in ("install", "update"):
             result = deployment.rollout(args.action, args.resume)
         elif args.action == "verify":

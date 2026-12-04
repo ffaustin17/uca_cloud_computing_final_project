@@ -8,6 +8,32 @@ Gate 7 release packaging is in progress. Initial implementation adds committed-s
 
 ## Gate 7 implementation checkpoint December 4 2026
 
+First committed candidate 09206f7 packaged as gate7-r1 from its Git archive, then
+copied to a separate transfer directory. Removed only its unused application
+tags before install, proving the archive load restores them. Fresh owned project
+timesheet-release-gate7-a (loopback 48120..48127) passed migration-before-app,
+API-only three-user/ten-job/2,268-entry seeding, controller activation, actual
+image IDs and both HTTP identities. Six monthly requests yielded thirteen
+independently correct files; all old-token downloads and cross-owner 404s pass.
+Full pytest: 100 passed, six known dependency warnings, 24.65 seconds, using
+gate7_test and exports.test in the new project. Retained Gate 6 stayed stopped.
+
+Four packaged Kubernetes variants plus their ordered phases pass pinned native
+and KEDA schema, image-alias, resource/policy and migration-order checks. No
+cluster command was executed. Initial restricted-sandbox broad tests stalled in
+Starlette TestClient's AnyIO loopback portal; interrupted those processes and
+reran successfully with local loopback access. Logs retained; no application
+failure was hidden. Added a secret-creation interruption/resume regression test
+and portable atomic token writes; six release unit tests now pass. Next candidate
+will include these fixes, explicit build-tool versions and acceptance tools.
+Final pre-candidate full regression: 101 passed, six known dependency warnings,
+17.14 seconds on the isolated PostgreSQL/RabbitMQ test database/queue. Changed
+Python Ruff/format, OpenAPI freshness and diff checks pass.
+
+Pending: final candidate clean install and update; real migration failure/resume;
+same-schema rollback/roll-forward, old-token/data/controller/volume preservation,
+backup restoration and final stopped retention. Gate 7 remains in progress.
+
 The user authorized the release-packaging gate. Added [RELEASE.md](RELEASE.md)
 with build/transfer/install/update/verification, failure recovery, same-schema
 rollback limits and source-only Kubernetes stages. One backend image continues

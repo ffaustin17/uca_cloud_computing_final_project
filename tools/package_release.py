@@ -11,6 +11,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 from datetime import UTC, datetime
 from pathlib import Path
@@ -200,6 +201,17 @@ def main():
         "schema_revision": schema,
         "images": images,
         "configuration": "compose-v1/demo-one-to-four-v1",
+        "build_tools": {
+            "python": sys.version.split()[0],
+            "pyyaml": yaml.__version__,
+            "docker": output(
+                "docker", "version", "--format", "{{.Client.Version}}/{{.Server.Version}}"
+            ),
+            "buildx": output("docker", "buildx", "version"),
+            "kubectl": json.loads(output("kubectl", "version", "--client", "-o", "json"))[
+                "clientVersion"
+            ]["gitVersion"],
+        },
         "prerequisites": {
             "python": ">=3.12",
             "docker": "27.4.0 or compatible",

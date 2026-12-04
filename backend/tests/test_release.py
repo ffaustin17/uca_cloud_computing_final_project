@@ -122,6 +122,32 @@ def test_schema_changing_update_rejected_before_mutation(tmp_path):
     assert not (private / "deployment.json").exists()
 
 
+def test_interrupted_initial_secret_creation_resumes_without_rotation(tmp_path, monkeypatch):
+    release, folder = bundle(tmp_path)
+    private = tmp_path / "private"
+    private.mkdir()
+    deployment = release.Deployment(private, folder)
+    monkeypatch.setattr(deployment, "assert_owned", lambda: None)
+    original = release.save_text
+
+    def interrupted(path, content):
+        if path.name == "publisher.token":
+            raise OSError("injected interruption")
+        original(path, content)
+
+    monkeypatch.setattr(release, "save_text", interrupted)
+    with pytest.raises(OSError, match="injected"):
+        deployment.initialize("timesheet-release-new", 48120)
+    credentials = (private / "credentials.private.json").read_bytes()
+    operator = (private / "operator.token").read_bytes()
+    assert json.loads((private / "deployment.json").read_text())["phase"] == "initializing"
+    monkeypatch.setattr(release, "save_text", original)
+    deployment.complete_initialization()
+    assert (private / "credentials.private.json").read_bytes() == credentials
+    assert (private / "operator.token").read_bytes() == operator
+    assert deployment.state["phase"] == "initialized"
+
+
 def test_kubernetes_migration_gate_and_delayed_publisher_control(tmp_path):
     release, folder = bundle(tmp_path)
     kubernetes = module("deploy_release_kubernetes")
@@ -182,7 +208,7 @@ def test_release_fingerprint_covers_data_without_exposing_values(client):
         "/auth/signup",
         json={
             "username": "releaseuser",
-            "email": "release@example.test",
+            "email": "release@example.com",
             "password": "private-test-password",
         },
     )
