@@ -1,6 +1,6 @@
 # Interactive demo controller contract
 
-Gate 3 implements the controller, HTTP bot scheduling and publisher live settings locally. See [DEMO_CONTROLS.md](DEMO_CONTROLS.md) for commands and [GATE3_RESULTS.md](GATE3_RESULTS.md) for verification. Fault adapters/watchdogs, Grafana annotations and Kubernetes delivery remain later gates of [DEMO_REBUILD_PLAN.md](DEMO_REBUILD_PLAN.md). The earlier EC2 helper remains unchanged.
+Gate 3 implements the controller, HTTP bot scheduling and publisher live settings locally. See [DEMO_CONTROLS.md](DEMO_CONTROLS.md) for commands and [GATE3_RESULTS.md](GATE3_RESULTS.md) for verification. Gate 4 implements the detached Compose fault guardian and restoration checks. Grafana annotations and Kubernetes delivery remain later gates of [DEMO_REBUILD_PLAN.md](DEMO_REBUILD_PLAN.md). The earlier EC2 helper remains unchanged.
 
 ## Processes and permissions
 
@@ -60,9 +60,11 @@ Use UTC epoch values for cross-process timestamps and persisted session/lease de
 | GET /v1/publisher | Publisher | Read only the publisher settings/revision/expiry |
 | POST /v1/publisher/observations | Publisher | Report its applied revision and cycle state |
 | POST /v1/operator-events | Operator | Record actual failure, restoration and cleanup observations |
+| POST /v1/recovery/claim | Operator | Claim exclusive recovery ownership from a healthy idle baseline |
+| POST /v1/recovery/release | Operator | Release after restored defaults/dependencies and resolved accepted work |
 | GET /metrics | Monitoring | Bounded-label metrics without credentials |
 
-The operator failure adapter changes infrastructure and records observations; an event POST alone never performs or verifies a fault. Publisher-only credentials cannot mutate desired configuration or session state. Typed bounded request models and credential-scope tests are implemented in Gate 3. Actual infrastructure observations and restoration are Gate 4 work.
+The operator failure adapter changes infrastructure and records observations; an event POST alone never performs or verifies a fault. Publisher-only credentials cannot mutate desired configuration or session state. Typed bounded request models and credential-scope tests are implemented in Gate 3. Gate 4 records observed container states, scoped SQL observations and restoration through a detached local guardian.
 
 ## Traffic scheduling and accepted work
 
@@ -88,7 +90,7 @@ Update outbox/age/health observations independently of publication pacing. Repor
 
 ## Fault ownership and cleanup
 
-The following adapter requirements remain planned for Gate 4. Before stopping a publisher/broker or arming a worker fault, the operator adapter records the baseline and arms a bounded restoration action that survives loss of the interactive terminal. If independent restoration cannot be armed, reject the fault. Presenter checkpoints have a maximum hold time. Verify the actual stopped/restored process or pod state before reporting it.
+[DEMO_RECOVERY.md](DEMO_RECOVERY.md) documents the implemented local guardian. Before stopping a publisher/broker or arming a worker fault, the operator adapter records the baseline and arms a bounded restoration action that survives loss of the interactive terminal. If independent restoration cannot be armed, reject the fault. Presenter checkpoints have a maximum hold time. Verify the actual stopped/restored process or pod state before reporting it.
 
 Only the operator adapter holds infrastructure permissions. A one-shot crash flag belongs to a targeted task and is cleared with the existing result transaction. Cleanup never deletes results, purges accepted work or changes unrelated containers/VMs. Restoration reports requested and observed readiness separately.
 
@@ -99,3 +101,7 @@ Controller restart reads persistent session state, marks its interruption and re
 Save a sanitized run manifest, fixture/model versions, initial settings, command/event timeline, planned/actual arrivals, tracked requests/tasks, actor revisions, metrics coverage and artifact verification. Keep request/task UUIDs in evidence/logs; metrics use bounded persona, mode and phase labels. UUIDs are not Prometheus labels.
 
 Gate 3 tests must exercise independent user scheduling, live normal/burst/normal changes, pause/drain, revision conflicts/repeated commands, malformed or unauthorized controls, publisher reload/expiry, controller interruption and safe restart. Gate 4 verifies actual Compose failures and independent restoration; Kubernetes adapter behavior is validated against AWS in Gates 9-10. Gate 6 rehearses application behavior with Compose and statically validates deployment artifacts. Gate 10 proves on AWS that KEDA, rather than the workload runner, changes worker replicas in response to demand. No local Kubernetes environment is required.
+
+## Recovery ownership and paused preparation
+
+Command messages accept an optional operation_id. An active recovery claim requires its matching UUID on operator mutations; ordinary traffic/publisher changes are rejected until verified release. The ownership record survives controller restart, and unresolved work blocks release. Start additionally accepts paused (default false) and an initial_sequence override for a reproducible targeted export. Gate 4 starts paused, validates fixtures, records a durable restoration plan, then changes infrastructure through its separate guardian. Claims require publisher defaults; release checks fresh DB/broker observations, zero unfinished/unpublished work and a terminal resolved session. The guardian separately checks one consumer, an empty queue, exact container identities and target flag cleanup before release.

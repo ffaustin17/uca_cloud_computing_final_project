@@ -1,6 +1,6 @@
 # Live demo controls
 
-Gate 3 implements these controls in the shared backend package. They are verified with Docker Compose and real PostgreSQL/RabbitMQ. The retained EC2 deployment still runs the earlier demo. Kubernetes delivery, independent fault adapters and Grafana annotations belong to later gates.
+Gate 3 implements these controls in the shared backend package. They are verified with Docker Compose and real PostgreSQL/RabbitMQ. The retained EC2 deployment still runs the earlier demo. [Independent fault scenarios](DEMO_RECOVERY.md) are implemented locally in Gate 4. Kubernetes delivery and Grafana annotations belong to later gates.
 
 ## What runs
 
@@ -77,4 +77,4 @@ The state file and exported evidence contain request/task IDs, original selectio
 
 Controller `/metrics` exposes gauge observations for the current run and desired/applied revisions with bounded labels. Publisher metrics expose applied interval/batch/pause/default/revision, control availability and the timestamp of the last DB observation. Outbox/task counts are global to the application database. These endpoints are internal scrape surfaces; the loopback operator token is required for status/evidence/configuration. Grafana panels and annotation delivery are Gate 5 work.
 
-Do not run the historical recovery/scaling helpers alongside this controller. Gate 4 introduces the coordinated fault adapter and bounded restoration watchdog. Posting an operator event records an observation; it cannot stop or restore infrastructure. Real one-to-four-worker KEDA behavior remains AWS acceptance work.
+Do not run historical recovery/scaling helpers alongside this controller. [Gate 4](DEMO_RECOVERY.md) provides coordinated fault ownership and the detached bounded restoration guardian. Ordinary modifying session/publisher commands are rejected while a recovery claim owns the lab. Posting an operator event records an observation; it cannot stop or restore infrastructure. Real one-to-four-worker KEDA behavior remains AWS acceptance work.

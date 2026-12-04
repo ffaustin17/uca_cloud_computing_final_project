@@ -11,3 +11,5 @@ The operator-only `crash_after_commit` DB flag is cleared in the same result tra
 Malformed messages and unknown/terminal-failed task IDs are rejected to DLQ. Generation failures increment durable attempts, retry with bounded delay, and become failed at MAX_ATTEMPTS. DB unavailability before recording an attempt cannot safely ACK or mark terminal failure; reconnect/requeue continues with delay. A DB outage after an ambiguous commit is resolved by checking the saved terminal state on retry.
 
 SIGTERM stops further consumption and drains. Forced termination can repeat computation but cannot create two authoritative results. Graceful shutdown is not used as the correctness mechanism.
+
+The [recovery guardian](../../../../docs/DEMO_RECOVERY.md) targets one pending task only after validating its request/user scope. It pauses the sole idle consumer before arming, starts that original container, and correlates task-specific commit/crash/redelivery/duplicate ACK events. Cleanup clears only its recorded flag and preserves snapshots/results.

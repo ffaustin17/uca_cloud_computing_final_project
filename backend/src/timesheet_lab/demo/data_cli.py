@@ -28,6 +28,18 @@ from .fixtures import JOBS, PERIODS, VERSION, build_persona, expected_rows, fing
 COLUMNS = ["job", "position", "start", "end", "duration_seconds", "notes"]
 
 
+def read_private(path):
+    """Read an atomic JSON checkpoint, tolerating brief Windows sharing conflicts."""
+    deadline = time.monotonic() + 1
+    while True:
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except PermissionError:
+            if os.name != "nt" or time.monotonic() >= deadline:
+                raise
+            time.sleep(0.02)
+
+
 def request(client, method, path, **kwargs):
     response = client.request(method, path, **kwargs)
     if not 200 <= response.status_code < 300:
@@ -47,7 +59,18 @@ def save_private(path, state):
         handle.flush()
         os.fsync(handle.fileno())
     try:
-        os.replace(temporary, path)
+        # Windows readers can briefly hold a destination without delete sharing.
+        # Retry that transient sharing violation while retaining the fsynced temp;
+        # persistent write failures still leave the previous journal intact.
+        deadline = time.monotonic() + 1
+        while True:
+            try:
+                os.replace(temporary, path)
+                break
+            except PermissionError:
+                if os.name != "nt" or time.monotonic() >= deadline:
+                    raise
+                time.sleep(0.02)
     finally:
         temporary.unlink(missing_ok=True)
 
