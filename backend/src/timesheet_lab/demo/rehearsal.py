@@ -117,6 +117,26 @@ def summarize_samples(values, start, end, max_gap=3):
     }
 
 
+def counter_window(values, timestamps, start, end):
+    """Use actual scrape times, excluding samples outside the common window."""
+    source_times = {float(at): float(value) for at, value in timestamps}
+    samples = {}
+    for evaluated_at, value in values:
+        measured_at = source_times[float(evaluated_at)]
+        if start <= measured_at <= end and math.isfinite(float(value)):
+            samples[measured_at] = float(value)
+    points = sorted(samples.items())
+    if len(points) < 2 or any(b[1] < a[1] for a, b in zip(points, points[1:])):
+        raise ValueError("Missing worker counter coverage or reset during fixed comparison")
+    return {
+        "first": points[0][0],
+        "last": points[-1][0],
+        "cpu_seconds": points[-1][1] - points[0][1],
+        "samples": len(points),
+        "coverage_seconds": points[-1][0] - points[0][0],
+    }
+
+
 class Lab:
     def __init__(self, config, output):
         self.config, self.output = config, output
@@ -293,17 +313,29 @@ class Lab:
             if name == "process_cpu_seconds":
                 # Fixed capacity excludes restarts; require per-series monotonic
                 # counters and retain first/last scrape coverage independently.
+                stamps = self.prometheus.get(
+                    "/api/v1/query_range",
+                    params={
+                        "query": "timestamp(" + query + ")",
+                        "start": start,
+                        "end": end,
+                        "step": 2,
+                    },
+                )
+                stamps.raise_for_status()
+                raw[name + "_sample_timestamps"] = stamps.json()
+                if stamps.json()["status"] != "success":
+                    raise ValueError("Counter timestamp query failed")
+                source_times = {
+                    r["metric"]["instance"]: r["values"] for r in stamps.json()["data"]["result"]
+                }
                 deltas = []
                 for row in series:
-                    points = [(float(t), float(v)) for t, v in row["values"]]
-                    if not points or any(b[1] < a[1] for a, b in zip(points, points[1:])):
-                        raise ValueError("Worker CPU counter reset during fixed comparison")
+                    instance = row["metric"]["instance"]
                     deltas.append(
                         {
-                            "instance": row["metric"].get("instance"),
-                            "first": points[0][0],
-                            "last": points[-1][0],
-                            "cpu_seconds": points[-1][1] - points[0][1],
+                            "instance": instance,
+                            **counter_window(row["values"], source_times[instance], start, end),
                         }
                     )
                 summary[name] = {
@@ -450,7 +482,7 @@ def main():
     if not output.is_relative_to(ROOT / "artifacts") or output.exists():
         parser.error("Use a fresh output directory under ignored artifacts")
     output.mkdir(parents=True)
-    report = {"passed": False, "results": []}
+    report = {"passed": False, "cleanup_verified": False, "results": []}
     lab = Lab(config, output)
     try:
         with ownership(config.run_directory / (config.project + ".lock")):
@@ -468,6 +500,9 @@ def main():
                     wait(lab.idle, 300)
                 lab.scale(1)
                 report["cleanup_verified"] = bool(lab.idle())
+    except Exception as exc:
+        report.update(passed=False, error_type=type(exc).__name__)
+        raise
     finally:
         save_private(output / "summary.json", report)
         lab.close()

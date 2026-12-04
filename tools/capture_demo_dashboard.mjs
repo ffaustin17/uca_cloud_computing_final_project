@@ -19,6 +19,8 @@ const browser = await chromium.launch({ headless: true, channel: process.platfor
 const context = await browser.newContext({ viewport: { width: 1600, height: 1050 }, timezoneId: 'America/Chicago' });
 const page = await context.newPage();
 const errors = [];
+const observedStages = [];
+let windowFrom = args.from;
 page.on('pageerror', error => errors.push(error.message));
 try {
   await page.goto(grafanaURL+'/login');
@@ -26,13 +28,26 @@ try {
   await page.locator('input[name="password"]').fill(secret);
   await page.getByRole('button', { name: /log in|sign in/i }).click();
   await page.waitForURL(url => !url.pathname.includes('/login'), { timeout: 30000 });
-  const dashboard = async (name, navigate=true) => {
-    const range = args.from ? `&from=${args.from}&to=${args.to || 'now'}` : '';
+  const dashboard = async (name, navigate=true, expectedStage=args.stage) => {
+    const range = windowFrom ? `&from=${windowFrom}&to=${args.to || 'now'}` : '';
     await page.bringToFront();
+    const paintedStage = expectedStage ? page.waitForResponse(async response => {
+      if (!response.ok() || !response.url().includes('/api/ds/query')) return false;
+      const payload = await response.json();
+      return Object.values(payload.results || {}).some(result => (result.frames || []).some(frame =>
+        frame.schema.fields.some((field, index) => field.labels?.stage === expectedStage && frame.data.values[index].at(-1) === 1)
+      ));
+    }, { timeout: 20000 }) : null;
     if (navigate) await page.goto(grafanaURL+'/d/timesheet-demo/?orgId=1&kiosk&refresh=2s'+range);
     await page.getByText('Follow the export', { exact: true }).waitFor({ timeout: 30000 });
     await page.locator('canvas').first().waitFor({ timeout: 30000 });
-    if (navigate) await page.waitForTimeout(1500);
+    if (paintedStage) {
+      await paintedStage;
+      observedStages.push({ stage: expectedStage, receivedAt: Date.now() });
+      // Query completion precedes React/canvas paint; wait for foreground frames.
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await page.waitForTimeout(500);
+    } else if (navigate) await page.waitForTimeout(1500);
     await page.screenshot({ path: resolve(folder, name+'.png') });
     if (navigate) {
       await page.mouse.wheel(0, 900);
@@ -88,13 +103,13 @@ try {
     await page.goto(grafanaURL+'/d/timesheet-demo/?orgId=1&kiosk&refresh=2s');
     await page.locator('canvas').first().waitFor({ timeout: 30000 });
     const started = await window();
+    windowFrom = String(started);
     accepted = app.waitForResponse(response => response.url().endsWith('/api/exports') && response.request().method() === 'POST');
     await app.getByRole('button', { name: /Generate timesheets/ }).click();
     const secondResponse = await accepted;
     const second = await secondResponse.json();
     await page.bringToFront();
-    // Grafana's stat values are canvas-rendered. Wait for the queried stage,
-    // then allow the foreground dashboard's refresh to paint that real sample.
+    // First establish the live stage, then make Grafana fetch and paint it.
     let processingObserved = false;
     for (let attempt=0; attempt<30; attempt++) {
       const query = `(lab_demo_stage{stage="Generating export"} == 1) and on() (max(lab_demo_view_started_seconds) >= ${started/1000-.5})`;
@@ -103,8 +118,7 @@ try {
       await new Promise(resolve => setTimeout(resolve, 400));
     }
     if (!processingObserved) throw new Error('Processing stage was not sampled in this UI window');
-    await page.waitForTimeout(2200);
-    await dashboard('ui-export-processing', false);
+    await dashboard('ui-export-processing', true, 'Generating export');
     const secondCompleted = await completed(secondResponse, second);
     await app.locator('.export-card').first().getByRole('button', { name: /Download/ }).first().waitFor({ timeout: 45000 });
     const downloadEvent = app.waitForEvent('download');
@@ -116,8 +130,8 @@ try {
     const checksum = createHash('sha256').update(await readFile(resolve(folder, 'ui-annual.csv'))).digest('hex');
     if (checksum !== secondCompleted.tasks[0].checksum) throw new Error('UI download checksum mismatch');
     await page.waitForTimeout(6500);
-    await dashboard('ui-export-completed');
-    await writeFile(resolve(folder, 'ui-browser-evidence.json'), JSON.stringify({ first, second: secondCompleted, checksum, started, finished: Date.now(), consoleErrors: errors }, null, 2));
+    await dashboard('ui-export-completed', true, 'Export complete');
+    await writeFile(resolve(folder, 'ui-browser-evidence.json'), JSON.stringify({ first, second: secondCompleted, checksum, started, finished: Date.now(), consoleErrors: errors, observedStages }, null, 2));
     console.log(JSON.stringify({ passed: errors.length === 0, requests: [first.id, second.id], output: folder }));
   } else {
     await dashboard(args.name || 'dashboard');

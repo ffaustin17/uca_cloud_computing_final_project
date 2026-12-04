@@ -18,8 +18,8 @@ Complete gates in order. A gate passes when its acceptance evidence is recorded 
 | 3 | Implement live traffic and publisher controls | Complete: see GATE3_RESULTS.md |
 | 4 | Separate and verify recovery scenarios | Complete: see GATE4_RESULTS.md |
 | 5 | Make Grafana explain each stage | Complete: see GATE5_RESULTS.md |
-| 6 | Rehearse locally with Compose and validate Kubernetes configuration | Next |
-| 7 | Build and verify the deployment release | Pending |
+| 6 | Rehearse locally with Compose and validate Kubernetes configuration | Complete: see GATE6_RESULTS.md |
+| 7 | Build and verify the deployment release | Next |
 | 8 | Archive the old lab and review replacement scope | Pending |
 | 9 | Provision and deploy the fresh EC2 lab | Pending |
 | 10 | Verify cloud behavior and retire the old lab | Pending |
@@ -114,6 +114,8 @@ Walk through one UI export with Grafana visible and confirm the audience can fol
 
 ## Gate 6 Rehearse with Compose and validate Kubernetes configuration
 
+Completed December 4, 2026. [GATE6_RESULTS.md](GATE6_RESULTS.md) records nine equal-window fixed comparisons, real UI/recovery/control/interruption/scale-in checks, pinned schema verification and stopped retention. [DEMO_REHEARSAL.md](DEMO_REHEARSAL.md) documents commands.
+
 Use an isolated Docker Compose project for the complete locally testable application flow. Reuse the application images and configuration contracts planned for cloud. No VirtualBox VM or other local Kubernetes installation is part of this gate.
 
 Verify interactive traffic, publisher pacing, recovery, result correctness, dashboard annotations, interruption handling and cleanup. Exercise fixed one/two/four Compose worker counts and graceful drain. Local operator-driven replica changes are manual container allocation, with their origin labelled in evidence. Use measured task durations/arrivals to prepare the proposed KEDA policy; actual autoscaler timing and behavior remain AWS acceptance checks.
@@ -162,4 +164,4 @@ Export and checksum cloud evidence. Verify interruption/reset, zero unfinished w
 
 ## Next execution step
 
-Begin Gate 6 using the verified fixtures, live controls, separate recovery guardians and current-view Grafana dashboard. Rehearse the full local sequence, manual one/two/four container allocation and static deployment checks. Preserve earlier evidence and keep automatic Kubernetes scaling pending AWS verification.
+Begin Gate 7: package the verified source and versioned images, then test clean Compose installation/update, secret preservation and version reporting. Preserve the accepted Gate 6 evidence. Cloud archive/scope review and real Kubernetes/KEDA acceptance remain later gates.

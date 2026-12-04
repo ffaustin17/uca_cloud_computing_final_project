@@ -65,7 +65,11 @@ def validators(folder):
 
 def render(path):
     response = subprocess.run(
-        ["kubectl", "kustomize", str(path)], capture_output=True, text=True, check=True
+        ["kubectl", "kustomize", str(path)],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
     )
     values = [v for v in yaml.safe_load_all(response.stdout) if v]
     identities = [

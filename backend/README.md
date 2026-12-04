@@ -30,6 +30,8 @@ uv run timesheet-worker
 
 ## Checks
 
+The local operator acceptance harness in `demo/rehearsal.py` uses the ordinary controller for authenticated requests and CSV verification, and separate host Docker authority for explicitly manual worker allocation. [Rehearsal instructions](../docs/DEMO_REHEARSAL.md) describe frozen recipes, common observation windows, resource sample coverage and cleanup. It exposes no application endpoint or cluster privilege.
+
 ```sh
 uv run ruff check .
 uv run pytest -m 'not integration'

@@ -77,4 +77,6 @@ The [controller contract](DEMO_CONTROL_CONTRACT.md) defines the locally implemen
 
 ## Component navigation
 
+The [Gate 6 local rehearsal](DEMO_REHEARSAL.md) compares manually allocated one/two/four Compose workers using the same seeded request recipe and limits. [Planned Kubernetes overlays](DEMO_KUBERNETES.md) add the persistent private controller and a candidate one-to-four KEDA policy, with schema, resource and selected NetworkPolicy checks. Live scheduling, policy enforcement, remote operator delivery and automatic capacity behavior remain deployment acceptance work.
+
 The shared package owns configuration, database models, migrations, snapshots, result generation and contracts. API owns HTTP/auth/ownership. Publisher owns broker acceptance. Worker owns processing/commit/ACK. Frontend owns the three user operations. Component READMEs and interface documents are added with implementation; avoid duplicating conflicting contracts.
