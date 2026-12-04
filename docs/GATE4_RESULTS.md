@@ -1,6 +1,6 @@
 # Gate 4 independent recovery verification
 
-Executed locally December 3, 2026 (America/Chicago). [DEMO_RECOVERY.md](DEMO_RECOVERY.md) describes the operator commands and limits. Backend ownership/targeted fault boundary: commit 29e35b0. Guardian/client and closure are separate local commits.
+Executed locally December 3, 2026 (America/Chicago). [DEMO_RECOVERY.md](DEMO_RECOVERY.md) describes the operator commands and limits. Backend ownership/targeted fault boundary: commit 29e35b0. Guardian/client boundary: a116c54. Closure is a separate local documentation commit.
 
 ## Environment
 
@@ -44,3 +44,13 @@ There is no unresolved application/scenario failure in the final acceptance set.
 The guardian survives termination of its short-lived client. Host/Docker failure or forcibly terminating the guardian itself still requires explicit cleanup-only replay after access returns, as verified above. A deleted/replaced original container is rejected rather than silently recreated. Uncertain export acceptance remains a blocker requiring investigation; cleanup never purges accepted work or deletes results.
 
 Publisher-outage SQL observations remain available in run evidence while that publisher's scrape endpoint is absent. Grafana needs the current-run panels/annotation/observation integration in **Gate 5**. The historical EC2 helper is unchanged. Actual remote watchdog delivery, Kubernetes behavior, one-to-four KEDA scaling and cloud capacity remain later gated work.
+
+## Final baseline and cleanup
+
+Final recorded image identity: `sha256:40fc003404ca0a74457cca6fa0f1decf1872110d8b4085eb54880f8385fa5d5a`. The final publisher run used this image; preceding task-specific worker/client-interruption evidence used the same backend protocol and disclosed work model. Host guardian fixes were exercised from the checked-in package.
+
+Before shutdown: three fixture users, ten jobs, 2,268 entries and **212 saved results**, all persisted SHA-256 checksums valid. Zero unfinished tasks, zero unpublished outbox records and zero armed crash flags. Controller session Completed, no recovery owner/fault active, publisher startup defaults, one idle consumer and zero ready/unacknowledged application messages. Restored WORK_MODEL=none/legacy controls zero through an ignored baseline environment and checked the actual worker settings. Original row-model demonstration settings remain in the separate private Gate 4 environment for future rehearsal.
+
+The first final-check script omitted the armed-task count from its report and raised KeyError after confirming the other counts; retained its report, corrected the read-only script and reran successfully with armed_tasks zero. This was an evidence-script error, with no database mutation.
+
+Stopped only the owned Compose project, retaining database/broker/controller volumes and all run evidence. Final docker ps was empty; the already-running engine was left as found. The sanitized evidence hash inventory is in ignored public-evidence-manifest.json, tied to a116c54/29e35b0 and excluding private configuration/environment/token/fixture files. No current failing acceptance check or source change remains. Gate 5 is next: turn these stages into current-run Grafana views and observed annotations, including an observation source for publisher downtime.

@@ -16,8 +16,8 @@ Complete gates in order. A gate passes when its acceptance evidence is recorded 
 | 1 | Establish the local baseline and environment | Complete: see GATE1_BASELINE.md |
 | 2 | Seed meaningful users and calibrate task sizes | Complete: see GATE2_RESULTS.md |
 | 3 | Implement live traffic and publisher controls | Complete: see GATE3_RESULTS.md |
-| 4 | Separate and verify recovery scenarios | Next |
-| 5 | Make Grafana explain each stage | Pending |
+| 4 | Separate and verify recovery scenarios | Complete: see GATE4_RESULTS.md |
+| 5 | Make Grafana explain each stage | Next |
 | 6 | Rehearse locally with Compose and validate Kubernetes configuration | Pending |
 | 7 | Build and verify the deployment release | Pending |
 | 8 | Archive the old lab and review replacement scope | Pending |
@@ -85,6 +85,8 @@ Document disconnection and controller-restart behavior. Bound orphaned traffic a
 **Exit evidence:** live changes alter real request/publication behavior without rebuilding images or restarting the whole session; requested/applied revisions agree; duplicate starts are rejected; stop/drain, interruption and restart checks preserve accepted work.
 
 ## Gate 4 Verify independent recovery scenarios
+
+Completed December 3, 2026. [GATE4_RESULTS.md](GATE4_RESULTS.md) records the independent real-service faults, interrupted-client survival, explicit restoration/replay and retained failures/fixes. [DEMO_RECOVERY.md](DEMO_RECOVERY.md) documents presenter commands and watchdog limits.
 
 Give each scenario its own command, account scope, event timeline, evidence directory and cleanup:
 
