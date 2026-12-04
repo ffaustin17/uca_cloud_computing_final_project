@@ -1,5 +1,12 @@
 # Shared backend architecture
 
+Release images bake public version/source identity into `/app/build-info.json`.
+The API exposes it through `/version`; the portable release verifier also checks
+container image IDs and the database Alembic revision. Operator-only
+`release_snapshot` hashes all application rows in one read-only repeatable-read
+transaction for idle update preservation checks. It returns no row contents and
+has no application HTTP route. See [release operations](../docs/RELEASE.md).
+
 ## Modules and dependencies
 
 `api`, `publisher`, and `worker` depend on `shared`; shared code does not import applications. `scenarios` is an operator entry point, not an HTTP endpoint. All processes read runtime configuration. Each process creates its own connection pools and metrics registry.

@@ -15,7 +15,14 @@ from sqlalchemy import func, select, text
 
 from timesheet_lab.shared.config import settings
 from timesheet_lab.shared.db import Session
-from timesheet_lab.shared.models import ExportRequest, ExportResult, ExportTask, OutboxMessage, now
+from timesheet_lab.shared.models import (
+    Base,
+    ExportRequest,
+    ExportResult,
+    ExportTask,
+    OutboxMessage,
+    now,
+)
 
 
 def execute(body):
@@ -34,10 +41,12 @@ def execute(body):
             )
         }
     with Session() as session:
-        if action == "snapshot":
+        if action in ("snapshot", "release_snapshot"):
             session.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"))
         session.execute(text("SET LOCAL statement_timeout = '3s'"))
         session.execute(text("SET LOCAL lock_timeout = '3s'"))
+        if action == "release_snapshot":
+            return release_snapshot(session)
         if action == "snapshot":
             return snapshot(session, body)
         if action in ("arm", "clear"):
@@ -126,6 +135,35 @@ def execute(body):
                 for row in results
             ],
         }
+
+
+def release_snapshot(session):
+    """Hash all application rows in one read-only snapshot without exposing their values.
+
+    An idle install/update uses this fingerprint to prove preservation, including
+    credentials, immutable snapshots and stored bytes. No application route exposes it.
+    """
+    digest, counts = hashlib.sha256(), {}
+    for table in sorted(Base.metadata.tables):
+        # Identifiers come exclusively from model metadata, never operator input.
+        rows = sorted(session.scalars(text(f'SELECT row_to_json(t)::text FROM "{table}" t')))
+        counts[table] = len(rows)
+        digest.update(json.dumps([table, rows], separators=(",", ":")).encode())
+    return {
+        "schema_revision": session.scalar(text("SELECT version_num FROM alembic_version")),
+        "counts": counts,
+        "data_sha256": digest.hexdigest(),
+        "unfinished": session.scalar(
+            select(func.count())
+            .select_from(ExportTask)
+            .where(ExportTask.status.in_(["pending", "processing"]))
+        ),
+        "unpublished": session.scalar(
+            select(func.count())
+            .select_from(OutboxMessage)
+            .where(OutboxMessage.published_at.is_(None))
+        ),
+    }
 
 
 def snapshot(session, body):

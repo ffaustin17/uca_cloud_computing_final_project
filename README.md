@@ -1,5 +1,8 @@
 # Timesheet Lab
 
+[Release packaging and deployment](docs/RELEASE.md): versioned source/images,
+private installation state, verified updates and planned Kubernetes rollout.
+
 An individual CSCI 6397 cloud computing project exploring reliability and elasticity in event-driven document generation. Users manage jobs, record work, and asynchronously export job-specific or consolidated CSV timesheets.
 
 The central mechanisms are a PostgreSQL transactional outbox, RabbitMQ competing consumers, immutable export inputs, idempotent result persistence, and Kubernetes worker scaling. Evaluation compares one versus two workers, broker and worker failure recovery, and fixed versus queue-driven allocation.

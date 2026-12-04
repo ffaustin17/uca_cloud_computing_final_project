@@ -4,6 +4,11 @@ Base URL is `/api` through the frontend proxy, or `http://localhost:8000` direct
 
 ## Authentication
 
+Public `GET /version` returns `{release,source_revision}` baked into the image.
+A development checkout reports `development` and `unknown`. This route exposes
+no runtime configuration or credentials. The frontend serves the same identity
+at `/version.json`.
+
 | Method/path | Input / output |
 | --- | --- |
 | POST `/auth/signup` | `{username,email,password,timezone?}` -> 201 `{id,username,email,timezone}` |

@@ -10,6 +10,7 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session as DBSession
 
+from timesheet_lab.shared.build_info import build_info
 from timesheet_lab.shared.config import settings
 from timesheet_lab.shared.db import Session, engine, get_session
 from timesheet_lab.shared.exports import snapshot
@@ -54,6 +55,12 @@ app = FastAPI(
     lifespan=lifespan,
     description="User-owned jobs, time entries and reliable asynchronous CSV exports.",
 )
+
+
+@app.get("/version", tags=["operations"])
+def version() -> dict[str, str]:
+    """Report the public release identity baked into this API image."""
+    return build_info()
 
 
 def owned(session, model, resource_id, user_id):

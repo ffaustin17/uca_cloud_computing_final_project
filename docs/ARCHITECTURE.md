@@ -1,5 +1,9 @@
 # System architecture and navigation
 
+[Release packaging and installation](RELEASE.md) covers source-matched image
+archives, isolated Compose installation/update, version verification and staged
+Kubernetes deployment artifacts. Runtime Kubernetes execution remains a later gate.
+
 ## Logical flow
 
 ```mermaid

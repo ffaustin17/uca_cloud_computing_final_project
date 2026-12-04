@@ -1,5 +1,9 @@
 # Frontend architecture and navigation
 
+Release images serve `/version.json` with their baked release and source commit.
+The release verifier compares that public identity to backend `/api/version` and
+the actual container images. See [release operations](../docs/RELEASE.md).
+
 | Module | Responsibility |
 | --- | --- |
 | `src/main.tsx` | Memory-only authentication, navigation, account boundary |

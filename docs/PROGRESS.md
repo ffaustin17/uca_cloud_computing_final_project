@@ -4,7 +4,24 @@ Updated: 2026-12-04 (America/Chicago). Read PROJECT_SPEC.md for accepted intent;
 
 ## Current milestone
 
-Gate 6 is complete. [GATE6_RESULTS.md](GATE6_RESULTS.md) records the full rehearsal and nine repeated fixed one/two/four-worker comparisons. All 306 comparison files and every live-control scenario verified. Final pytest: 94 passed. The owned lab and observer are stopped with 1,155 checksum-valid results, no unfinished/unpublished work or flags, default processing restored and all volumes retained. No AWS/VirtualBox/local Kubernetes action. Gate 7 release packaging is next; it has not started.
+Gate 7 release packaging is in progress. Initial implementation adds committed-source Linux/amd64 image/source bundles, image IDs/checksums, portable private Compose install/update/verify tooling, public baked version identity and read-only database preservation fingerprints. Five release unit tests pass, including integrity/collision checks, migration failure/resume, schema-change refusal and static Kubernetes stage ordering. OpenAPI regenerated. Real image builds, fresh install/update, credential/data preservation and failure recovery are pending; no release/deployment is yet verified. Gate 6 evidence and stopped lab remain retained. No AWS/VirtualBox/local Kubernetes operation.
+
+## Gate 7 implementation checkpoint December 4 2026
+
+The user authorized the release-packaging gate. Added [RELEASE.md](RELEASE.md)
+with build/transfer/install/update/verification, failure recovery, same-schema
+rollback limits and source-only Kubernetes stages. One backend image continues
+to serve separate API/publisher/worker/controller processes. Credentials and
+runtime journals/logs/backups stay outside bundles. Updates preserve volume and
+credential identities and advance the active pointer only after verification.
+Five new unit tests pass; the PostgreSQL fingerprint integration test awaits a
+new isolated runtime. Ruff changed-file checks/format pass and OpenAPI was
+regenerated. Source-only Kubernetes preparation never contacts a cluster.
+
+Next: commit reviewed implementation, build an exact committed-source candidate,
+then rehearse fresh install and real updates/failure/resume in new owned Compose
+projects. Keep retained timesheet-gate2-20261203 stopped and untouched. Do not
+claim cloud rollout/KEDA behavior from local checks. No public push.
 
 ## Gate 6 completed December 4 2026
 

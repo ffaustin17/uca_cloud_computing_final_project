@@ -1289,6 +1289,32 @@
           "time entries"
         ]
       }
+    },
+    "/version": {
+      "get": {
+        "description": "Report the public release identity baked into this API image.",
+        "operationId": "version_version_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Version Version Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Version",
+        "tags": [
+          "operations"
+        ]
+      }
     }
   }
 }
