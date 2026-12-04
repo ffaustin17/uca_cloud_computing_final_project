@@ -174,6 +174,36 @@ def test_broker_publish_failure_keeps_durable_intent(client):
         assert row.next_attempt_at > row.created_at
 
 
+def test_publish_cap_and_pause_boundary_preserve_remaining_intents(client, broker):
+    from timesheet_lab.publisher.main import publish_batch
+
+    headers = account(client, "bounded_publisher")
+    jobs = [job(client, headers, str(index)) for index in range(5)]
+    request_export(client, headers, jobs)
+    assert publish_batch(broker, batch_size=2) == 2
+    with Session() as session:
+        assert (
+            session.scalar(
+                select(func.count())
+                .select_from(OutboxMessage)
+                .where(OutboxMessage.published_at.is_(None))
+            )
+            == 3
+        )
+    checks = []
+
+    def pause_after_one_confirm():
+        checks.append(1)
+        return len(checks) > 1
+
+    assert publish_batch(broker, batch_size=3, should_stop=pause_after_one_confirm) == 1
+    with Session() as session:
+        rows = list(session.scalars(select(OutboxMessage)))
+        assert sum(row.published_at is None for row in rows) == 2
+        assert sum(row.attempts for row in rows) == 3
+    assert publish_batch(broker, batch_size=10) == 2
+
+
 def test_rejects_duplicate_job_ids_and_invalid_time_ranges(client):
     headers = account(client, "validation")
     a = job(client, headers, "Acme")

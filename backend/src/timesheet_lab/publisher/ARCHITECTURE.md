@@ -7,3 +7,5 @@
 A crash after confirm and before database commit leaves the row pending. A duplicate with the same task ID is correct and required to avoid losing ambiguous work. Publisher confirmation does not mean a worker completed the CSV.
 
 Navigation: DB schema in shared/models.py; AMQP configuration in shared/broker.py; receiving contract in sibling worker/API.md. Retry failures log exception type, not connection URLs/secrets.
+
+The publication loop applies bounded runtime settings between records and waits outside transactions. A separate observer refreshes DB metrics and exchanges scoped control messages; pausing publication does not pause that observer. Lease expiry locally restores startup defaults if control is unavailable. The controller never selects outbox records or makes publication decisions. See [interfaces](API.md) for settings/freshness.

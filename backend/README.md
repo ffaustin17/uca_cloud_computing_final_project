@@ -10,7 +10,7 @@ Python package `timesheet_lab` contains three independently deployed application
 - Worker: [README](src/timesheet_lab/worker/README.md), [architecture](src/timesheet_lab/worker/ARCHITECTURE.md), [interfaces](src/timesheet_lab/worker/API.md)
 - `shared/models.py`: ownership and uniqueness constraints; `shared/exports.py`: snapshot and CSV semantics.
 - `migrations/`: versioned historical database DDL; `tests/`: correctness/recovery checks.
-- `demo/`: seeded Alice/Bob/Charlie histories, resumable API preparation, independent CSV expectations and rendering calibration; see [demo data instructions](../docs/DEMO_DATA.md).
+- `demo/`: seeded Alice/Bob/Charlie histories, resumable API preparation, independent CSV expectations, rendering calibration and a separate private controller process; see [demo data instructions](../docs/DEMO_DATA.md) and [live control commands](../docs/DEMO_CONTROLS.md).
 
 ## Local Python setup
 
@@ -48,6 +48,10 @@ Tests may reset the configured test database. They must never target the applica
 | JWT_SECRET | none; API refuses short/missing value | HS256 key shared across API replicas |
 | TOKEN_MINUTES | 30 | Access token lifetime |
 | EXPORT_QUEUE | exports | Durable classic work queue |
+| PUBLISH_INTERVAL_SECONDS | 1 | Publisher wait after a cycle, 0.1..120 seconds |
+| PUBLISH_BATCH_SIZE | 100 | Publisher eligible records per cycle, 1..1000 |
+| DEMO_CONTROL_URL | unset | Optional private publisher settings/observation service |
+| DEMO_PUBLISHER_TOKEN_FILE | unset | Publisher-scoped credential file for that service |
 | MAX_ATTEMPTS | 3 | Persisted generation failure threshold |
 | RETRY_SECONDS | 2 | Consumer dependency retry delay |
 | WORK_ITERATIONS | 0 | Disclosed synthetic SHA-256 loop per new result |

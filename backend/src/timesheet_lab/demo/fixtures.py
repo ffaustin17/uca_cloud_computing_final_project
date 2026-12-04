@@ -160,12 +160,12 @@ def fingerprint(persona: Persona) -> str:
     return hashlib.sha256(data.encode()).hexdigest()
 
 
-def export_choice(persona: Persona, sequence: int) -> dict:
-    """Replay five separate requests then one larger consolidated request per six."""
-    if sequence < 0:
-        raise ValueError("Sequence must be nonnegative")
+def export_choice(persona: Persona, sequence: int, separate_requests: int = 5) -> dict:
+    """Replay a bounded separate/consolidated cycle; default is five to one."""
+    if sequence < 0 or not 1 <= separate_requests <= 20:
+        raise ValueError("Require a nonnegative sequence and 1..20 separate requests")
     keys = [job.key for job in persona.jobs]
-    consolidated = sequence % 6 == 5
+    consolidated = sequence % (separate_requests + 1) == separate_requests
     offset = sequence % len(keys)
     rotated = keys[offset:] + keys[:offset]
     selected = keys if consolidated else rotated[: 1 + sequence % len(keys)]

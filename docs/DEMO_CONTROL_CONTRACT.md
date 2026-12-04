@@ -1,6 +1,6 @@
 # Interactive demo controller contract
 
-Gate 1 design, December 3, 2026. Implementation belongs to Gate 3 of [DEMO_REBUILD_PLAN.md](DEMO_REBUILD_PLAN.md). These interfaces are planned; the existing demo helper does not yet implement them.
+Gate 3 implements the controller, HTTP bot scheduling and publisher live settings locally. See [DEMO_CONTROLS.md](DEMO_CONTROLS.md) for commands and [GATE3_RESULTS.md](GATE3_RESULTS.md) for verification. Fault adapters/watchdogs, Grafana annotations and Kubernetes delivery remain later gates of [DEMO_REBUILD_PLAN.md](DEMO_REBUILD_PLAN.md). The earlier EC2 helper remains unchanged.
 
 ## Processes and permissions
 
@@ -16,7 +16,7 @@ Use a small authenticated HTTP interface on controller port 9010, separate from 
 
 Generate two independent credentials outside source: an operator token and a publisher-scoped token. Mount them from protected local files or Kubernetes Secrets. Reject application JWTs at this interface. Never pass tokens in URLs or print them, passwords, Authorization headers or credential-bearing connection strings in logs or evidence. The publisher credential can only read publisher settings and report publisher observations.
 
-Internal NetworkPolicies allow controller-to-API traffic, publisher-to-controller traffic and the required monitoring/operator paths. The controller is not exposed through the frontend. Configuration/observation endpoints return no account passwords or access tokens.
+Planned Kubernetes NetworkPolicies will allow controller-to-API traffic, publisher-to-controller traffic and the required monitoring/operator paths. The controller is not exposed through the frontend. Configuration/observation endpoints return no account passwords or access tokens.
 
 ## Session lifecycle
 
@@ -40,27 +40,29 @@ Persist validated desired state and a monotonically increasing revision in a sma
 
 An operator mutation includes a unique command ID and the expected configuration revision. Repeating the same ID/body returns its existing acknowledgement without repeating an action; a different body with that ID or a stale revision returns a conflict. Validate the complete change before saving it. Partial application remains visible in status.
 
-An acknowledgement contains command/session ID, desired revision, accepted time, affected actors, observed actor revisions and whether application is pending or observed. CLI output waits a bounded time for the relevant acknowledgement and reports timeout honestly. A stopped publisher is shown as stopped, with any settings awaiting its next start. An accepted configuration write alone is not proof that a running actor applied it.
+An acceptance response contains command ID, desired revision, accepted time and the affected actor. GET /v1/commands/{command_id} adds application_state (pending, applied, superseded, expired or observed). GET /v1/status supplies the session ID, desired/applied revisions and fresh actor observations. CLI output waits a bounded time for the relevant acknowledgement and reports timeout honestly. A stopped publisher is shown as stopped, with any settings awaiting its next start. An accepted configuration write alone is not proof that a running actor applied it.
 
-Use UTC for cross-process event timestamps and monotonic time for interval/deadline calculations. Record requested, applied and actually observed transitions separately. Annotate Grafana with applied traffic changes and observed faults/restorations.
+Use UTC epoch values for cross-process timestamps and persisted session/lease deadlines, and monotonic time for in-process arrival schedules and bounded waits. Record requested, applied and actually observed transitions separately. Annotate Grafana with applied traffic changes and observed faults/restorations.
 
 ## Initial HTTP operations
 
 | Method and path | Actor | Purpose |
 | --- | --- | --- |
-| GET /health/ready | Operator | Controller state/storage readiness |
-| GET /v1/status | Operator | Session, desired/applied settings, freshness, pending work and cleanup |
-| POST /v1/sessions | Operator | Start a bounded session from a named profile |
-| PATCH /v1/sessions/current | Operator | Change pacing/profile, active personas or pause submissions |
-| POST /v1/sessions/current/drain | Operator | Stop admission and verify accepted work |
-| POST /v1/sessions/current/stop | Operator | Request bounded shutdown and operator cleanup |
-| PATCH /v1/publisher | Operator | Change interval, batch cap or graceful pause |
+| GET /healthz | Internal health | Controller initialized; traffic actor remains alive |
+| GET /v1/status | Operator | Session, desired/applied settings, freshness and pending work |
+| GET /v1/commands/{command_id} | Operator | Retained command acknowledgement and application state |
+| GET /v1/evidence | Operator | Sanitized current session and bounded event timeline |
+| POST /v1/start | Operator | Start a bounded session from a named profile |
+| POST /v1/traffic | Operator | Change pacing/profile, active personas or pause submissions |
+| POST /v1/drain | Operator | Stop admission and verify accepted work |
+| POST /v1/stop | Operator | Request bounded drain and verify artifacts |
+| POST /v1/publisher | Operator | Change interval, batch cap or graceful pause |
 | GET /v1/publisher | Publisher | Read only the publisher settings/revision/expiry |
 | POST /v1/publisher/observations | Publisher | Report its applied revision and cycle state |
 | POST /v1/operator-events | Operator | Record actual failure, restoration and cleanup observations |
 | GET /metrics | Monitoring | Bounded-label metrics without credentials |
 
-The operator failure adapter changes infrastructure and records observations; an event POST alone never performs or verifies a fault. Publisher-only credentials cannot mutate desired configuration or session state. Define typed request/response schemas and validation tests in Gate 3 before connecting the helper.
+The operator failure adapter changes infrastructure and records observations; an event POST alone never performs or verifies a fault. Publisher-only credentials cannot mutate desired configuration or session state. Typed bounded request models and credential-scope tests are implemented in Gate 3. Actual infrastructure observations and restoration are Gate 4 work.
 
 ## Traffic scheduling and accepted work
 
@@ -86,7 +88,7 @@ Update outbox/age/health observations independently of publication pacing. Repor
 
 ## Fault ownership and cleanup
 
-Before stopping a publisher/broker or arming a worker fault, the operator adapter records the baseline and arms a bounded restoration action that survives loss of the interactive terminal. If independent restoration cannot be armed, reject the fault. Presenter checkpoints have a maximum hold time. Verify the actual stopped/restored process or pod state before reporting it.
+The following adapter requirements remain planned for Gate 4. Before stopping a publisher/broker or arming a worker fault, the operator adapter records the baseline and arms a bounded restoration action that survives loss of the interactive terminal. If independent restoration cannot be armed, reject the fault. Presenter checkpoints have a maximum hold time. Verify the actual stopped/restored process or pod state before reporting it.
 
 Only the operator adapter holds infrastructure permissions. A one-shot crash flag belongs to a targeted task and is cleared with the existing result transaction. Cleanup never deletes results, purges accepted work or changes unrelated containers/VMs. Restoration reports requested and observed readiness separately.
 

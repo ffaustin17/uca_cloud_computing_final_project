@@ -12,7 +12,7 @@
 | `shared/exports.py` | Consistent input capture, interval clipping, deterministic CSV |
 | `shared/broker.py` | AMQP connection/topology |
 | `shared/observability.py` | Low-cardinality counters/histograms, JSON events |
-| `demo/` | Operator-only deterministic fixtures, API reconciliation and independent CSV verification/calibration |
+| `demo/` | Operator-only fixtures, API reconciliation/verification, persistent control journal, scoped HTTP interface and independent bot admission/observation actors |
 | `shared/workload.py` | Pure bounded row-based service-time model for disclosed experiments |
 
 ## Relational ownership
@@ -34,3 +34,5 @@ Inclusive local dates become UTC half-open bounds; timezone-aware timestamps pre
 ## Navigation
 
 See each application ARCHITECTURE/API file for its process lifecycle and contract, and root `docs/ARCHITECTURE.md` for VM/network/control-plane layers. Alembic history owns deployed schema evolution; modifying ORM models alone does not migrate a database.
+
+The optional demo controller runs from the same image as a separate process. It accesses the application through authenticated HTTP only; a persistent file owns control revisions/admission evidence. Publisher runtime code validates the shared typed control messages. Infrastructure faults remain outside this process. [Live controls](../docs/DEMO_CONTROLS.md) documents state/restart boundaries.

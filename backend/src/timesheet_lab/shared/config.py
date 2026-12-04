@@ -1,5 +1,6 @@
 """Environment configuration. Secrets are read at runtime, never embedded in images."""
 
+import math
 import os
 from dataclasses import dataclass, field
 
@@ -8,6 +9,12 @@ from .workload import RowWorkModel
 
 @dataclass(frozen=True)
 class Settings:
+    publish_interval_seconds: float = field(
+        default_factory=lambda: float(os.getenv("PUBLISH_INTERVAL_SECONDS", "1"))
+    )
+    publish_batch_size: int = field(
+        default_factory=lambda: int(os.getenv("PUBLISH_BATCH_SIZE", "100"))
+    )
     database_url: str = field(
         default_factory=lambda: os.getenv(
             "DATABASE_URL", "postgresql+psycopg://lab:lab@127.0.0.1:5432/timesheet"
@@ -37,6 +44,14 @@ class Settings:
     )
 
     def __post_init__(self):
+        if (
+            not math.isfinite(self.publish_interval_seconds)
+            or not 0.1 <= self.publish_interval_seconds <= 120
+            or not 1 <= self.publish_batch_size <= 1000
+        ):
+            raise ValueError(
+                "Publisher interval/batch must be in 0.1..120 seconds and 1..1000 records"
+            )
         if self.work_model not in ("none", "rows-v1"):
             raise ValueError("WORK_MODEL must be none or rows-v1")
         if self.work_model == "rows-v1":

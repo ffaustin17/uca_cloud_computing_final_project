@@ -1,0 +1,37 @@
+# Opt-in controller overlay. Prepare private fixture/token files before enabling it.
+services:
+  demo-controller:
+    image: ${DEMO_BACKEND_IMAGE:-timesheet-lab/backend:0.1.0}
+    command: ["python", "-m", "timesheet_lab.demo.controller"]
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      DEMO_STATE_FILE: /var/lib/timesheet-demo/state.json
+      DEMO_API_URL: http://api:8000
+      DEMO_FIXTURE_FILE: /run/secrets/demo-fixture
+      DEMO_OPERATOR_TOKEN_FILE: /run/secrets/demo-operator
+      DEMO_PUBLISHER_TOKEN_FILE: /run/secrets/demo-publisher
+    ports: ["127.0.0.1:${DEMO_CONTROL_PORT:-49010}:9010"]
+    volumes: ["demo-state:/var/lib/timesheet-demo"]
+    secrets: [demo-fixture, demo-operator, demo-publisher]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:9010/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  publisher:
+    environment:
+      DEMO_CONTROL_URL: http://demo-controller:9010
+      DEMO_PUBLISHER_TOKEN_FILE: /run/secrets/demo-publisher
+    secrets: [demo-publisher]
+secrets:
+  demo-fixture:
+    file: ${DEMO_FIXTURE_FILE:?Set DEMO_FIXTURE_FILE to a seeded private fixture file}
+  demo-operator:
+    file: ${DEMO_OPERATOR_TOKEN_FILE:?Set DEMO_OPERATOR_TOKEN_FILE}
+  demo-publisher:
+    file: ${DEMO_PUBLISHER_TOKEN_FILE:?Set DEMO_PUBLISHER_TOKEN_FILE}
+volumes:
+  demo-state:
