@@ -217,7 +217,7 @@ class Deployment:
             service["image"] = images[component]["reference"]
             service["pull_policy"] = "never"
             service.setdefault("labels", {})["org.timesheet.deployment"] = self.state["owner"]
-            if component == "backend":
+            if name in ("migrate", "api", "publisher", "worker"):
                 service.setdefault("environment", {}).update(
                     {
                         "DATABASE_URL": f"postgresql+psycopg://lab:{credentials['database']}@postgres:5432/timesheet",
@@ -244,8 +244,13 @@ class Deployment:
         for key in ("ports", "healthcheck", "depends_on", "restart"):
             seed.pop(key, None)
         seed["profiles"] = ["tools"]
+        seed["environment"] = {}
         seed["working_dir"] = "/work"
-        seed["volumes"] = [{"type": "bind", "source": self.folder.as_posix(), "target": "/work"}]
+        fixture_directory = self.folder / "artifacts"
+        fixture_directory.mkdir(exist_ok=True, mode=0o700)
+        seed["volumes"] = [
+            {"type": "bind", "source": fixture_directory.as_posix(), "target": "/work/artifacts"}
+        ]
         if os.name != "nt":
             seed["user"] = f"{os.getuid()}:{os.getgid()}"
         config["services"]["seed"] = seed
@@ -362,6 +367,17 @@ class Deployment:
                     raise ValueError(f"Service is not healthy: {service}")
                 if image != self.manifest["images"][component]["id"]:
                     raise ValueError(f"Container image differs: {service}")
+                if service == "demo-controller":
+                    environment = json.loads(
+                        self.command(
+                            "docker", "inspect", "--format", "{{json .Config.Env}}", identity
+                        )
+                    )
+                    if any(
+                        value.startswith(("DATABASE_URL=", "AMQP_URL=", "JWT_SECRET="))
+                        for value in environment
+                    ):
+                        raise ValueError("API-only controller received backend credentials")
         snapshot = self.snapshot()
         if snapshot["schema_revision"] != self.manifest["schema_revision"]:
             raise ValueError("Installed database schema differs from release")
@@ -369,6 +385,7 @@ class Deployment:
             **expected,
             "images_match": True,
             "credentials_preserved": True,
+            "controller_api_only": self.state["demo_enabled"],
             "database": snapshot,
             "project": self.state["project"],
         }

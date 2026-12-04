@@ -34,6 +34,22 @@ Pending: final candidate clean install and update; real migration failure/resume
 same-schema rollback/roll-forward, old-token/data/controller/volume preservation,
 backup restoration and final stopped retention. Gate 7 remains in progress.
 
+The real r2 migration-failure injection and explicit resume passed: the r1 active
+pointer/data were retained, application roles stayed stopped, repaired schema
+marker resumed to r2, and all thirteen original downloads/JWTs, owner checks,
+credentials/controller/volumes survived. Same-schema rollback to r1 also reached
+verified. A review then caught a Compose-rendering capability leak: the generic
+backend environment was being added to the API-only controller, and seeding
+mounted the whole private runtime directory. Neither process used those extra
+credentials, but this violated the intended boundary. R2 is superseded as a final
+release. Restrict credentials to API/publisher/worker/migration and mount only
+fixture artifacts into the API-only seeder. A regression now checks both. Build
+and clean-install/update a new r3 candidate before calling Gate 7 complete.
+Regression after the boundary correction: 102 passed, six existing warnings,
+21.73 seconds on the same isolated test database/queue. Seven release unit tests
+pass, including the credential/mount boundary. Changed-file Ruff/format and
+OpenAPI freshness pass. Superseded r2 project B is stopped with volumes retained.
+
 The user authorized the release-packaging gate. Added [RELEASE.md](RELEASE.md)
 with build/transfer/install/update/verification, failure recovery, same-schema
 rollback limits and source-only Kubernetes stages. One backend image continues

@@ -53,6 +53,10 @@ stateful services, runs a disposable migration, starts the application, prepares
 Alice/Bob/Charlie through the ordinary API, then activates the persistent operator
 controller. Publisher, API, worker and controller share one backend image but run
 as separate processes. Controller tokens remain separate from application JWTs.
+The controller receives API fixture credentials and its operator tokens. Database,
+broker and JWT signing credentials stay with application/migration roles. The
+API-only seeder mounts only its private fixture-artifact directory. Verification
+checks the running controller environment for this credential boundary.
 Grafana is provisioned with the existing dashboard. Its initial admin password is
 in `grafana.token`; operator/publisher tokens are separate. Fixture credentials
 are in `artifacts/fixture.json`. The installer does not create a Grafana service

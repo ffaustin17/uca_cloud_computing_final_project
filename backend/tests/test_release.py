@@ -199,6 +199,57 @@ def test_kubernetes_migration_gate_and_delayed_publisher_control(tmp_path):
     assert {d["metadata"]["name"] for d in activation} == {"demo-controller", "publisher"}
 
 
+def test_controller_and_api_only_seeder_receive_no_backend_credentials(tmp_path):
+    release, folder = bundle(tmp_path)
+    private = tmp_path / "private"
+    private.mkdir()
+    release.save(
+        folder / "compose-template.json",
+        {
+            "services": {
+                name: {"environment": {}}
+                for name in (
+                    "api",
+                    "publisher",
+                    "worker",
+                    "migrate",
+                    "demo-controller",
+                    "postgres",
+                    "rabbitmq",
+                )
+            },
+            "networks": {"default": {}},
+            "volumes": {},
+        },
+    )
+    release.save(
+        folder / "checksums.json",
+        {
+            p.name: release.sha256(p)
+            for p in folder.iterdir()
+            if p.is_file() and p.name != "checksums.json"
+        },
+    )
+    deployment = release.Deployment(private, folder)
+    deployment.manifest["images"] = {
+        name: {"reference": name} for name in ("backend", "postgres", "rabbitmq")
+    }
+    deployment.state = {"port_base": 48120, "owner": "test-owner", "demo_enabled": False}
+    release.save(
+        private / "credentials.private.json",
+        {"database": "db-private", "broker": "mq-private", "jwt": "jwt-private"},
+    )
+    deployment.render()
+    services = json.loads((private / "compose.private.json").read_text())["services"]
+    for name in ("api", "publisher", "worker", "migrate"):
+        assert "DATABASE_URL" in services[name]["environment"]
+    for name in ("demo-controller", "seed"):
+        assert not set(services[name]["environment"]) & {"DATABASE_URL", "AMQP_URL", "JWT_SECRET"}
+    assert services["seed"]["volumes"] == [
+        {"type": "bind", "source": (private / "artifacts").as_posix(), "target": "/work/artifacts"}
+    ]
+
+
 @pytest.mark.integration
 def test_release_fingerprint_covers_data_without_exposing_values(client):
     from timesheet_lab.demo.operator_db import execute
