@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [../demo-common, ../../scaling]
+patches:
+  - target: {kind: ScaledObject, name: export-workers}
+    patch: |-
+      - op: replace
+        path: /spec/maxReplicaCount
+        value: 4
+      - op: add
+        path: /spec/pollingInterval
+        value: 5
+      - op: add
+        path: /spec/advanced/horizontalPodAutoscalerConfig/behavior/scaleUp/policies
+        value: [{type: Pods, value: 1, periodSeconds: 15}]

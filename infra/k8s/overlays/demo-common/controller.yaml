@@ -1,0 +1,67 @@
+# Planned release configuration; deployment/remote operator verification is pending.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: demo-state}
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: demo-controller}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: demo-controller}}
+  template:
+    metadata:
+      labels: {app: demo-controller}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "9010"}
+    spec:
+      nodeSelector: {lab-role: infrastructure}
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext: {runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001}
+      containers:
+        - name: demo-controller
+          image: timesheet-lab/backend:0.1.0
+          imagePullPolicy: IfNotPresent
+          command: [python, -m, timesheet_lab.demo.controller]
+          env:
+            - {name: DEMO_STATE_FILE, value: /var/lib/timesheet-demo/state.json}
+            - {name: DEMO_API_URL, value: 'http://api:8000'}
+            - {name: DEMO_FIXTURE_FILE, value: /run/timesheet-demo/fixture.json}
+            - {name: DEMO_OPERATOR_TOKEN_FILE, value: /run/timesheet-demo/operator.token}
+            - {name: DEMO_PUBLISHER_TOKEN_FILE, value: /run/timesheet-demo/publisher.token}
+          ports: [{containerPort: 9010}]
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          readinessProbe:
+            httpGet: {path: /healthz, port: 9010}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: 9010}
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          volumeMounts:
+            - {name: state, mountPath: /var/lib/timesheet-demo}
+            - {name: credentials, mountPath: /run/timesheet-demo, readOnly: true}
+      volumes:
+        - name: state
+          persistentVolumeClaim: {claimName: demo-state}
+        - name: credentials
+          secret:
+            secretName: demo-control-secrets
+            items:
+              - {key: fixture-json, path: fixture.json}
+              - {key: operator-token, path: operator.token}
+              - {key: publisher-token, path: publisher.token}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: demo-controller}
+spec:
+  selector: {app: demo-controller}
+  ports: [{port: 9010}]
