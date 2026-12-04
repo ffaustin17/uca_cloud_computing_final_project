@@ -17,8 +17,8 @@ Complete gates in order. A gate passes when its acceptance evidence is recorded 
 | 2 | Seed meaningful users and calibrate task sizes | Complete: see GATE2_RESULTS.md |
 | 3 | Implement live traffic and publisher controls | Complete: see GATE3_RESULTS.md |
 | 4 | Separate and verify recovery scenarios | Complete: see GATE4_RESULTS.md |
-| 5 | Make Grafana explain each stage | Next |
-| 6 | Rehearse locally with Compose and validate Kubernetes configuration | Pending |
+| 5 | Make Grafana explain each stage | Complete: see GATE5_RESULTS.md |
+| 6 | Rehearse locally with Compose and validate Kubernetes configuration | Next |
 | 7 | Build and verify the deployment release | Pending |
 | 8 | Archive the old lab and review replacement scope | Pending |
 | 9 | Provision and deploy the fresh EC2 lab | Pending |
@@ -102,6 +102,8 @@ Retain real PostgreSQL/RabbitMQ tests for ownership, snapshots, modes, failed pu
 
 ## Gate 5 Make the dashboard explain the demonstration
 
+Completed December 3, 2026. [GATE5_RESULTS.md](GATE5_RESULTS.md) records actual UI/recovery screenshots, scoped/freshness checks and annotation/query verification; [DEMO_MONITORING.md](DEMO_MONITORING.md) documents controls and query semantics.
+
 Provide current-run views of request/task admission, outbox count and oldest age, ready/unacknowledged messages, unique completions, latency, worker desired/Ready/busy counts, CPU/memory and recovery evidence. Keep UUIDs in logs/evidence; use bounded metric labels. Label units and modeled processing explicitly. Missing telemetry remains unavailable.
 
 Add annotations for traffic changes, publication cycles and actual fault/recovery transitions. Align independent metric refresh with observation needs. Historical totals remain available, while run summaries make current activity easy to assess despite earlier exports.
@@ -160,4 +162,4 @@ Export and checksum cloud evidence. Verify interruption/reset, zero unfinished w
 
 ## Next execution step
 
-Begin Gate 3 using the seeded fixture recipe, calibrated candidate profiles and controller contract. Implement live controls against an isolated Compose environment and preserve earlier evidence. Update this gate table as evidence is obtained; do not mark later gates complete based on this plan.
+Begin Gate 6 using the verified fixtures, live controls, separate recovery guardians and current-view Grafana dashboard. Rehearse the full local sequence, manual one/two/four container allocation and static deployment checks. Preserve earlier evidence and keep automatic Kubernetes scaling pending AWS verification.

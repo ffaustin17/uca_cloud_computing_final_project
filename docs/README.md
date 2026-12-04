@@ -10,6 +10,7 @@
 - [DEMO_DATA.md](DEMO_DATA.md): seeded Alice/Bob/Charlie histories, API-only preparation/resume, independent CSV verification and calibration commands.
 - [DEMO_CONTROLS.md](DEMO_CONTROLS.md): local live-session/publisher commands, setup, bounds and interruption handling.
 - [DEMO_RECOVERY.md](DEMO_RECOVERY.md): separate publisher/broker/worker recovery commands, presenter checkpoints and detached local restoration.
+- [DEMO_MONITORING.md](DEMO_MONITORING.md): current-view Grafana panels, UI observation windows, detached read-only observer and applied/observed annotations; [Gate 5 results](GATE5_RESULTS.md).
 - [GATE4_RESULTS.md](GATE4_RESULTS.md): actual recovery, interrupted-client, cleanup and regression evidence.
 - [GATE3_RESULTS.md](GATE3_RESULTS.md): real-service live pacing, pause, drain, restart and lease-expiry evidence.
 - [GATE2_RESULTS.md](GATE2_RESULTS.md): verified fixture counts, rendering/model calibration, actual two-consumer overlap, tests and evidence.

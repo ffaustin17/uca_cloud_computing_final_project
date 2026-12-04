@@ -67,6 +67,8 @@ spec:
           image: grafana/grafana:11.6.0
           env:
             - {name: GF_AUTH_ANONYMOUS_ENABLED, value: "false"}
+            - {name: GF_PLUGINS_PREINSTALL_DISABLED, value: "true"}
+            - {name: GF_PLUGINS_DISABLE_PLUGINS, value: "grafana-lokiexplore-app,grafana-pyroscope-app,grafana-exploretraces-app,grafana-metricsdrilldown-app"}
             - name: GF_SECURITY_ADMIN_PASSWORD
               valueFrom: {secretKeyRef: {name: lab-secrets, key: GRAFANA_PASSWORD}}
           ports: [{containerPort: 3000}]

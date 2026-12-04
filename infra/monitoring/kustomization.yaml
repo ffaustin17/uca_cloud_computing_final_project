@@ -8,6 +8,6 @@ configMapGenerator:
   - name: grafana-provisioning
     files: [datasources.yaml, dashboards.yaml]
   - name: grafana-dashboard
-    files: [timesheet-lab.json]
+    files: [timesheet-lab.json, demo.json]
 generatorOptions:
   disableNameSuffixHash: true

@@ -1,0 +1,33 @@
+global:
+  scrape_interval: 2s
+  evaluation_interval: 2s
+scrape_configs:
+  - job_name: api
+    static_configs:
+      - targets: [api:8000]
+        labels: {app: api, runtime: compose}
+  - job_name: publisher
+    static_configs:
+      - targets: [publisher:9001]
+        labels: {app: publisher, runtime: compose}
+  - job_name: workers
+    dns_sd_configs:
+      - names: [worker]
+        type: A
+        port: 9002
+        refresh_interval: 2s
+    relabel_configs:
+      - {target_label: app, replacement: worker}
+      - {target_label: runtime, replacement: compose}
+  - job_name: demo-controller
+    static_configs:
+      - targets: [demo-controller:9010]
+        labels: {app: demo-controller, runtime: compose}
+  - job_name: rabbitmq
+    metrics_path: /metrics/detailed
+    params:
+      family: [queue_coarse_metrics, queue_consumer_count]
+      vhost: [/]
+    static_configs:
+      - targets: [rabbitmq:15692]
+        labels: {app: rabbitmq, runtime: compose}

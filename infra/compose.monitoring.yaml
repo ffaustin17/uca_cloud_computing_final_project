@@ -1,0 +1,39 @@
+# Opt-in local monitoring; application/controller must already be configured.
+services:
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=6h", "--storage.tsdb.path=/prometheus"]
+    ports: ["127.0.0.1:${DEMO_PROMETHEUS_PORT:-49090}:9090"]
+    volumes:
+      - ./monitoring/compose/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - demo-prometheus:/prometheus
+    mem_limit: 512m
+    cpus: 0.5
+  grafana:
+    image: grafana/grafana:11.6.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/demo-grafana-admin
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/demo.json
+      GF_DASHBOARDS_MIN_REFRESH_INTERVAL: 2s
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_PLUGINS_DISABLE_PLUGINS: grafana-lokiexplore-app,grafana-pyroscope-app,grafana-exploretraces-app,grafana-metricsdrilldown-app
+    ports: ["127.0.0.1:${DEMO_GRAFANA_PORT:-43000}:3000"]
+    volumes:
+      - ./monitoring/compose/datasources.yaml:/etc/grafana/provisioning/datasources/lab.yaml:ro
+      - ./monitoring/dashboards.yaml:/etc/grafana/provisioning/dashboards/lab.yaml:ro
+      - ./monitoring/demo.json:/var/lib/grafana/dashboards/demo.json:ro
+      - demo-grafana:/var/lib/grafana
+    secrets: [demo-grafana-admin]
+    mem_limit: 384m
+    cpus: 0.5
+  rabbitmq:
+    volumes:
+      - ./monitoring/compose/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+secrets:
+  demo-grafana-admin:
+    file: ${DEMO_GRAFANA_ADMIN_FILE:?Set DEMO_GRAFANA_ADMIN_FILE to a private generated password file}
+volumes:
+  demo-prometheus:
+  demo-grafana:
