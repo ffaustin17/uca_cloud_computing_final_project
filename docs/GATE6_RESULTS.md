@@ -1,6 +1,6 @@
 # Gate 6 local rehearsal results
 
-Executed December 4, 2026 (America/Chicago), using the existing Docker Desktop lab. [DEMO_REHEARSAL.md](DEMO_REHEARSAL.md) documents reproducible commands and measurement definitions. [DEMO_KUBERNETES.md](DEMO_KUBERNETES.md) records the planned deployment configuration and remaining live acceptance. Final stopped-state closure is recorded in PROGRESS.md.
+Executed December 4, 2026 (America/Chicago), using the existing Docker Desktop lab. [DEMO_REHEARSAL.md](DEMO_REHEARSAL.md) documents reproducible commands and measurement definitions. [DEMO_KUBERNETES.md](DEMO_KUBERNETES.md) records the planned deployment configuration and remaining live acceptance. Final stopped-state closure is recorded in PROGRESS.md. Local implementation boundaries are aedc4ba (timing/fixed comparisons), d650715 (static configuration) and e527b8f (controls/capture/accounting).
 
 ## Environment and method
 

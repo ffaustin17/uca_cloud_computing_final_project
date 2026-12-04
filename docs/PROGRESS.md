@@ -4,7 +4,7 @@ Updated: 2026-12-04 (America/Chicago). Read PROJECT_SPEC.md for accepted intent;
 
 ## Current milestone
 
-Gate 6 acceptance is complete; local commit/evidence closure is finishing. [GATE6_RESULTS.md](GATE6_RESULTS.md) records the full rehearsal and nine repeated fixed one/two/four-worker comparisons. All 306 comparison files and every live-control scenario verified. Final pytest: 94 passed. The owned lab and observer are stopped with 1,155 checksum-valid results, no unfinished/unpublished work or flags, default processing restored and all volumes retained. No AWS/VirtualBox/local Kubernetes action. Gate 7 release packaging is next; it has not started.
+Gate 6 is complete. [GATE6_RESULTS.md](GATE6_RESULTS.md) records the full rehearsal and nine repeated fixed one/two/four-worker comparisons. All 306 comparison files and every live-control scenario verified. Final pytest: 94 passed. The owned lab and observer are stopped with 1,155 checksum-valid results, no unfinished/unpublished work or flags, default processing restored and all volumes retained. No AWS/VirtualBox/local Kubernetes action. Gate 7 release packaging is next; it has not started.
 
 ## Gate 6 completed December 4 2026
 
@@ -19,6 +19,12 @@ Retained failures/corrections: first strict comparison caught planned-time journ
 Final retained baseline: three users, ten jobs, 2,268 entries, 1,155 valid-checksum results, zero unfinished/unpublished work or armed flags, empty application queue, publisher defaults and one model-none worker with legacy zero. Observer and all owned containers stopped; no running containers, volumes retained, pre-existing engine left running. Raw/sanitized evidence and source-linked inventory stay ignored under artifacts/gate6-20261204/; private files/raw worker logs are excluded from public inventories. No public push. Initial implementation aedc4ba fixes timing/adds fixed acceptance and tests; d650715 adds planned static configuration/schema checks. Control/capture/accounting and final closure commits follow.
 
 Next: Gate 7 source-matched release packaging and clean Compose install/update verification. New demonstration overlays are source-only; remote adapters/secret delivery, real KEDA one-to-four behavior, scheduling, cross-node networking/storage and policy enforcement remain later AWS acceptance. Four worker requests already total 2,000m CPU; Gate 8 must account for system/KEDA/rollout headroom, archive/backup and spending scope. Existing course environment acceptance and representative report/evaluation remain open.
+
+## Gate 6 closure December 4 2026
+
+Commit boundaries: aedc4ba adds the fixed-allocation acceptance harness, accurate arrival-time bookkeeping and tests; d650715 adds planned one-to-four/controller overlays plus schema/resource/isolation validation; e527b8f verifies real PowerShell controls, interruption/graceful scale-in, Grafana stage capture and precise counter-window accounting, with synchronized runbooks/results. This final documentation-only boundary closes retention. No public push.
+
+Confirmed all owned containers exited, no running containers, observer stopped, all volumes retained and pre-existing engine left running. Last DB baseline has 1,155 checksum-valid results and zero unfinished/unpublished work/flags; prepared users/jobs/entries remain 3/10/2,268. Publisher defaults, model none and one consumer were observed before stop. Final known-credential scan and 110 local-document links passed. The ignored public-evidence manifest hashes sanitized measurements/screenshots/failures and source/configuration files at e527b8f, excluding credentials and private raw logs. There are no remaining Gate 6 failures; sampling gaps and unsuccessful initial checks remain documented. Uncommitted closure changes are PROGRESS.md and GATE6_RESULTS.md only; confirm clean Git status after commit. Gate 7 has not started.
 
 ## Gate 6 work checkpoint December 4 2026
 
