@@ -53,6 +53,8 @@ Use UTC epoch values for cross-process timestamps and persisted session/lease de
 | GET /v1/commands/{command_id} | Operator | Retained command acknowledgement and application state |
 | GET /v1/evidence | Operator | Sanitized current session and bounded event timeline |
 | POST /v1/start | Operator | Start a bounded session from a named profile |
+| POST /v1/window | Operator | Establish an idle UI observation scope, duration 30–1800 seconds |
+| POST /v1/telemetry | Operator | Submit bounded, source-timestamped current-view observations |
 | POST /v1/traffic | Operator | Change pacing/profile, active personas or pause submissions |
 | POST /v1/drain | Operator | Stop admission and verify accepted work |
 | POST /v1/stop | Operator | Request bounded drain and verify artifacts |
@@ -67,6 +69,8 @@ Use UTC epoch values for cross-process timestamps and persisted session/lease de
 The operator failure adapter changes infrastructure and records observations; an event POST alone never performs or verifies a fault. Publisher-only credentials cannot mutate desired configuration or session state. Typed bounded request models and credential-scope tests are implemented in Gate 3. Gate 4 records observed container states, scoped SQL observations and restoration through a detached local guardian.
 
 ## Traffic scheduling and accepted work
+
+Gate 5 adds a current view to status: a UI acceptance-time boundary or exact bot session identity. Window requires a fresh idle baseline and rejects recovery/unfinished work. Telemetry validates that view ID, observer UUID, increasing sequence and delivery clock within ten seconds. Replays are ignored; wrong-view/older snapshots are rejected. Finite typed observations carry independent database/Docker/log/API times. The metrics endpoint omits expired sources after ten seconds. Controller restart invalidates the old snapshot; task event IDs remain deduplicated. This endpoint records operator observations and performs no database/Docker operations. [Monitoring runbook](DEMO_MONITORING.md) defines each panel and local adapter.
 
 Give each persona a separately seeded arrival stream and application session. Schedule a future request independently of whether earlier accepted exports have completed. Poll/download accepted exports in separate bounded tasks. Preserve planned and actual submission times, selected jobs, mode, task IDs and outcomes.
 

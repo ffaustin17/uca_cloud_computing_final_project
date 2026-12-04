@@ -17,6 +17,8 @@
 
 ## Relational ownership
 
+Gate 5 adds `demo/observe.py`, a separate read-only host operator process. It samples scoped PostgreSQL snapshots through the existing API container, Docker resources and task-correlated logs, sends finite source-timestamped observations to the controller, and reconciles Grafana annotations. `demo/metrics.py` omits stale sources and keeps UUIDs outside metric labels. The controller itself gains no infrastructure or DB credentials. [Monitoring guide](../docs/DEMO_MONITORING.md) records the view boundaries and query meanings.
+
 User -> Jobs -> TimeEntries. A composite foreign key `(job_id, user_id)` prevents cross-user entry assignment even if application validation is missed. User -> ExportRequests -> ExportTasks -> ExportResults. Results use `task_id` as primary key; outbox has one unique row per task. Snapshot data is JSONB inside its owning request (the conceptual ExportSnapshot is not a separate table).
 
 ## Transaction boundaries

@@ -92,6 +92,9 @@ class Store:
 
     def _recover(self, data):
         data.setdefault("operation", None)
+        data.setdefault("view", None)
+        data["telemetry"] = None
+        data.setdefault("telemetry_event_ids", [])
         data["publisher_observation"] = None  # A pre-crash heartbeat cannot establish freshness.
         session = data["session"]
         if session and session["state"] != "Completed":
@@ -152,7 +155,33 @@ class Store:
                 raise ControlError(409, "A recovery operation owns the lab")
             if not owner and payload.get("operation_id") and kind != "recovery_claim":
                 raise ControlError(409, "Recovery operation is no longer the lab owner")
-            if kind == "recovery_claim":
+            if kind == "window":
+                previous = data["session"]
+                if (
+                    owner
+                    or not self.idle(data)
+                    or (
+                        previous
+                        and (
+                            previous["state"] not in ("Completed", "Failed")
+                            or self.pending(previous)
+                        )
+                    )
+                ):
+                    raise ControlError(
+                        409, "Finish active work before starting a UI observation window"
+                    )
+                actor = "operator"
+                data["view"] = {
+                    "id": str(uuid4()),
+                    "kind": "ui",
+                    "started_at": self.clock(),
+                    "deadline": self.clock() + payload["duration_seconds"],
+                }
+                data["telemetry"] = None
+                data["telemetry_event_ids"] = []
+                self.event(data, "window_started", view_id=data["view"]["id"])
+            elif kind == "recovery_claim":
                 previous = data["session"]
                 if owner or (
                     previous
@@ -245,6 +274,14 @@ class Store:
                     "observation_errors": 0,
                     "drain_deadline": None,
                 }
+                data["view"] = {
+                    "id": data["session"]["id"],
+                    "kind": "bots",
+                    "started_at": self.clock(),
+                    "deadline": data["session"]["deadline"],
+                }
+                data["telemetry"] = None
+                data["telemetry_event_ids"] = []
             elif kind == "publisher":
                 actor = "publisher"
                 pub = data["publisher"]
@@ -376,7 +413,47 @@ class Store:
                     revision=body["applied_revision"],
                     using_defaults=body["using_defaults"],
                     paused=body["paused"],
+                    interval_seconds=body["interval_seconds"],
+                    batch_size=body["batch_size"],
                 )
+            if (
+                body.get("last_cycle_sent", 0)
+                and body.get("cycle_at", 0)
+                and (
+                    not previous
+                    or (body.get("publisher_id"), body.get("cycle_sequence"))
+                    != (previous.get("publisher_id"), previous.get("cycle_sequence"))
+                )
+            ):
+                self.event(
+                    data, "publication_cycle", at=body["cycle_at"], sent=body["last_cycle_sent"]
+                )
+
+        self.edit(update)
+
+    def observe_telemetry(self, body):
+        def update(data):
+            if not data.get("view") or body["view_id"] != data["view"]["id"]:
+                raise ControlError(409, "Observation belongs to another presentation view")
+            if abs(self.clock() - body["observed_at"]) > 10:
+                raise ControlError(409, "Observation is stale or clocks disagree")
+            previous = data.get("telemetry")
+            if (
+                previous
+                and previous["observer_id"] == body["observer_id"]
+                and body["sequence"] <= previous["sequence"]
+            ):
+                return
+            if previous and body["observed_at"] < previous["observed_at"]:
+                raise ControlError(409, "Observation would replace newer evidence")
+            data["telemetry"] = {**body, "received_at": self.clock()}
+            seen = set(data["telemetry_event_ids"])
+            for item in body["events"]:
+                if item["event_id"] not in seen:
+                    self.event(data, item["kind"], at=item["at"], view_id=body["view_id"])
+                    data["telemetry_event_ids"].append(item["event_id"])
+                    seen.add(item["event_id"])
+            data["telemetry_event_ids"] = data["telemetry_event_ids"][-8192:]
 
         self.edit(update)
 
@@ -456,4 +533,5 @@ class Store:
             "publisher_observation": data["publisher_observation"],
             "fault_active": data["fault_active"],
             "operation": data.get("operation"),
+            "view": data.get("view"),
         }

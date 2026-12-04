@@ -227,6 +227,9 @@ class Docker:
                                     "task_id",
                                     "checksum",
                                     "rows",
+                                    "csv_render_seconds",
+                                    "observed_wait_seconds",
+                                    "work_model",
                                     "duplicate",
                                     "redelivered",
                                     "delivery_tag",
@@ -299,6 +302,16 @@ def crash_proof(events, task_id):
             if index == len(expected):
                 return True
     return False
+
+
+def worker_recovered(events, task_id, worker):
+    """Correlate this task's failure with a running restarted consumer.
+
+    Docker's deliberate stop/start boundary can reset RestartCount between
+    scenarios. A delta against the earlier running container is not monotonic.
+    The task-specific ordered log sequence remains the primary failure proof.
+    """
+    return crash_proof(events, task_id) and worker["status"] == "running" and worker["restarts"] > 0
 
 
 class Guardian:
@@ -599,13 +612,8 @@ class Guardian:
             for row in self.state.get("observations", [])
         )
         target = self.state.get("target", {}).get("task_id")
-        proof = (
-            crash_proof(events, target)
-            and self.docker.inspect(baseline["worker"]["id"], "worker")["restarts"]
-            > baseline["worker"]["restarts"]
-            if target
-            else False
-        )
+        worker_after = self.docker.inspect(baseline["worker"]["id"], "worker") if target else None
+        proof = worker_recovered(events, target, worker_after) if target else False
         result_valid = (
             len(db["results"]) == len(task_ids) == verified
             and all(row["checksum_valid"] for row in db["results"])
@@ -644,6 +652,7 @@ class Guardian:
             cleanup_verified=True,
             cleanup_error_type=None,
             final_database=db,
+            worker_after=worker_after,
             queue_after=queue,
             verified_tasks=verified,
             finished_at=datetime.now(UTC).isoformat(),

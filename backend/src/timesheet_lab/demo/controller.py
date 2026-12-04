@@ -10,20 +10,22 @@ from pathlib import Path
 import uvicorn
 from fastapi import Depends, FastAPI, Header, HTTPException, Response
 from fastapi.responses import JSONResponse
-from prometheus_client import CollectorRegistry, Gauge, generate_latest
 
 from .control_models import (
     Command,
     OperatorEvent,
+    PresentationWindow,
     PublisherChange,
     PublisherObservation,
     RecoveryClaim,
     RecoveryRelease,
     Start,
+    TelemetryObservation,
     Traffic,
 )
 from .control_state import ControlError, Store
 from .engine import Engine
+from .metrics import render_metrics
 
 
 def token(path):
@@ -133,35 +135,18 @@ def create_app(store, operator_token, publisher_token, engine=None):
     def release(body: RecoveryRelease):
         return store.command("recovery_release", body.model_dump(mode="json"))
 
+    @app.post("/v1/window", dependencies=operator, status_code=202)
+    def window(body: PresentationWindow):
+        return store.command("window", body.model_dump(mode="json"))
+
+    @app.post("/v1/telemetry", dependencies=operator)
+    def telemetry(body: TelemetryObservation):
+        store.observe_telemetry(body.model_dump(mode="json"))
+        return {"recorded": True}
+
     @app.get("/metrics")
     def metrics():
-        # Internal scraping exposes only bounded labels/counters, never tokens or user IDs.
-        registry = CollectorRegistry()
-        counts = Gauge(
-            "lab_demo_session", "Current session observations", ["kind"], registry=registry
-        )
-        summary = store.status()
-        session = summary["session"]
-        if session:
-            for key, value in session["counts"].items():
-                counts.labels(key).set(value)
-            counts.labels("missed_arrivals").set(session["missed_arrivals"])
-            counts.labels("observation_errors").set(session["observation_errors"])
-            counts.labels("desired_interval_seconds").set(session["traffic"]["interval_seconds"])
-        revision = Gauge(
-            "lab_demo_revision",
-            "Requested and applied configuration",
-            ["actor", "kind"],
-            registry=registry,
-        )
-        revision.labels("traffic", "desired").set(session["traffic_revision"] if session else 0)
-        revision.labels("traffic", "applied").set(session["applied_revision"] if session else 0)
-        revision.labels("publisher", "desired").set(summary["publisher"]["revision"])
-        observation = summary["publisher_observation"]
-        revision.labels("publisher", "applied").set(
-            observation["applied_revision"] if observation else 0
-        )
-        return Response(generate_latest(registry), media_type="text/plain; version=0.0.4")
+        return Response(render_metrics(store), media_type="text/plain; version=0.0.4")
 
     return app
 

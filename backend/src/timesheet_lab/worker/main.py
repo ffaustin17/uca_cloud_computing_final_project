@@ -31,6 +31,7 @@ from timesheet_lab.shared.observability import (
     modeled_wait,
     operations,
     processing,
+    worker_busy,
 )
 
 
@@ -172,6 +173,7 @@ def run():
                     event("task_received", task_id=task_id, redelivered=method.redelivered)
                     delivery = method.delivery_tag
                     delivery_task = str(task_id)
+                    worker_busy.set(1)
                     future = pool.submit(process_task, task_id)
 
                 consumer = channel.basic_consume(settings.queue, received, auto_ack=False)
@@ -210,6 +212,7 @@ def run():
                             "worker", "duplicate" if outcome.duplicate else outcome.action
                         ).inc()
                         future = None
+                        worker_busy.set(0)
                 connection.close()
             except Exception as exc:
                 event("worker_reconnecting", error=type(exc).__name__)
@@ -218,6 +221,9 @@ def run():
                         connection.close()
                     except Exception:
                         pass
+                # Connection loss relinquishes delivery ownership; the broker
+                # may redeliver while any already-submitted work finishes.
+                worker_busy.set(0)
                 for _ in range(10):
                     if stopping:
                         break

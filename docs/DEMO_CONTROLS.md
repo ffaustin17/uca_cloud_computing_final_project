@@ -1,6 +1,6 @@
 # Live demo controls
 
-Gate 3 implements these controls in the shared backend package. They are verified with Docker Compose and real PostgreSQL/RabbitMQ. The retained EC2 deployment still runs the earlier demo. [Independent fault scenarios](DEMO_RECOVERY.md) are implemented locally in Gate 4. Kubernetes delivery and Grafana annotations belong to later gates.
+Gate 3 implements these controls in the shared backend package. They are verified with Docker Compose and real PostgreSQL/RabbitMQ. The retained EC2 deployment still runs the earlier demo. [Independent fault scenarios](DEMO_RECOVERY.md) are implemented locally in Gate 4. [Gate 5 monitoring](DEMO_MONITORING.md) adds current-view Grafana panels, observed annotations and the Window action for UI exports. Kubernetes delivery remains a later gate.
 
 ## What runs
 

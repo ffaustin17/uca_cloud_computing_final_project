@@ -6,7 +6,9 @@ Task mutations lock and validate the request/user boundary before changing a fla
 
 import hashlib
 import json
+import math
 import sys
+from datetime import datetime
 from uuid import UUID
 
 from sqlalchemy import func, select, text
@@ -32,8 +34,12 @@ def execute(body):
             )
         }
     with Session() as session:
+        if action == "snapshot":
+            session.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"))
         session.execute(text("SET LOCAL statement_timeout = '3s'"))
         session.execute(text("SET LOCAL lock_timeout = '3s'"))
+        if action == "snapshot":
+            return snapshot(session, body)
         if action in ("arm", "clear"):
             task_id, request_id, user_id = (
                 UUID(body[key]) for key in ("task_id", "request_id", "user_id")
@@ -120,6 +126,74 @@ def execute(body):
                 for row in results
             ],
         }
+
+
+def snapshot(session, body):
+    """Observe one bounded presentation scope in a read-only MVCC snapshot."""
+    observed_at = now().timestamp()
+    query = select(ExportRequest)
+    if "request_ids" in body:
+        ids = [UUID(value) for value in body["request_ids"]]
+        if len(ids) > 500:
+            raise ValueError("Presentation scope exceeds 500 requests")
+        query = query.where(ExportRequest.id.in_(ids))
+    else:
+        users = [UUID(value) for value in body["user_ids"]]
+        if not 1 <= len(users) <= 3:
+            raise ValueError("UI scope requires 1..3 prepared users")
+        query = query.where(
+            ExportRequest.user_id.in_(users),
+            ExportRequest.created_at >= datetime.fromisoformat(body["since"]),
+            ExportRequest.created_at <= datetime.fromisoformat(body["until"]),
+        )
+    requests = list(session.scalars(query.limit(501)))
+    if len(requests) > 500:
+        raise ValueError("Presentation scope exceeds 500 requests")
+    tasks = list(
+        session.scalars(
+            select(ExportTask).where(ExportTask.request_id.in_([row.id for row in requests]))
+        )
+    )
+    pending = list(
+        session.scalars(
+            select(OutboxMessage).where(
+                OutboxMessage.task_id.in_([row.id for row in tasks]),
+                OutboxMessage.published_at.is_(None),
+            )
+        )
+    )
+    accepted_at = {row.id: row.created_at for row in requests}
+    latencies = sorted(
+        (row.completed_at - accepted_at[row.request_id]).total_seconds()
+        for row in tasks
+        if row.status == "completed" and row.completed_at
+    )
+    return {
+        "database_at": observed_at,
+        "database": {
+            "accepted_requests": len(requests),
+            "accepted_tasks": len(tasks),
+            "completed_tasks": sum(row.status == "completed" for row in tasks),
+            "failed_tasks": sum(row.status == "failed" for row in tasks),
+            "processing_tasks": sum(row.status == "processing" for row in tasks),
+            "outbox_pending": len(pending),
+            "oldest_outbox_seconds": max(
+                ((now() - row.created_at).total_seconds() for row in pending), default=0
+            ),
+            "p95_latency_seconds": latencies[math.ceil(0.95 * len(latencies)) - 1]
+            if latencies
+            else None,
+            "historical_results": session.scalar(select(func.count()).select_from(ExportResult)),
+        },
+        "request_ids": [str(row.id) for row in requests],
+        "task_ids": [str(row.id) for row in tasks],
+        "accepted": [{"id": str(row.id), "at": row.created_at.timestamp()} for row in requests],
+        "committed": [
+            {"id": str(row.id), "at": row.completed_at.timestamp()}
+            for row in tasks
+            if row.status == "completed" and row.completed_at
+        ],
+    }
 
 
 def main():

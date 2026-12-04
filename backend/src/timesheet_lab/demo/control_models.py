@@ -83,6 +83,9 @@ class PublisherChange(Command):
 
 
 class PublisherObservation(Message):
+    publisher_id: UUID | None = None
+    cycle_sequence: int = Field(default=0, ge=0)
+    cycle_at: float = Field(default=0, ge=0)
     controller_id: UUID
     applied_revision: int = Field(ge=0)
     using_defaults: bool
@@ -111,3 +114,54 @@ class RecoveryClaim(Command):
 
 class RecoveryRelease(Command):
     operation_id: UUID
+
+
+class PresentationWindow(Command):
+    duration_seconds: float = Field(default=600, ge=30, le=1800)
+
+
+class DatabaseObservation(Message):
+    accepted_requests: int = Field(ge=0)
+    accepted_tasks: int = Field(ge=0)
+    completed_tasks: int = Field(ge=0)
+    failed_tasks: int = Field(ge=0)
+    processing_tasks: int = Field(ge=0)
+    outbox_pending: int = Field(ge=0)
+    oldest_outbox_seconds: float = Field(ge=0)
+    p95_latency_seconds: float | None = Field(default=None, ge=0)
+    historical_results: int = Field(ge=0)
+
+
+class TelemetryEvent(Message):
+    event_id: str = Field(pattern=r"^[a-f0-9]{64}$")
+    kind: Literal[
+        "ui_export_accepted",
+        "task_committed",
+        "worker_crashed",
+        "task_redelivered",
+        "duplicate_ack",
+    ]
+    at: float = Field(ge=0)
+
+
+class TelemetryObservation(Message):
+    view_id: UUID
+    observer_id: UUID
+    sequence: int = Field(ge=1)
+    observed_at: float = Field(ge=0)
+    database_at: float = Field(default=0, ge=0)
+    docker_at: float = Field(default=0, ge=0)
+    logs_at: float = Field(default=0, ge=0)
+    api_at: float = Field(default=0, ge=0)
+    database: DatabaseObservation | None = None
+    running_workers: int | None = Field(default=None, ge=0, le=100)
+    cpu_cores: float | None = Field(default=None, ge=0)
+    memory_bytes: float | None = Field(default=None, ge=0)
+    api_ready: bool | None = None
+    crash_deliveries: int | None = Field(default=None, ge=0)
+    redeliveries: int | None = Field(default=None, ge=0)
+    duplicate_acks: int | None = Field(default=None, ge=0)
+    last_render_seconds: float | None = Field(default=None, ge=0)
+    last_modeled_wait_seconds: float | None = Field(default=None, ge=0)
+    work_model: Literal["none", "rows-v1"] | None = None
+    events: list[TelemetryEvent] = Field(default_factory=list, max_length=500)

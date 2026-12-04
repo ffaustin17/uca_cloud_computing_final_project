@@ -5,6 +5,7 @@ import threading
 import time
 from pathlib import Path
 from urllib.parse import urlsplit
+from uuid import uuid4
 
 import httpx
 
@@ -18,6 +19,7 @@ class Runtime:
         self.applied = {"revision": 0, "using_defaults": True, **self.defaults}
         self.state, self.last_sent, self.broker = "starting", 0, "unknown"
         self.broker_checked_at = 0
+        self.publisher_id, self.cycle_sequence, self.cycle_at = str(uuid4()), 0, 0
         self.client = None
         if url:
             parsed = urlsplit(url)
@@ -107,6 +109,8 @@ class Runtime:
             self.state = state
             if sent is not None:
                 self.last_sent = sent
+                self.cycle_sequence += 1
+                self.cycle_at = self.clock()
             if broker is not None:
                 self.broker = broker
                 self.broker_checked_at = self.clock()
@@ -125,6 +129,9 @@ class Runtime:
                 "last_cycle_sent": self.last_sent,
                 "broker": self.broker,
                 "broker_checked_at": self.broker_checked_at,
+                "publisher_id": self.publisher_id,
+                "cycle_sequence": self.cycle_sequence,
+                "cycle_at": self.cycle_at,
                 **metrics,
             }
         try:

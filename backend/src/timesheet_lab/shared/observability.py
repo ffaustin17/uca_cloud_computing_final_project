@@ -7,6 +7,7 @@ import sys
 from prometheus_client import Counter, Gauge, Histogram
 
 operations = Counter("lab_operations_total", "Role operation outcomes", ["role", "outcome"])
+worker_busy = Gauge("lab_worker_busy", "One while this consumer owns an in-flight task")
 processing = Histogram("lab_processing_seconds", "CSV processing duration")
 csv_rendering = Histogram("lab_csv_render_seconds", "Actual CSV rendering wall time")
 modeled_wait = Histogram(

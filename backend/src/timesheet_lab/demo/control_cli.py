@@ -17,6 +17,7 @@ def main():
         "action",
         choices=[
             "status",
+            "window",
             "start",
             "set",
             "pause",
@@ -77,6 +78,7 @@ def main():
                 args.action, args.action
             )
             fields = {
+                "window": ["duration_seconds"],
                 "start": [
                     "profile",
                     "interval_seconds",
@@ -118,7 +120,7 @@ def main():
                     break
                 time.sleep(0.25)
             print(json.dumps(ack, indent=2))
-            if ack["application_state"] != "applied":
+            if ack["application_state"] not in ("applied", "observed"):
                 raise RuntimeError("Command is saved but not confirmed applied; inspect status")
     except (httpx.HTTPError, RuntimeError) as exc:
         if isinstance(exc, httpx.HTTPError):

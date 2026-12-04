@@ -1,7 +1,7 @@
 <# Local Gate 3 control client. The controller continues after this command exits. #>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('Status','Start','Set','Pause','Resume','Drain','Stop','Publisher','Export')][string]$Action,
+    [Parameter(Mandatory)][ValidateSet('Status','Window','Start','Set','Pause','Resume','Drain','Stop','Publisher','Export')][string]$Action,
     [string]$Url = 'http://127.0.0.1:49010',
     [string]$TokenFile = 'artifacts/demo-control/operator.token',
     [ValidateSet('normal','busy','burst')][string]$Profile,
