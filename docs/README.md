@@ -4,6 +4,7 @@
 
 - [PROJECT_SPEC.md](PROJECT_SPEC.md): static scope, functional semantics, cloud mechanisms, evaluation requirements.
 - [PROGRESS.md](PROGRESS.md): living milestone status, checks, limitations, handoff instructions.
+- [RELEASE.md](RELEASE.md): committed-source packaging, portable private install/update/verify, recovery and staged Kubernetes commands; [Gate 7 acceptance](GATE7_RESULTS.md).
 - [DEMO_REBUILD_PLAN.md](DEMO_REBUILD_PLAN.md): gated Compose development/rehearsal, release packaging, archival and fresh AWS K3s verification; interactive demo redesign without CI/CD or local Kubernetes.
 - [GATE1_BASELINE.md](GATE1_BASELINE.md): actual local source, real-service and browser baseline checks, isolation and cleanup; the local VM proposal is withdrawn.
 - [DEMO_CONTROL_CONTRACT.md](DEMO_CONTROL_CONTRACT.md): private controller API, live configuration acknowledgement, bot scheduling and planned operator fault boundaries.

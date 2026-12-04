@@ -164,4 +164,10 @@ Export and checksum cloud evidence. Verify interruption/reset, zero unfinished w
 
 ## Next execution step
 
-Begin Gate 7: package the verified source and versioned images, then test clean Compose installation/update, secret preservation and version reporting. Preserve the accepted Gate 6 evidence. Cloud archive/scope review and real Kubernetes/KEDA acceptance remain later gates.
+Gate 7 is complete: frozen gate7-r4 release, fresh Compose installation/update,
+failure recovery, preservation, backup restore, static Kubernetes checks and
+verified shutdown are recorded in [GATE7_RESULTS.md](GATE7_RESULTS.md). Begin
+Gate 8: archive/restore old-cloud evidence and data, inventory exact resources,
+and review replacement sizing, spending/credit bounds and retirement scope.
+Preserve Gate 6/7 evidence. Actual Kubernetes rollout/KEDA acceptance remains
+Gate 9/10 work under the agreed cloud scope.

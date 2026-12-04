@@ -4,7 +4,54 @@ Updated: 2026-12-04 (America/Chicago). Read PROJECT_SPEC.md for accepted intent;
 
 ## Current milestone
 
-Gate 7 release packaging is in progress. Initial implementation adds committed-source Linux/amd64 image/source bundles, image IDs/checksums, portable private Compose install/update/verify tooling, public baked version identity and read-only database preservation fingerprints. Five release unit tests pass, including integrity/collision checks, migration failure/resume, schema-change refusal and static Kubernetes stage ordering. OpenAPI regenerated. Real image builds, fresh install/update, credential/data preservation and failure recovery are pending; no release/deployment is yet verified. Gate 6 evidence and stopped lab remain retained. No AWS/VirtualBox/local Kubernetes operation.
+Gate 7 is complete. Frozen release gate7-r4 from 5b17763934a660014183ca6d2125ad5c742c2130 passed fresh Compose installation, real updates/failure/resume/rollback, credential/data/controller/volume preservation, backup restoration, version checks, monitoring and verified shutdown. Full regression: 103 passed. All four packaged Kubernetes variants and phase commands passed static validation. [GATE7_RESULTS.md](GATE7_RESULTS.md) records identities/evidence/limits; [RELEASE.md](RELEASE.md) is the operator guide. All four owned rehearsal projects and the original Gate 6 lab are stopped, all volumes retained, zero running containers; pre-existing Docker engine left running. No AWS/VirtualBox/local Kubernetes runtime action. Gate 8 archive/resource/cost review is next.
+
+## Gate 7 closure December 4 2026
+
+Release bundle: artifacts/gate7-20261204/r4/bundle/. Manifest SHA-256
+5861a01aed5e84ee958fa91eb83a4e270bffff6b11a2550481aaae74b5c8467c;
+inventory SHA-256 a834ae28cd721469143e80ddfa292b140f47c9022b1563f3fb0ce798ada5b3ec.
+Build input is the exact tracked Git archive. Seven Linux/amd64 image aliases,
+source, portable deployment scripts, monitoring and four Kubernetes variants are
+checksummed; no credentials or generated environments are included. All 23 files
+passed a 36-value actual-private-secret scan.
+
+Full pytest: 103 passed, fourteen real PostgreSQL/RabbitMQ integrations and
+eighty-nine other tests including eight release checks, six existing warnings,
+17.63 seconds on Windows/Python 3.13.1/Docker Desktop 27.4.0. Test database/queue:
+gate7_test and exports.test. Ruff/format, OpenAPI and diff checks pass. Final
+fresh r4 install D and updated A each verified thirteen oracle-correct files,
+owner boundaries, public versions/image IDs, schema 0001, Grafana and five
+Prometheus targets. Final backup restored into gate7_restore_test with exact
+schema/data fingerprint. Pre-update JWTs, credentials/controller/volumes stayed
+intact; earlier original JWT checks through r3 are retained before normal expiry.
+
+Real failure evidence: unknown Alembic revision prevented application startup
+and retained verified pointer/data; explicit identical-target resume succeeded.
+Same-schema rollback/roll-forward passed. Corrected controller credential scope,
+fixture-only seed mount and all-profile shutdown after audits caught those bugs.
+Both the final bundled stop and independent audit confirm zero running containers.
+No remaining Gate 7 acceptance failure. Same-schema generic updates are supported;
+schema-changing updates require a migration-specific plan. Kubernetes artifacts
+are statically verified; actual cluster rollout/KEDA/network/storage remain later.
+
+Commit boundaries: 09206f7 packaging/version/private rollout; 931663a initialization
+recovery/acceptance; 6bd9a28 API-only controller/seeder; 5b17763 verified all-profile
+shutdown/frozen source. Closure changes are documentation only and follow in a
+local commit; confirm clean Git status after committing. No public push. Private
+logs/credentials/backups and superseded candidates remain ignored. Four rehearsal
+projects each retain five volumes; original Gate 6 lab/evidence remain unchanged.
+
+Final handoff checks verified 52 sanitized-evidence hashes, compared 48 actual
+private values (including raw JWT forms) with zero matches and checked 111 local
+documentation links. Closure changes affect README.md and four documentation
+files only; no application, manifest or image content changed after source freeze.
+
+Next, in priority order: Gate 8 old-cloud evidence/backup archive and local restore,
+exact resource inventory, replacement sizing/cost/credit/shutdown/retirement review;
+then authorized Gate 9 deployment from the frozen release and Gate 10 cloud
+acceptance. Do not assume local Compose results establish cloud behavior or a
+new spending allowance. The historical checkpoints below record the iteration.
 
 ## Gate 7 implementation checkpoint December 4 2026
 

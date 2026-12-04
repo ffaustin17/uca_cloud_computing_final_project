@@ -11,6 +11,7 @@ The central mechanisms are a PostgreSQL transactional outbox, RabbitMQ competing
 
 - [Accepted specification](docs/PROJECT_SPEC.md) - what we are building and why.
 - [Current progress](docs/PROGRESS.md) - what actually exists and what to do next.
+- [Verified release](docs/GATE7_RESULTS.md) - frozen images/source, local install/update evidence and retained artifacts.
 - [Gated demo rebuild plan](docs/DEMO_REBUILD_PLAN.md) - verify the interactive demo locally, package a release, then provision a fresh cloud lab.
 - [Complete system study guide](docs/SYSTEM_GUIDE.md) - explained architecture, code, infrastructure, diagrams, demo reasoning and cloud tradeoffs.
 - [Presentation concept and story](docs/PRESENTATION_STORY.md) - why this design, how it matches the shared explanations, and when alternatives fit.
