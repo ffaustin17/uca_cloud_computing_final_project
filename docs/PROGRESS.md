@@ -4,7 +4,7 @@ Updated: 2026-12-03 (America/Chicago). Read PROJECT_SPEC.md for accepted intent;
 
 ## Current milestone
 
-Gate 5 implementation and acceptance checks are complete; stopped-lab retention and local commit closure are in progress. [GATE5_RESULTS.md](GATE5_RESULTS.md) records actual UI/scoped metrics, all three recovery walkthroughs, annotation/query checks and resolved failures. [DEMO_MONITORING.md](DEMO_MONITORING.md) is the setup/presenter guide. Final full pytest: 85 passed. All 313 saved results have valid checksums, zero unfinished/unpublished work and no armed flags. Restored one worker with model none/legacy zero and publisher defaults. AWS, VirtualBox and local Kubernetes were untouched. Gate 6 is next after this closure.
+Gate 5 is complete. [GATE5_RESULTS.md](GATE5_RESULTS.md) records verified current-view Grafana panels, actual UI/recovery walkthroughs and matched annotations. [DEMO_MONITORING.md](DEMO_MONITORING.md) is the presenter/setup guide. Final full pytest: 85 passed. The owned Compose lab and observer are stopped with data/monitoring/evidence volumes retained, 313 checksum-valid results and default worker processing restored. AWS/VirtualBox/local Kubernetes were untouched. Gate 6 is next; it has not started.
 
 ## Gate 5 verification December 3 2026
 
@@ -19,6 +19,12 @@ Resolved failures include incompatible default Grafana drilldown preinstallation
 Before shutdown: three prepared users, ten jobs, 2,268 entries, 313 valid-checksum results, no unfinished/unpublished tasks or crash flags, one idle consumer and an empty application queue. Final backend timesheet-lab/gate5-backend:20261203 identity sha256:003d29e5bb498021f2aa34d67203a4f39dd46ce0886d2d318048badc58f6433c; one worker WORK_MODEL=none with legacy zero. Private files and raw evidence stay ignored under artifacts/gate5-20261203/. Source-linked public manifest excludes environments/tokens/passwords/configuration. No public push. Commit boundaries and final stopped state follow in the closure entry.
 
 Next: Gate 6 full local rehearsal, manual one/two/four Compose allocation and static Kubernetes/KEDA/resource checks. Real automatic one-to-four behavior, remote adapter delivery, cross-node networking and deployment remain AWS gates. Course EC2 acceptance, representative evaluation/report, archive/cost review and later retirement remain open.
+
+## Gate 5 closure December 3 2026
+
+Local commit boundaries: 7ff8cbb implements scoped telemetry, the read-only observer, runtime signals and repeat-safe recovery proof; f5f8ff5 provisions the dashboard/local monitoring and adds browser/query audit tools plus synchronized runbooks. This documentation-only closure records final retention. No public push. Final source-linked manifest under artifacts/gate5-20261203/public-evidence-manifest.json hashes the verified source/evidence and excludes credentials/configurations.
+
+Shutdown verification observed all owned containers exited, no running containers and observer stopped; retained all volumes and left the pre-existing Docker engine running. No unrelated workloads changed. Final app baseline is three users, ten jobs, 2,268 entries, 313 checksum-valid results, zero unfinished/unpublished work or crash flags, publisher defaults and one worker with model none/legacy zero. Promtool validated the actual mounted configuration. Final changed-document link check passed 106 references. Uncommitted closure changes are only PROGRESS.md and GATE5_RESULTS.md; confirm clean Git status after their commit. No remaining Gate 5 acceptance failure; earlier failed attempts and measurement gaps stay recorded. Next action is Gate 6 when requested.
 
 ## Gate 4 completed December 3 2026
 
