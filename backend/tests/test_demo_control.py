@@ -1,6 +1,7 @@
 """Control-plane invariants independent of the application database and broker."""
 
 import asyncio
+import time
 from uuid import uuid4
 
 import httpx
@@ -307,5 +308,35 @@ def test_unexpected_child_error_stops_traffic_and_retains_failure(tmp_path):
         state = store.snapshot()["session"]
         assert state["state"] == "Failed" and state["desired"] == "pause"
         assert state["reason"] == "controller_actor_error"
+    finally:
+        store.close()
+
+
+def test_planned_arrival_excludes_slow_control_journal_application(tmp_path, monkeypatch):
+    store = Store(tmp_path / "state.json", clock=lambda: time.monotonic() + 1000)
+    try:
+        healthy(store)
+        store.command("start", command(store, Start))
+        engine = Engine(store, fixtures(), "http://example.test")
+        engine.initialized_session = store.snapshot()["session"]["id"]
+        original = store.edit
+        edits = []
+
+        def delayed(update):
+            if not edits:
+                time.sleep(0.15)
+            edits.append(1)
+            return original(update)
+
+        async def submitted(item):
+            engine.halt.set()
+
+        monkeypatch.setattr(store, "edit", delayed)
+        monkeypatch.setattr(engine, "submit", submitted)
+        asyncio.run(engine.run())
+        first = store.snapshot()["session"]["requests"][0]
+        initial_due = engine.next_due["alice"] - 30
+        assert first["planned_at"] == pytest.approx(initial_due + 1000, abs=0.01)
+        assert first["submitted_at"] - first["planned_at"] >= 0.15
     finally:
         store.close()

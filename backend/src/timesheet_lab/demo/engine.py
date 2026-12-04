@@ -320,6 +320,9 @@ class Engine:
                         self.failure(type(exc).__name__)
                     session = self.store.snapshot()["session"]
                 now = time.monotonic()
+                # Pair clocks before journal writes: fsync/command application
+                # latency belongs to actual submission, never the planned time.
+                wall_now = self.store.clock()
                 if session["desired"] == "run" and self.store.clock() >= session["deadline"]:
                     self.store.edit(lambda data: self.store.begin_drain(data, "session_deadline"))
                     continue
@@ -371,7 +374,7 @@ class Engine:
                                     )
                                 )
                             if key not in self.inflight:
-                                item = self.reserve(key, self.store.clock() - (now - due))
+                                item = self.reserve(key, wall_now + due - now)
                                 if item:
                                     self.inflight[key] = asyncio.create_task(self.submit(item))
                             self.next_due[key] = due + (int((now - due) // interval) + 1) * interval

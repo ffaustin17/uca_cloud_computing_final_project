@@ -1,10 +1,20 @@
 # Progress and handoff
 
-Updated: 2026-12-03 (America/Chicago). Read PROJECT_SPEC.md for accepted intent; this file records actual execution.
+Updated: 2026-12-04 (America/Chicago). Read PROJECT_SPEC.md for accepted intent; this file records actual execution.
 
 ## Current milestone
 
-Gate 5 is complete. [GATE5_RESULTS.md](GATE5_RESULTS.md) records verified current-view Grafana panels, actual UI/recovery walkthroughs and matched annotations. [DEMO_MONITORING.md](DEMO_MONITORING.md) is the presenter/setup guide. Final full pytest: 85 passed. The owned Compose lab and observer are stopped with data/monitoring/evidence volumes retained, 313 checksum-valid results and default worker processing restored. AWS/VirtualBox/local Kubernetes were untouched. Gate 6 is next; it has not started.
+Gate 6 is in progress on the owned local Docker Compose lab. Gate 5 remains verified; current rehearsal has passed the real UI and all three independent recovery scenarios. A strict comparison exposed planned-arrival timestamps including journal latency; corrected the paired-clock calculation, passed 92 regression tests and activated the new local image. The first corrected one-worker comparison verified all 34 tasks; repeated one/two/four conditions are running with an identical 18-request recipe and 150-second windows. The observer/lab are currently running for this bounded work. No AWS, VirtualBox or local Kubernetes operations.
+
+## Gate 6 work checkpoint December 4 2026
+
+The user authorized the complete autonomous local rehearsal. Rechecked a clean checkout, stopped owned containers, retained volumes, pinned Gate 5 image and adequate host memory; no unrelated running containers. Reused timesheet-gate2-20261203 and prepared private Gate 6 configuration/evidence under artifacts/gate6-20261204/. Actual UI login/monthly/annual export succeeded with zero browser errors; the 738-row annual CSV passed independent oracle/checksum verification. Separate publisher/broker/worker guardians verified 21/13/10 artifacts and cleanup, with real screenshots retained. These initial walkthroughs used the retained Gate 5 image.
+
+Added a local-only fixed-capacity acceptance harness: exact deterministic three-owner recipe (18 arrivals, 34 tasks, fifteen separate/three consolidated requests), explicit manual Compose capacity, equal resource windows, actual CPU/memory/native queue observations and partial-coverage reporting without filling gaps. An initial workload completed correctly but failed the tight planned-time check: recording the first plan timestamp after a journal fsync shifted it by ~142 ms. Pair wall/monotonic clocks before journal application so submission delay stays in submitted_at. A regression test injects a slow journal and verifies that boundary. The failed attempt and all its accepted work remain retained.
+
+Full regression on gate6_test and exports.test: 92 passed, 36.86 seconds, six existing dependency deprecation warnings. No schema/dependency change. New tests cover the request mix, missing-resource coverage, planned timing and deployment command/credential failure boundaries with no live cluster calls. Backend image timesheet-lab/gate6-backend:20261204 identity sha256:63894a567a2ce10eb69da2f39f0f1ead345ee74bc4b5cad5d8cde714b4bac1f5 is active locally. First corrected fixed-one trial: all 34 artifacts verified, 79.0523 seconds from first acceptance to last commit, zero missed arrivals/observation errors. Remaining repetitions and control/scale-in/interruption checks are pending.
+
+Static preparation adds source-only one/two/four/automatic demonstration overlays, private persistent controller/configuration, narrow publisher token mount and ingress paths. All fourteen configurations passed native Kubernetes v1.36.6 OpenAPI and checksum-verified KEDA 2.21.1 CRD schema checks. Initial validator Windows decoding was corrected to explicit UTF-8. Resource review: four worker CPU requests total 2,000m before node/system overhead; future node sizing must account for this. This is configuration evidence only. No cluster deployment, cloud readiness or KEDA timing is established. Remaining acceptance, cleanup and commit boundaries will be recorded on closure.
 
 ## Gate 5 verification December 3 2026
 

@@ -74,6 +74,8 @@ Gate 5 adds a current view to status: a UI acceptance-time boundary or exact bot
 
 Give each persona a separately seeded arrival stream and application session. Schedule a future request independently of whether earlier accepted exports have completed. Poll/download accepted exports in separate bounded tasks. Preserve planned and actual submission times, selected jobs, mode, task IDs and outcomes.
 
+Planned arrival timestamps use a paired wall/monotonic sample captured before journal application; fsync/control latency remains observable in actual submission lateness.
+
 Bound HTTP concurrency and total admitted work. If the generator misses its schedule or hits a limit, expose missed arrivals, admission errors and offered versus accepted rates. Do not silently reduce load and describe the run as the original schedule. Session limits stop further admission; they do not cancel committed exports.
 
 The existing export POST has no client idempotency-key contract. After an ambiguous submission response, record an uncertain admission and stop the affected stream for investigation instead of blindly resubmitting. A clear authentication rejection may trigger login and a bounded retry. Automatic safe retry of ambiguous export acceptance requires an explicit API extension and tests first.
