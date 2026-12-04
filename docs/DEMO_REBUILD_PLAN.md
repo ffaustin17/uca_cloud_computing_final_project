@@ -138,6 +138,11 @@ Run checks appropriate to the final changes, including OpenAPI freshness when af
 
 ## Gate 8 Archive and review replacement scope
 
+Local preparation completed December 4; [GATE8_REVIEW.md](GATE8_REVIEW.md) records
+archive checks, tested snapshot/restore tools and unpriced capacity candidates.
+The user left authenticated AWS access pending. Remote evidence/backup, actual
+legacy restore, live inventory/credits and resource/cost approval remain open.
+
 Before retiring the old lab, export its latest remote evidence and create a database backup. The locally observed evidence archive on December 3 was still the December 1 archive; pasted December 3 summaries do not substitute for exporting those raw runs. Starting old nodes briefly for archival is a separate, recorded cloud operation within the agreed allowance.
 
 Check archive contents/checksums and restore the database backup into an isolated local PostgreSQL instance. Inventory exact old instance/volume/stack identities and decide which user data should be restored versus regenerated fixtures. Record the intended retirement order and handling of retained resources. The old template deletes root volumes on explicit instance termination.
@@ -166,8 +171,10 @@ Export and checksum cloud evidence. Verify interruption/reset, zero unfinished w
 
 Gate 7 is complete: frozen gate7-r4 release, fresh Compose installation/update,
 failure recovery, preservation, backup restore, static Kubernetes checks and
-verified shutdown are recorded in [GATE7_RESULTS.md](GATE7_RESULTS.md). Begin
-Gate 8: archive/restore old-cloud evidence and data, inventory exact resources,
+verified shutdown are recorded in [GATE7_RESULTS.md](GATE7_RESULTS.md).
+Gate 8 local preparation is recorded in [GATE8_REVIEW.md](GATE8_REVIEW.md).
+Authenticated AWS work remains pending at the user's request. On an authorized
+resume, archive/restore old-cloud evidence and data, inventory exact resources,
 and review replacement sizing, spending/credit bounds and retirement scope.
 Preserve Gate 6/7 evidence. Actual Kubernetes rollout/KEDA acceptance remains
 Gate 9/10 work under the agreed cloud scope.

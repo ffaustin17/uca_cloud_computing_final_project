@@ -4,7 +4,7 @@ Updated: 2026-12-04 (America/Chicago). Read PROJECT_SPEC.md for accepted intent;
 
 ## Current milestone
 
-Gate 8 local preparation is in progress; authenticated AWS work is pending at the user's explicit request. The saved session returns LoginRefreshRequired and CLI 2.26.1 cannot read its login_session profile. No cloud resource was changed. Gate 7's frozen gate7-r4 release remains unchanged. New read-only PostgreSQL archive and safe tar verification tools pass eleven unit checks and a real local snapshot/dump/restore test with a concurrent write. This used a private copy of the Gate 7 backup, not the old cloud database. Remote December 3 evidence, fresh legacy backup, current resource/credit inventory, pricing and replacement approval remain open.
+Gate 8 local preparation is complete; Gate 8 itself remains open. Authenticated AWS work is pending at the user's explicit request. The saved session returns LoginRefreshRequired and CLI 2.26.1 cannot read its login_session profile. No cloud resource was changed. [GATE8_REVIEW.md](GATE8_REVIEW.md) provides the verified local findings, exact remote archive procedure and two unpriced capacity candidates. Read-only PostgreSQL capture and safe tar verification pass eleven unit tests and a real snapshot/dump/restore rehearsal with a concurrent write, using a local Gate 7 copy. The frozen gate7-r4 release is unchanged. Remote December 3 evidence, actual legacy backup/restore, live resource/credit inventory, pricing and concrete replacement approval remain open.
 
 ## Gate 8 local preparation December 4 2026
 
@@ -44,6 +44,37 @@ Captured dump SHA-256 d876cbb1f1205eae1dc1b8863da96ac53ad34a4a8a4cd3d88a93c52a41
 This is local mechanism evidence only. The earlier scratch rehearsal also passed;
 both owned test containers were stopped with volumes retained. Final retention
 and document/capacity handoff checks follow. No application/schema/image change.
+
+Archive tools/test boundary committed as 80031f0. [Gate 8 review](GATE8_REVIEW.md)
+and [machine-readable worksheet](aws/gate8-review.json) retain the original scope
+and pending live checks. The intended two-VM candidate has infrastructure 2 vCPU/
+8 GiB and compute c7i.xlarge 4 vCPU/8 GiB. Current public Free-tier-marked types
+include m7i-flex.large, while c7i.xlarge is absent from that list. Therefore the
+review also describes a three-VM candidate with two eligible-marked m7i-flex.large
+compute nodes, totaling four nominal worker-pool vCPUs and sixteen GiB. These are
+proposals, with no topology choice, Paid upgrade or spending approval. Region
+offerings/effective eligibility/quota/current plan still need live verification.
+The proposed twenty-hours-per-new-node/seven-day-storage envelope is unapproved;
+scripted counts yield forty/sixty new instance-hours and sixty/eighty GiB root
+storage for the two alternatives. No estimate or unit price was fabricated.
+
+The original authenticated remote archive and replacement cost/retirement review
+are deliberately pending under the user's latest instruction. Resume with a
+working sign-in only when requested; then inspect current credits/usage/identities
+before the bounded infrastructure-only archive session. Validate and restore the
+actual remote dump before choosing resources or retiring anything. This session
+did not start/stop/terminate AWS instances, change network rules, change a plan,
+refresh sign-in or update the AWS CLI. Local private evidence is under
+artifacts/gate8-20261204/. The final documentation/retention check follows below.
+
+Final local retention check passed: zero running containers, both owned Gate 8
+PostgreSQL containers exited, both volumes retained, pre-existing engine still
+running and the entire gate7-r4 bundle checksum inventory unchanged. Review JSON
+parses and eighty-one local documentation links resolve. Changed Python Ruff/
+format and diff checks pass. Closure changes are the Gate 8 review/worksheet and
+documentation navigation only; commit them locally and confirm clean Git status.
+There is no remaining local-preparation failure. Gate 8 remains incomplete until
+the pending authenticated remote work and concrete resource/cost decision finish.
 
 ## Gate 7 closure December 4 2026
 

@@ -1,5 +1,11 @@
 # Operator tools
 
+[Gate 8 archive preparation](../docs/GATE8_REVIEW.md) documents
+`archive_postgres.py` (read-only exported snapshot plus matching dump),
+`verify_archive.py` (checksummed safe tar inspection/extraction) and
+`rehearse_archive.py` (a concurrent-write restore test using an isolated copy).
+These are operator tools; application JWTs receive no infrastructure authority.
+
 [DEMO_REHEARSAL.md](../docs/DEMO_REHEARSAL.md) documents the Gate 6 acceptance harnesses. `python -m timesheet_lab.demo.rehearsal` replays the same recorded recipe for manual fixed one/two/four Compose capacity with equal observation windows. `rehearse_demo_controls.py` exercises real PowerShell traffic/publisher/interruption controls and in-flight graceful scale-in. `verify_demo_manifests.py` validates every overlay against pinned Kubernetes/KEDA schemas, placement/resources and selected network paths without a cluster. The usual presenter controls remain separate.
 
 [DEMO_MONITORING.md](../docs/DEMO_MONITORING.md) adds the local Gate 5 Grafana overlay, `demo-observe.ps1` Start/Status/Stop, service-account bootstrap, actual browser capture and query/recovery audit tools. `demo-session.ps1 -Action Window` establishes the UI acceptance-time scope. Generate the provisioned dashboard with `backend/.venv/Scripts/python.exe tools/build_demo_dashboard.py`. These tools use the prepared local Compose project and keep credentials/evidence under ignored artifacts.
