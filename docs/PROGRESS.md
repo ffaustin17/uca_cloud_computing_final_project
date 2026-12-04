@@ -4,7 +4,46 @@ Updated: 2026-12-04 (America/Chicago). Read PROJECT_SPEC.md for accepted intent;
 
 ## Current milestone
 
-Gate 7 is complete. Frozen release gate7-r4 from 5b17763934a660014183ca6d2125ad5c742c2130 passed fresh Compose installation, real updates/failure/resume/rollback, credential/data/controller/volume preservation, backup restoration, version checks, monitoring and verified shutdown. Full regression: 103 passed. All four packaged Kubernetes variants and phase commands passed static validation. [GATE7_RESULTS.md](GATE7_RESULTS.md) records identities/evidence/limits; [RELEASE.md](RELEASE.md) is the operator guide. All four owned rehearsal projects and the original Gate 6 lab are stopped, all volumes retained, zero running containers; pre-existing Docker engine left running. No AWS/VirtualBox/local Kubernetes runtime action. Gate 8 archive/resource/cost review is next.
+Gate 8 local preparation is in progress; authenticated AWS work is pending at the user's explicit request. The saved session returns LoginRefreshRequired and CLI 2.26.1 cannot read its login_session profile. No cloud resource was changed. Gate 7's frozen gate7-r4 release remains unchanged. New read-only PostgreSQL archive and safe tar verification tools pass eleven unit checks and a real local snapshot/dump/restore test with a concurrent write. This used a private copy of the Gate 7 backup, not the old cloud database. Remote December 3 evidence, fresh legacy backup, current resource/credit inventory, pricing and replacement approval remain open.
+
+## Gate 8 local preparation December 4 2026
+
+User authorized Gate 8, then explicitly chose "Finish local prep; leave AWS access
+pending" after authentication checks. Existing timesheet-lab profile still selects
+us-east-2. CLI 2.26.1 has no get-account-plan-state command and does not support
+the profile's login_session provider. Read-only identity check with boto3 1.44.3
+returned LoginRefreshRequired. Cached access metadata expired December 1 at
+17:53:39 UTC. No sign-in flow, CLI update, project plan upgrade or cloud mutation
+was performed. Public AWS MCP knowledge tools were accessed through the existing
+proxy with anonymous documentation access; compute/billing/estimation skills were
+searched/retrieved. No current credits, plan, quota, volume IDs or instance state
+are inferred from the old records.
+
+Verified both retained December 1 tar hashes against the original handoff:
+e86170ad71f2643cb898f76c3c3c1f4641b838ecdc08d2bcb6782668b4807610 and
+818ce33e3f57208b2b9a5caba83be06b981b8949ca0f2b3dc2083ff1e632b7fd.
+Their latest member times are December 1 07:53:43/08:37:37 UTC. Neither contains
+December 3 rehearsal paths or a database dump. Do not substitute the pasted
+December 3 summaries or local Gate 7 data for the remote archive.
+
+Added tools/archive_postgres.py: operator-only read-only repeatable-read exported
+snapshot shared with pg_dump, canonical all-table fingerprint, stored CSV checksum
+verification, schema/unfinished/outbox/flag counts and private dump manifest.
+Kubernetes mode checks the recorded instance identity. Docker mode is restricted
+to owned disposable Gate 8 containers. tools/verify_archive.py checks independent
+SHA-256, traversal/links/collisions/size bounds and fresh-directory extraction.
+tools/rehearse_archive.py restores a known private backup into an isolated copy,
+injects a concurrent committed write after snapshot export and verifies the dump
+restores the earlier snapshot exactly. It never starts/changes source workloads.
+
+Eleven new unit tests pass. Real tracked-command rehearsal passed on PostgreSQL
+17.7 in timesheet-gate8-restore-20261204193746: schema 0001, thirteen valid result
+checksums and data fingerprint 21b968443e86cce745affca3a476c227bf7384571b8f8915a95457408b8405bd
+matched the original despite the concurrent write to the disposable source copy.
+Captured dump SHA-256 d876cbb1f1205eae1dc1b8863da96ac53ad34a4a8a4cd3d88a93c52a41118b82.
+This is local mechanism evidence only. The earlier scratch rehearsal also passed;
+both owned test containers were stopped with volumes retained. Final retention
+and document/capacity handoff checks follow. No application/schema/image change.
 
 ## Gate 7 closure December 4 2026
 
