@@ -390,6 +390,21 @@ class Deployment:
             "project": self.state["project"],
         }
 
+    def stop(self):
+        """Include opt-in controllers and verify actual project state before reporting success."""
+        self.assert_owned()
+        self.compose("--profile", "*", "stop", "--timeout", "65")
+        running = self.command(
+            "docker",
+            "ps",
+            "-q",
+            "--filter",
+            f"label=com.docker.compose.project={self.state['project']}",
+        )
+        if running:
+            raise RuntimeError("Owned containers remain running; shutdown is incomplete")
+        return {"stopped": True, "volumes_retained": True}
+
     def rollout(self, action, resume=False):
         target = {
             "bundle": str(self.bundle),
@@ -564,9 +579,7 @@ def main():
         elif args.action == "verify":
             result = deployment.verify()
         elif args.action == "stop":
-            deployment.assert_owned()
-            deployment.compose("stop", "--timeout", "65")
-            result = {"stopped": True, "volumes_retained": True}
+            result = deployment.stop()
         else:
             result = {
                 key: deployment.state.get(key) for key in ("project", "phase", "active", "pending")

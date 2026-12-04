@@ -122,6 +122,23 @@ def test_schema_changing_update_rejected_before_mutation(tmp_path):
     assert not (private / "deployment.json").exists()
 
 
+def test_stop_includes_all_profiles_and_checks_actual_running_state(tmp_path, monkeypatch):
+    release, folder = bundle(tmp_path)
+    private = tmp_path / "private"
+    private.mkdir()
+    deployment = release.Deployment(private, folder)
+    deployment.state = {"project": "timesheet-release-gate7-stop"}
+    calls = []
+    monkeypatch.setattr(deployment, "assert_owned", lambda: None)
+    monkeypatch.setattr(deployment, "compose", lambda *args: calls.append(args))
+    monkeypatch.setattr(deployment, "command", lambda *args: "still-running-controller")
+    with pytest.raises(RuntimeError, match="shutdown is incomplete"):
+        deployment.stop()
+    assert calls == [("--profile", "*", "stop", "--timeout", "65")]
+    monkeypatch.setattr(deployment, "command", lambda *args: "")
+    assert deployment.stop() == {"stopped": True, "volumes_retained": True}
+
+
 def test_interrupted_initial_secret_creation_resumes_without_rotation(tmp_path, monkeypatch):
     release, folder = bundle(tmp_path)
     private = tmp_path / "private"

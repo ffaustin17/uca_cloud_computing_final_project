@@ -107,7 +107,8 @@ operator decision with a defined recovery point and potential data loss.
 python C:/path/to/bundle/deploy.py stop --deployment C:/private/lab
 ```
 
-Stop retains containers and volumes. No release command removes volumes, prunes
+Stop includes every Compose profile and verifies that no owned container remains
+running before reporting success. It retains containers and volumes. No release command removes volumes, prunes
 Docker, provisions cloud infrastructure or manages unrelated workloads.
 
 ## Planned Kubernetes rollout

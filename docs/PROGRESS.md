@@ -8,6 +8,19 @@ Gate 7 release packaging is in progress. Initial implementation adds committed-s
 
 ## Gate 7 implementation checkpoint December 4 2026
 
+R3 clean install/update, thirteen files per installation, preserved data/tokens,
+backup restore, Grafana and five monitoring targets each passed. The final
+shutdown audit caught an installer bug: Compose's default stop excludes the
+opt-in demo controller profile, so controllers remained running while the helper
+reported stopped. Correct stop to include all profiles and assert actual owned
+running-container count zero. Supersede r3 as final, add a regression and build
+r4. Retain failed retention audit as evidence; do not claim stopped closure until
+the corrected operation and independent audit pass. No AWS/VM action.
+Corrected all-profile stop passed against projects B/C and asserted no owned
+running containers. Only A was restarted for the final update. Full regression:
+103 passed, six existing warnings, 17.63 seconds on gate7_test/exports.test.
+Eight release unit tests, Ruff/format, OpenAPI freshness and diff checks pass.
+
 First committed candidate 09206f7 packaged as gate7-r1 from its Git archive, then
 copied to a separate transfer directory. Removed only its unused application
 tags before install, proving the archive load restores them. Fresh owned project
