@@ -15,8 +15,8 @@ Complete gates in order. A gate passes when its acceptance evidence is recorded 
 | 0 | Record the accepted scope and gate criteria | Complete: planning only |
 | 1 | Establish the local baseline and environment | Complete: see GATE1_BASELINE.md |
 | 2 | Seed meaningful users and calibrate task sizes | Complete: see GATE2_RESULTS.md |
-| 3 | Implement live traffic and publisher controls | Next |
-| 4 | Separate and verify recovery scenarios | Pending |
+| 3 | Implement live traffic and publisher controls | Complete: see GATE3_RESULTS.md |
+| 4 | Separate and verify recovery scenarios | Next |
 | 5 | Make Grafana explain each stage | Pending |
 | 6 | Rehearse locally with Compose and validate Kubernetes configuration | Pending |
 | 7 | Build and verify the deployment release | Pending |
@@ -71,6 +71,8 @@ Verify expected row counts, time totals, ownership, snapshot immutability, outpu
 **Exit evidence:** fixture seed/version, data summary, expected outputs, processing calibration and passing semantic checks on real services. Keep the model configurable and frozen within each comparison.
 
 ## Gate 3 Implement live controls
+
+Completed December 3, 2026. [GATE3_RESULTS.md](GATE3_RESULTS.md) records the real-service live control, restart, expiry and bounded-drain checks; [DEMO_CONTROLS.md](DEMO_CONTROLS.md) documents commands.
 
 Introduce one remote demo process with three independently authenticated bot clients. Each follows a scheduled arrival stream; accepted exports are tracked separately from future submissions. Record planned and actual submission times, enforce bounded traffic and expose missed submissions or admission failures. Seeded schedules support replay.
 

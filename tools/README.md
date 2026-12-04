@@ -1,6 +1,6 @@
 # Operator tools
 
-For the interactive rebuild, [DEMO_DATA.md](../docs/DEMO_DATA.md) documents the new API-only fixture preparation, safe resume, CSV verification and render calibration modules. They run locally against an isolated Compose stack. Live traffic controls remain Gate 3 work.
+For the interactive rebuild, [DEMO_DATA.md](../docs/DEMO_DATA.md) documents the new API-only fixture preparation, safe resume, CSV verification and render calibration modules. They run locally against an isolated Compose stack. [DEMO_CONTROLS.md](../docs/DEMO_CONTROLS.md) documents the new thin demo-session.ps1 client and persistent private controller, verified locally in Gate 3. It does not yet control the historical EC2 deployment.
 
 For the existing EC2 presentation from Windows, follow the [live demo guide](../docs/LIVE_DEMO.md). `demo.ps1` configures authenticated current addresses, syncs helpers, checks readiness/timers, forwards browsers, runs repeated recovery/fixed/automatic scenarios, restores the baseline and downloads checksum-verified evidence. It uses the existing dedicated SSH key and does not require local AWS CLI or Kubernetes credentials. The Linux-side `demo_control.py` and `kubernetes_demo_support.py` preserve data and prevent overlapping operator mutations.
 

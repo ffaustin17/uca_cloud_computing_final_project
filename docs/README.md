@@ -6,12 +6,14 @@
 - [PROGRESS.md](PROGRESS.md): living milestone status, checks, limitations, handoff instructions.
 - [DEMO_REBUILD_PLAN.md](DEMO_REBUILD_PLAN.md): gated Compose development/rehearsal, release packaging, archival and fresh AWS K3s verification; interactive demo redesign without CI/CD or local Kubernetes.
 - [GATE1_BASELINE.md](GATE1_BASELINE.md): actual local source, real-service and browser baseline checks, isolation and cleanup; the local VM proposal is withdrawn.
-- [DEMO_CONTROL_CONTRACT.md](DEMO_CONTROL_CONTRACT.md): planned private controller API, live configuration acknowledgement, bot scheduling and operator fault boundaries.
+- [DEMO_CONTROL_CONTRACT.md](DEMO_CONTROL_CONTRACT.md): private controller API, live configuration acknowledgement, bot scheduling and planned operator fault boundaries.
 - [DEMO_DATA.md](DEMO_DATA.md): seeded Alice/Bob/Charlie histories, API-only preparation/resume, independent CSV verification and calibration commands.
+- [DEMO_CONTROLS.md](DEMO_CONTROLS.md): local live-session/publisher commands, setup, bounds and interruption handling.
+- [GATE3_RESULTS.md](GATE3_RESULTS.md): real-service live pacing, pause, drain, restart and lease-expiry evidence.
 - [GATE2_RESULTS.md](GATE2_RESULTS.md): verified fixture counts, rendering/model calibration, actual two-consumer overlap, tests and evidence.
 - [SYSTEM_GUIDE.md](SYSTEM_GUIDE.md): extensive end-to-end study guide with explained diagrams, terminology, actual deployment and alternative cloud designs.
 - [PRESENTATION_STORY.md](PRESENTATION_STORY.md): conceptual overview and presentation order, comparison with the shared architecture discussion, and when to choose alternative designs.
-- [PRESENTATION_HANDOFF.md](PRESENTATION_HANDOFF.md): standalone engineering PowerPoint build brief, demo-inclusive 20–25/12–15 minute routes, visual design and speaker-note requirements.
+- [PRESENTATION_HANDOFF.md](PRESENTATION_HANDOFF.md): standalone engineering PowerPoint build brief, demo-inclusive 20â€“25/12â€“15 minute routes, visual design and speaker-note requirements.
 - [Final presentation and saved-deck record](../tools/presentation/CONCISE_DECK.md): 32-slide scenario-to-design-to-demo-to-AWS sequence, editable diagrams, full narration and local fallback; original 43-slide preparation deck preserved.
 - [PRESENTATION_LEARNING_COMPANION.md](PRESENTATION_LEARNING_COMPANION.md): beginner-friendly explanations for all 32 slides, diagram walkthroughs, expanded talk-throughs and demo observations.
 - [LIVE_DEMO.md](LIVE_DEMO.md): current laptop/EC2 presentation instructions, repeatable helpers, timing and fallback.

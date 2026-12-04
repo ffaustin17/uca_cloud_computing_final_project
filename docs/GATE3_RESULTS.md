@@ -1,6 +1,6 @@
 # Gate 3 live control verification
 
-Executed locally December 3, 2026. [DEMO_CONTROLS.md](DEMO_CONTROLS.md) is the operator runbook. This gate verifies application/control behavior with Compose; it does not establish KEDA scaling or cloud capacity.
+Executed locally December 3, 2026. Implementation commit: 7bab789. [DEMO_CONTROLS.md](DEMO_CONTROLS.md) is the operator runbook. This gate verifies application/control behavior with Compose; it does not establish KEDA scaling or cloud capacity.
 
 ## Environment and isolation
 
@@ -21,7 +21,7 @@ The three fixture users retain ten jobs/2,268 original entries. Live checks used
 | Explicit resume and Stop | One additional request admitted; all 13 requests/27 tasks verified before Completed |
 | Publisher pause lease/control outage | Five-second pause expired while controller was stopped; publisher metrics independently showed unpaused/default settings |
 | Reconnection | Expired command reported expired; explicit defaults applied |
-| Session deadline | A five-second bounded session automatically drained and verified all accepted tasks on the final image |
+| Session deadline | A five-second bounded session automatically drained and verified seven accepted requests/twelve tasks on the final image |
 
 Commands returned actor-applied acknowledgements and released the terminal. Repeated identical HTTP command IDs/bodies returned their original acknowledgements; duplicate active-session starts returned 409. No accepted export POST was blindly retried. Controller-restart checks deliberately waited for admission to settle before restarting, while accepted exports remained unfinished. The ambiguous-admission boundary is covered by tests and preserved as uncertain instead of claimed recovered.
 
@@ -47,6 +47,14 @@ The first sandboxed Windows asyncio test run stalled creating its internal socke
 
 ## Remaining gates
 
-Actual publisher/broker outages, worker crash control and an independent restoration watchdog are Gate 4. Grafana panels/annotations are Gate 5. Kubernetes manifests/controller delivery and the 1–4-worker KEDA graph are verified in later AWS gates. Startup defaults remain available without the controller, and publisher pacing must remain fixed during the scaling comparison. The historical EC2 helper/deployment is unchanged; do not run its mutation scenarios alongside the new controller.
+Actual publisher/broker outages, worker crash control and an independent restoration watchdog are Gate 4. Grafana panels/annotations are Gate 5. Kubernetes manifests/controller delivery and the 1â€“4-worker KEDA graph are verified in later AWS gates. Startup defaults remain available without the controller, and publisher pacing must remain fixed during the scaling comparison. The historical EC2 helper/deployment is unchanged; do not run its mutation scenarios alongside the new controller.
 
 An ambiguous admission requires operator investigation using the durable journal and that user's export history; there is no discard/reset shortcut. Complete-session archives are retained locally in the controller volume. Model/deployment settings should accompany exported run evidence during the full Gate 6 rehearsal. No CPU-throughput, autoscaling or cloud-performance claim is drawn from these functional checks.
+
+## Final state and cleanup
+
+Final image ID: `sha256:b6de4aa37937557c632a0117eff9019c89776562ccd2cc95499b128ab18076af`. The closing image includes separate broker-observation freshness, so an old successful broker check cannot establish a fresh startup baseline. The final deadline run was repeated after that safeguard; the preceding run evidence was retained separately.
+
+Before shutdown: three users, ten jobs, 2,268 entries, 120 results with valid persisted SHA-256 checksums, zero unfinished tasks and zero unpublished records. Application queue `exports` had zero ready/unacknowledged messages and one consumer. Its DLQ was empty. Five messages in the separate disposable `exports.test` queue were retained from integration fixtures; they do not represent application backlog. The current controller session was Completed with publisher defaults restored.
+
+Stopped only the owned Compose project; application/controller volumes and evidence remain. The final docker ps inventory was empty. The engine was left in its pre-existing running state. No unrelated container or VM was changed. Thirteen sanitized evidence files have hashes in ignored `public-evidence-manifest.json`, tied to source commit 7bab789; private fixture/environment/token files are excluded. The next gate is independent recovery scenarios with bounded operator restoration.
