@@ -44,7 +44,34 @@ No application test is needed for remote configuration/documentation. No AWS act
 
 ## Current milestone
 
-Gate 8 scope/cost review is complete for the replacement operating envelope: the user approved USD 25 of credits, three m7i-flex.large nodes, up to 20 running hours per node and seven days of disks, staying on the Free plan. AWS access, the 16-vCPU quota and official window pricing are verified. [AWS_REBUILD.md](AWS_REBUILD.md) describes the separately prepared three-node template, unique compute-node bootstrap names, validation and step-by-step change-set command. No replacement instances or change set have been created; both old nodes remain stopped. Fresh seeded data replaces the old lab without a legacy migration/restore prerequisite. The frozen gate7-r4 application release is unchanged; actual K3s/KEDA deployment and remote adapter acceptance remain Gate 9/10 work.
+Gate 8 scope/cost review is complete for the replacement operating envelope: the user approved USD 25 of credits, three m7i-flex.large nodes, up to 20 running hours per node and seven days of disks, staying on the Free plan. The user created the exact reviewed CREATE change set; its status is CREATE_COMPLETE/AVAILABLE with 16 Add actions, exactly three EC2 instances, an exact template match and no validation-error events returned. It has not been executed and no replacement instances have launched. [AWS_REBUILD.md](AWS_REBUILD.md) records the plan and bootstrap. Both old nodes remain stopped. Fresh seeded data replaces the old lab without a legacy migration/restore prerequisite. The frozen gate7-r4 application release is unchanged; actual K3s/KEDA deployment and remote adapter acceptance remain Gate 9/10 work.
+
+## Replacement change-set review December 6 2026
+
+The user created review-three-nodes-20261206 for the new stack
+timesheet-demo-20261206 and supplied its returned Id. Read-only review of that
+exact ARN, ending db36362f-87d8-479e-9d36-b7c6418a6079, shows CREATE_COMPLETE and
+ExecutionStatus AVAILABLE. All sixteen resource changes are Add, including
+exactly Infrastructure, ComputeOne and ComputeTwo as EC2 instances. There are
+no Modify/Remove actions or replacements of existing resources.
+
+Scoped DescribeEvents returned successful CREATE_CHANGESET completion and no
+VALIDATION_ERROR events. This reports the returned findings, not a guarantee
+of runtime permissions/capacity or successful VM bootstrap. GetTemplate for
+the change set matches the reviewed local rebuild.yaml exactly after outer
+whitespace removal. Local file SHA-256:
+7d24533aeeb40088b0742091a25a55b921ecbe2eebd13c3b66221d963d76e925.
+Private raw change-set/template/events and summary remain ignored under
+artifacts/aws-rebuild-20261206/. No plan execution, new EC2 start or old-resource
+mutation was performed by the agent.
+
+Next presenter step: execute this exact reviewed change-set ARN under the
+existing USD 25 authorization, then return done/output. Next check is actual
+stack creation/status and resource IDs before SSH or bootstrap. The budget
+does not need reconfirmation. Only scope/runbook/progress JSON/docs changed;
+validate the JSON and git diff --check, then commit locally as
+docs: record reviewed AWS replacement change set. No application code changed
+and no application test or public push is required. Confirm clean Git status.
 
 ## Approved replacement preparation December 6 2026
 

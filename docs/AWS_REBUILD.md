@@ -48,8 +48,11 @@ are recorded in progress; offerings do not reserve capacity.
 
 The template passes cfn-lint 1.61.0, five shared lab.guard rules and three
 rebuild.guard rules. AWS ValidateTemplate accepted its structure. Bash syntax
-validation passed. CloudFormation change-set and service validation findings
-are not yet available; no replacement resources have been launched.
+validation passed. The user created the review change set on December 6. It is
+CREATE_COMPLETE/AVAILABLE with 16 Add actions, exactly three EC2 instances and no
+VALIDATION_ERROR events returned by scoped DescribeEvents. AWS's stored planned
+template matches the reviewed local file. The change set has not been executed;
+no replacement resources have been launched. Creation does not reserve capacity.
 
 An ignored local artifacts/aws-rebuild-20261206/parameters.json contains the
 operator's current public IPv4 /32, the existing dedicated ED25519 public key,
@@ -57,7 +60,7 @@ us-east-2a, the rechecked AMI and planned December 13 cleanup tag. No private ke
 is copied. Refresh the operator /32 if the laptop network/VPN changes. If launch
 is delayed, review the cleanup date against the agreed seven-day window.
 
-The next presenter step from the repository root is:
+The presenter created the reviewed plan with this command from the repository root:
 
 ```powershell
 aws cloudformation create-change-set `
@@ -72,10 +75,11 @@ aws cloudformation create-change-set `
 ```
 
 This creates a plan and REVIEW_IN_PROGRESS stack metadata. It does not launch
-VMs. Capture the returned change-set Id, wait for terminal status, and inspect
-DescribeChangeSet plus DescribeEvents scoped to that Id before execution. All
-resource actions must be Add, with exactly Infrastructure, ComputeOne and
-ComputeTwo as EC2 instances. No IAM capability is needed. Default CloudTrail
+VMs. DescribeChangeSet and DescribeEvents were inspected using the returned Id.
+All actions are Add, with exactly Infrastructure, ComputeOne and ComputeTwo as
+EC2 instances. The next presenter step is execution of that exact reviewed
+change-set ARN ending db36362f-87d8-479e-9d36-b7c6418a6079; then observe stack
+creation before attempting SSH/bootstrap. No IAM capability is needed. Default CloudTrail
 event history has limited retention; no dedicated trail was returned in the
 read-only inventory, so durable audit retention is not configured. Do not add
 paid logging services implicitly.
