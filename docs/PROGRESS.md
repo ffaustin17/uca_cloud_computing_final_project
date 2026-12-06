@@ -1,6 +1,18 @@
 # Progress and handoff
 
-Updated: 2026-12-04 (America/Chicago). Read PROJECT_SPEC.md for accepted intent; this file records actual execution.
+Updated: 2026-12-06 (America/Chicago). Read PROJECT_SPEC.md for accepted intent; this file records actual execution.
+
+## GitHub remote configured December 6 2026
+
+The user supplied https://github.com/ffaustin17/uca_cloud_computing_final_project.git
+for source delivery. Configured origin fetch/push URLs to that address without
+changing local branches or history. git ls-remote origin succeeded and advertised
+no refs: the repository is reachable and empty. The first restricted-network
+attempt failed with getaddrinfo thread startup; the local-shell retry succeeded.
+No commits, tags, releases or image assets were pushed. Tracked-file/history
+credential review and the initial push remain next publication steps. Only this
+progress record changed in the working tree; a local documentation commit follows.
+No application test is needed for remote configuration/documentation. No AWS action.
 
 ## Current milestone
 
