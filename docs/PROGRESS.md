@@ -44,7 +44,63 @@ No application test is needed for remote configuration/documentation. No AWS act
 
 ## Current milestone
 
-Gate 8 local preparation is complete; cloud scope/cost review is in progress. AWS access was restored December 6 using CLI 2.43.3 and the correct school-associated project. Both old instances are stopped. The user confirmed the Free plan is active with USD 118.369888 remaining credits, m7i-flex.large is eligible, and the regional Standard On-Demand quota is 16 vCPUs. Proposed replacement: three m7i-flex.large nodes (one infrastructure and two compute) supporting one-to-four worker pods. The user accepted up to 20 running hours per node and seven days of disk storage as estimation inputs. A new credit allowance and resource creation remain pending the concrete scope review. Fresh seeded data replaces the old lab; legacy migration/restore is no longer a blocking requirement. The frozen gate7-r4 release is unchanged. Live K3s/KEDA acceptance and deployment adapter work remain open.
+Gate 8 scope/cost review is complete for the replacement operating envelope: the user approved USD 25 of credits, three m7i-flex.large nodes, up to 20 running hours per node and seven days of disks, staying on the Free plan. AWS access, the 16-vCPU quota and official window pricing are verified. [AWS_REBUILD.md](AWS_REBUILD.md) describes the separately prepared three-node template, unique compute-node bootstrap names, validation and step-by-step change-set command. No replacement instances or change set have been created; both old nodes remain stopped. Fresh seeded data replaces the old lab without a legacy migration/restore prerequisite. The frozen gate7-r4 application release is unchanged; actual K3s/KEDA deployment and remote adapter acceptance remain Gate 9/10 work.
+
+## Approved replacement preparation December 6 2026
+
+The user raised the proposed replacement allowance to USD 25 and confirmed it.
+This authorizes the recorded three-node envelope, not a Paid upgrade or added
+managed services. Runtime remains 20 hours per node; disks remain seven days.
+The earlier USD 20 proposal and pending-approval language below are historical.
+
+Prepared infra/aws/rebuild.yaml as a separate fresh stack on 10.81.0.0/16,
+with one infrastructure/server and two compute agents, 40+20+20 GiB encrypted
+gp3, operator /32 SSH, private node-group traffic, IMDSv2/hop limit 1, no instance
+profile and the two-hour guest stop timer. The original lab.yaml is unchanged.
+Retain policies and DeleteOnTermination=true remain explicit: terminate recorded
+instances before deleting the dedicated network stack. Actual retirement of
+the old stack is still a separately sequenced step, with root data loss recorded.
+
+Bootstrap accepts an optional fourth node-name argument. It validates the name
+and preserves historical defaults; fresh compute agents use timesheet-compute-1
+and timesheet-compute-2 with the shared lab-role=compute placement label. This
+prevents both agents attempting to register as the same timesheet-compute node.
+No old node was bootstrapped or modified. Frozen application images are unchanged.
+
+The pinned Canonical AMI was rechecked as available, eligible and x86_64. The old
+stack is CREATE_COMPLETE; no stack with the new name was returned. No dedicated
+CloudTrail trails were returned, so durable audit retention is not configured;
+default event history is limited. No paid logging was enabled. Prepared ignored
+artifacts/aws-rebuild-20261206/parameters.json with the current operator /32,
+existing public SSH key, selected AZ/AMI and December 13 cleanup tag. No private
+key was copied or displayed. Refresh /32/date if access or launch timing changes.
+
+Validation so far: cfn-lint 1.61.0 passed; five lab.guard and three rebuild.guard
+rules passed; AWS ValidateTemplate accepted the structure; Git Bash syntax
+check passed outside the restricted Windows sandbox. The first pinned-tool
+attempt was blocked by sandbox cache permissions; the normal-user cache lacked
+the pinned cfn-lint package, so the previously authorized isolated version was
+retrieved. An initial new Guard count clause used invalid syntax; assigning the
+count to a variable fixed it before the passing run. Service change-set findings
+and all actual VM/cluster behavior remain untested. No cloud resources changed.
+
+Two negative policy checks passed: an added fourth VM and a 200 GiB compute
+root were rejected by the intended rules. The initial verification harness
+expected Guard exit code 2; this build returns 19 for noncompliance, so the
+harness now checks nonzero status plus the specific failed rule. Uppercase and
+overlength node names were rejected before privileged bootstrap actions. Forty
+relative documentation links resolve, the review worksheet parses, and git
+diff --check passes. Changes are limited to the new infrastructure template/
+policy, optional bootstrap node naming and synchronized scope/runbook docs;
+application behavior and frozen bundle are unchanged. Local commit boundary:
+feat: prepare approved three-node AWS demo infrastructure. Confirm clean Git
+status after commit; no public push is authorized by this budget confirmation.
+
+Next presenter step: create the CREATE-type review change set using AWS_REBUILD.md,
+then return its Id. Inspect terminal status, Add-only resource changes and scoped
+DescribeEvents validation before launch. No repeat budget approval is needed.
+Next engineering work: source/image delivery on all three nodes, unique bootstrap,
+live new-demo installation/operator adapters, then real KEDA one-to-four acceptance.
 
 ## AWS access and replacement review December 6 2026
 

@@ -186,7 +186,9 @@ Gate 8 local preparation is recorded in [GATE8_REVIEW.md](GATE8_REVIEW.md).
 Authenticated AWS access and read-only inventory succeeded December 6. Three
 m7i-flex.large nodes are proposed; the user accepted 20 running hours per node
 and seven days of disks for estimation. Official pricing succeeded with one
-explicitly unpriced KMS line. Review the concrete credit allowance and retirement
-scope, then prepare the reviewed three-node deployment; no creation has occurred.
+explicitly unpriced KMS line. The user approved a USD 25 replacement allowance.
+The separately validated three-node template and next change-set command are in
+[AWS_REBUILD.md](AWS_REBUILD.md). Review the change set and its service findings
+before launch; no replacement creation or old-node termination has occurred.
 Preserve Gate 6/7 evidence. Actual Kubernetes rollout/KEDA acceptance remains
 Gate 9/10 work under the agreed cloud scope.

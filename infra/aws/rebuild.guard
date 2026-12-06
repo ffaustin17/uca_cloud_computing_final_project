@@ -1,0 +1,19 @@
+# Apply alongside lab.guard. Bound this approved replacement to exactly three VMs.
+let rebuild_nodes = Resources.*[ Type == 'AWS::EC2::Instance' ]
+
+rule approved_rebuild_node_count {
+  let node_count = count(%rebuild_nodes)
+  %node_count == 3
+}
+
+rule approved_rebuild_storage {
+  Resources.Infrastructure.Properties.BlockDeviceMappings[0].Ebs.VolumeSize == 40
+  Resources.ComputeOne.Properties.BlockDeviceMappings[0].Ebs.VolumeSize == 20
+  Resources.ComputeTwo.Properties.BlockDeviceMappings[0].Ebs.VolumeSize == 20
+  %rebuild_nodes.Properties.BlockDeviceMappings.*.Ebs.DeleteOnTermination == true
+}
+
+rule dedicated_rebuild_network {
+  Resources.Vpc.Properties.CidrBlock == '10.81.0.0/16'
+  Resources.Subnet.Properties.CidrBlock == '10.81.1.0/24'
+}

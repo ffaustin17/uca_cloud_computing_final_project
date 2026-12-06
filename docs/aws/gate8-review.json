@@ -1,5 +1,5 @@
 {
-  "status": "AWS access and pricing verified; replacement credit allowance pending",
+  "status": "USD 25 replacement allowance approved; fresh template locally validated; CREATE change set next",
   "review_date": "2026-12-06",
   "region": "us-east-2",
   "profile": "timesheet-lab",
@@ -51,7 +51,7 @@
   "standard_ondemand_vcpu_quota_user_verified": 16,
   "m7i_flex_large_user_verified": {"free_tier_eligible": true, "vcpus": 2, "memory_gib": 8},
   "offered_availability_zones_verified": ["us-east-2a", "us-east-2b", "us-east-2c"],
-  "proposed_new_lab_envelope": {"run_hours_per_node": 20, "storage_days": 7, "source": "user accepted estimation window December 6; credit allowance and creation still pending"},
+  "proposed_new_lab_envelope": {"run_hours_per_node": 20, "storage_days": 7, "source": "user accepted operating window and USD 25 credit allowance December 6; step-by-step deployment follows"},
   "pricing": {
     "rate_type": "BEFORE_DISCOUNTS",
     "basis": "carry forward the user's public On-Demand preference",
@@ -63,13 +63,26 @@
     "usage_validation": "OK: 7 lines checked",
     "window": "seven days in December 2026; 60 total instance-hours; 744-hour December storage proration",
     "unpriced_line": "awskms / us-east-2-KMS-Requests: pricing API returned zero despite chargeable catalog usage",
-    "proposed_new_credit_allowance_usd": 20,
-    "new_spending_authorized": false,
+    "approved_new_credit_allowance_usd": 25,
+    "new_spending_authorized": true,
     "included_review": ["compute", "gp3 storage including stopped periods", "in-use public IPv4", "old-lab retained-storage overlap", "internet egress", "applicable encryption requests"],
     "baseline": "included gp3 IOPS/throughput; one AZ; no NAT gateway, load balancer, EKS, managed database, ECR, object-storage backup or paid telemetry added"
   },
   "data_disposition_proposal": "user accepted fresh versioned bot fixtures, no legacy migration/restore prerequisite; preserve collected local evidence; old database and December 3 raw remote runs remain unarchived",
   "retirement": "only exact old project resources under recorded scope; root data loss accepted in fresh-start direction; no deletion executed; exact teardown order pending",
+  "deployment_preparation": {
+    "template": "infra/aws/rebuild.yaml",
+    "stack_name": "timesheet-demo-20261206",
+    "change_set_name": "review-three-nodes-20261206",
+    "change_set_created": false,
+    "resources_launched": false,
+    "local_validation": "cfn-lint 1.61.0 passed; five shared Guard and three rebuild Guard rules passed",
+    "aws_validate_template": "passed; service change-set findings still pending",
+    "parameters_ignored": "artifacts/aws-rebuild-20261206/parameters.json",
+    "planned_cleanup_tag": "2026-12-13",
+    "fresh_data": true,
+    "legacy_stack_unchanged": true
+  },
   "source_urls": [
     "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html",
     "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html",

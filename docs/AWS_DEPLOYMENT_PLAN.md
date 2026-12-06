@@ -1,5 +1,12 @@
 # K3s on EC2 deployment plan
 
+December 6 replacement: [AWS_REBUILD.md](AWS_REBUILD.md) records the approved
+USD 25 allowance, three m7i-flex.large nodes, 20 running hours each and seven
+days of storage. Its separate rebuild.yaml template is being validated for the
+new demo. The original two-node scope and historical pricing failure below
+remain history; the replacement has a successful official estimate in
+[GATE8_REVIEW.md](GATE8_REVIEW.md). No new instances have been launched.
+
 Prepared 2026-12-01 (America/Chicago), continuing the AWS Agent Toolkit checkpoint. The user subsequently authorized deployment within **USD 20 of credits**, staying on the Free plan and retaining the scope below. The dedicated EC2/K3s application and live functional checks passed; both nodes are now **stopped** at the user's request, with storage retained. Evidence is recorded in [PROGRESS.md](PROGRESS.md). Repeated comparative performance trials remain pending. The accepted course baseline remains VirtualBox Ubuntu + K3s; instructor acceptance is needed before EC2 becomes the primary evaluation environment.
 
 ## AWS MCP connection

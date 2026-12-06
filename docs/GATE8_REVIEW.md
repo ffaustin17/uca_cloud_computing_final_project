@@ -12,8 +12,8 @@ No owned snapshots or allocated Elastic IPs were returned in the live inventory.
 The proposed replacement is three m7i-flex.large nodes: infrastructure/server
 plus two compute/agents, encrypted 40+20+20 GiB gp3 roots. The user accepted
 20 running hours per node and seven days of disk storage for estimation. Official
-pricing succeeded below; a proposed USD 20 replacement credit allowance remains
-pending. Creation is not yet approved. This allowance is an operator stop/review
+pricing succeeded below; the user approved a USD 25 replacement credit allowance
+on December 6. Deployment proceeds one step at a time in chat. This allowance is an operator stop/review
 threshold, not an AWS-enforced dollar cutoff. Stop between sessions; preserve a
 two-hour guest shutdown guard per boot; remove demo resources after the agreed
 seven-day window. Use one AZ, private node traffic and operator SSH tunnels.
@@ -36,7 +36,8 @@ December window: three VMs at 20 hours each, 80 GiB new storage for 168 hours,
 and zero/two/seven days of legacy 60 GiB storage overlap (Low/Mid/High).
 December storage is prorated against 744 hours. Internet egress is assumed at
 1/5/20 GiB; no credit deduction or tax calculation is included. KMS is explicitly
-unpriced in the report. The new allowance has not been authorized.
+unpriced in the report. The user subsequently approved the USD 25 allowance;
+this changes the spending bound, not the estimate inputs or result.
 
 > The most likely bill is about $8.25/month, with a plausible range of $7.58 - $10.37.
 >

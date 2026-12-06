@@ -1,5 +1,10 @@
 # Temporary EC2 K3s lab
 
+For the approved December 6 replacement, use [the fresh three-node runbook](../../docs/AWS_REBUILD.md)
+and rebuild.yaml. Its USD 25 allowance, one-to-four-worker demo and separate
+network supersede the historical scope below for the new deployment. lab.yaml
+and the two-node application commands below describe the retained original lab.
+
 This directory implements the [deployment plan](../../docs/AWS_DEPLOYMENT_PLAN.md). Read [progress](../../docs/PROGRESS.md) for actual execution: passing validation does not mean instances or workloads are running.
 
 For presenting the existing deployment, use the [live demo guide](../../docs/LIVE_DEMO.md). It covers current-address configuration, the trusted laptop SSH/browser connection, timer checks, repeatable recovery/fixed/automatic helpers, evidence export and stopping the existing nodes. Rebuilding the infrastructure is unnecessary for rehearsals.
@@ -34,7 +39,7 @@ Parameters: a valid operator public IPv4 `/32`, dedicated ED25519 **public** key
 
 After instances pass status checks, independently compare each SSH ED25519 host fingerprint with its EC2 console output before adding it to a dedicated known-hosts file. Use `StrictHostKeyChecking=yes` thereafter. Pin/checksum-verify K3s v1.36.6+k3s1 on both nodes. Discover the actual private address/interface; never copy VirtualBox's enp0s8/.10 configuration. Disable unused Traefik/ServiceLB for tunnel-only access. Transfer a protected join token without printing it. Label nodes before the first PVC binds.
 
-`bootstrap-node.sh` implements that pinned installation and refuses to replace a different binary/configuration. Run as root with `infrastructure PRIVATE_IP`, or `compute PRIVATE_IP SERVER_PRIVATE_IP` after securely installing `/etc/rancher/k3s/join-token`. Tokens/kubeconfigs remain secret. Both nodes must be Ready before application deployment.
+`bootstrap-node.sh` implements that pinned installation and refuses to replace a different binary/configuration. Run as root with `infrastructure PRIVATE_IP`, or `compute PRIVATE_IP SERVER_PRIVATE_IP [NODE_NAME]` after securely installing `/etc/rancher/k3s/join-token`. Supply a different fourth-argument node name for each agent in a multi-agent pool; the shared compute role remains its placement label. Tokens/kubeconfigs remain secret. All intended nodes must be Ready before application deployment.
 
 Transfer tracked source and verified linux/amd64 image archive to both nodes, import images, generate independent application secrets privately, and wait for migrations before application traffic. Three overlays share the same placement, monitoring and metadata policy:
 

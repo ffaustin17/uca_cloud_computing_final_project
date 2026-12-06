@@ -1,5 +1,11 @@
 # System architecture and navigation
 
+The [fresh AWS rebuild](AWS_REBUILD.md) is approved for one infrastructure VM
+and two compute agents hosting one-to-four worker pods. Its separate three-node
+template is prepared; live deployment and KEDA acceptance remain pending. The
+earlier one-to-two-worker/two-VM baseline below remains the historical cloud
+implementation until replacement acceptance.
+
 [Release packaging and installation](RELEASE.md) covers source-matched image
 archives, isolated Compose installation/update, version verification and staged
 Kubernetes deployment artifacts. Runtime Kubernetes execution remains a later gate.

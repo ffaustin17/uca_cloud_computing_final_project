@@ -5,8 +5,12 @@ set -euo pipefail
 role=${1:?infrastructure or compute}
 private_ip=${2:?private node IPv4}
 server_ip=${3:-}
+node_name=${4:-timesheet-$role}
 version='v1.36.6+k3s1'
 case "$role" in infrastructure|compute) ;; *) echo 'Invalid lab role' >&2; exit 2 ;; esac
+# A shared compute role selects worker placement; the Kubernetes node identity
+# must be distinct when two agents join the same server.
+[[ ${#node_name} -le 63 && "$node_name" =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?$ ]] || { echo 'Invalid node name' >&2; exit 2; }
 [[ $EUID == 0 ]] || { echo 'Run through sudo' >&2; exit 2; }
 interface=$(ip -o -4 addr show | awk -v address="$private_ip/" 'index($4,address)==1 {print $2}')
 [[ -n "$interface" && "$interface" != *$'\n'* ]] || { echo 'Private interface not uniquely found' >&2; exit 2; }
@@ -32,7 +36,7 @@ printf 'net.ipv4.ip_forward=1\nnet.bridge.bridge-nf-call-iptables=1\n' > /etc/sy
 sysctl -p /etc/sysctl.d/90-timesheet-k3s.conf
 install -d -m 0700 /etc/rancher/k3s
 cat > "$staging/config.yaml" <<EOF
-node-name: timesheet-$role
+node-name: $node_name
 node-ip: $private_ip
 flannel-iface: $interface
 node-label:
