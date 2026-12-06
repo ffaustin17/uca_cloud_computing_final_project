@@ -44,7 +44,67 @@ No application test is needed for remote configuration/documentation. No AWS act
 
 ## Current milestone
 
-Gate 8 local preparation is complete; Gate 8 itself remains open. Authenticated AWS work is pending at the user's explicit request. The saved session returns LoginRefreshRequired and CLI 2.26.1 cannot read its login_session profile. No cloud resource was changed. [GATE8_REVIEW.md](GATE8_REVIEW.md) provides the verified local findings, exact remote archive procedure and two unpriced capacity candidates. Read-only PostgreSQL capture and safe tar verification pass eleven unit tests and a real snapshot/dump/restore rehearsal with a concurrent write, using a local Gate 7 copy. The frozen gate7-r4 release is unchanged. Remote December 3 evidence, actual legacy backup/restore, live resource/credit inventory, pricing and concrete replacement approval remain open.
+Gate 8 local preparation is complete; cloud scope/cost review is in progress. AWS access was restored December 6 using CLI 2.43.3 and the correct school-associated project. Both old instances are stopped. The user confirmed the Free plan is active with USD 118.369888 remaining credits, m7i-flex.large is eligible, and the regional Standard On-Demand quota is 16 vCPUs. Proposed replacement: three m7i-flex.large nodes (one infrastructure and two compute) supporting one-to-four worker pods. The user accepted up to 20 running hours per node and seven days of disk storage as estimation inputs. A new credit allowance and resource creation remain pending the concrete scope review. Fresh seeded data replaces the old lab; legacy migration/restore is no longer a blocking requirement. The frozen gate7-r4 release is unchanged. Live K3s/KEDA acceptance and deployment adapter work remain open.
+
+## AWS access and replacement review December 6 2026
+
+The user updated AWS CLI to 2.43.3 and authorized aws login for timesheet-lab.
+The first browser opened the wrong Chrome identity; manual remote login through
+the school Chrome profile succeeded. STS identity and lookup of the two exact
+legacy instance IDs verified the expected project. No authorization code or
+credentials belong in Git. Private sign-in artifacts stay ignored.
+
+The user supplied read-only CLI output showing an ACTIVE FREE plan, credits
+118.369888 USD, expiration June 1, 2027 at 06:05:53 UTC, and an applied Standard
+On-Demand quota of 16 vCPUs in us-east-2. The eligible-type listing includes
+m7i-flex.large (2 vCPUs, 8 GiB). Live offerings include us-east-2a/b/c; this does
+not reserve capacity or prove a future launch will succeed.
+
+Read-only regional EC2 inventory confirms the two old m7i-flex.large instances
+remain stopped. Infrastructure root is vol-0a89c5227b1c8b9f2 (40 GiB) and compute
+root is vol-0a1bd27c1a85ee398 (20 GiB), both encrypted gp3 with
+DeleteOnTermination=true. No owned snapshots or allocated Elastic IPs were
+returned. Keep unrelated/default-network resources outside retirement scope.
+
+The user accepted a cost-estimation window of 20 running hours per replacement
+VM and seven days of storage, with stopping between sessions and deletion after
+the demo. Proposed topology is one infrastructure/server and two compute/agent
+m7i-flex.large nodes: six vCPUs total, 24 GiB memory, encrypted gp3 roots
+40+20+20 GiB. This supplies four vCPUs of worker-pool capacity for four 500m
+worker requests while leaving node-service headroom. Worker count remains pod
+count, independent of the three fixed VMs. Paid upgrade is not authorized.
+
+The latest user direction accepts retiring the old cluster and generating fresh
+demo fixtures. Legacy database migration/restore is not required to proceed;
+the December 3 raw remote evidence remains uncollected, and the old roots would
+be lost on termination. Previously collected local archives are preserved.
+
+Pricing work uses the current official AWS estimation scripts, an isolated
+boto3 1.44.19 runtime with the login-provider CRT dependency, public On-Demand
+rate preference, and live service-code enumeration. Private inputs/output are
+under artifacts/aws-cost-20261206/. Catalog enumeration succeeded (including
+108,413 EC2 line items), and all seven selected usage lines passed the official
+usage validator. The official report succeeded with BEFORE_DISCOUNTS. Its full
+report and partial-window caveat are recorded in GATE8_REVIEW.md; one KMS line
+was explicitly excluded after the pricing API returned zero for chargeable
+catalog usage. The report's default monthly heading does not change its inputs:
+this is 60 total VM-hours over a seven-day December window. It includes assumed
+1/5/20 GiB egress and legacy-root overlap of zero/two/seven days; the latter
+high case is conservative estimation, not approval to extend legacy retention.
+
+First enumeration attempt failed because the isolated SDK lacked botocore[crt];
+adding that login-provider dependency fixed the repeat. No credential export
+or alternate authentication was needed. No instance was created, started,
+terminated or changed; no billing/plan setting changed. Proposed new credit
+allowance is USD 20, pending the user's scope decision. Documentation changes
+are the only tracked changes; no application test is needed for unchanged runtime
+code. JSON validation, full diff review and git diff --check passed. Commit
+boundary: docs: record authenticated AWS scope and priced replacement window.
+Confirm clean status after the local commit; nothing from this review is pushed.
+
+Next: agree the concrete credit allowance, teardown window and exact retirement
+scope; adapt/review the fresh
+three-node deployment before launch, then verify actual K3s/KEDA behavior.
 
 ## Gate 8 local preparation December 4 2026
 

@@ -1,5 +1,72 @@
 # Gate 8 local preparation and pending cloud review
 
+## December 6 superseding decisions
+
+AWS access is now restored through CLI 2.43.3 and timesheet-lab in us-east-2.
+The Free plan is ACTIVE with user-verified USD 118.369888 credits; the applied
+Standard On-Demand quota is 16 vCPUs. m7i-flex.large is listed eligible and
+offered in all three regional AZs. The two original instances remain stopped,
+with their encrypted 40+20 GiB gp3 roots attached and DeleteOnTermination=true.
+No owned snapshots or allocated Elastic IPs were returned in the live inventory.
+
+The proposed replacement is three m7i-flex.large nodes: infrastructure/server
+plus two compute/agents, encrypted 40+20+20 GiB gp3 roots. The user accepted
+20 running hours per node and seven days of disk storage for estimation. Official
+pricing succeeded below; a proposed USD 20 replacement credit allowance remains
+pending. Creation is not yet approved. This allowance is an operator stop/review
+threshold, not an AWS-enforced dollar cutoff. Stop between sessions; preserve a
+two-hour guest shutdown guard per boot; remove demo resources after the agreed
+seven-day window. Use one AZ, private node traffic and operator SSH tunnels.
+
+The user explicitly prefers a fresh disposable deployment with newly seeded
+data and accepts retiring the old cluster. **Legacy migration, a remote archive
+session and legacy restore verification are no longer replacement prerequisites.**
+Already collected local evidence remains preserved. The December 3 raw remote
+evidence and actual old database have not been archived; termination would lose
+those roots. The archive sequence and older proposals below are historical
+preparation, available if preservation is separately requested. These decisions
+supersede their former mandatory gate/retirement conditions. See PROGRESS.md for
+current execution and pending scope approval. No cloud resource has been changed.
+
+## December 6 official estimate
+
+The following report is copied verbatim from the official render_report.py.
+Despite the script's fixed monthly label, the supplied usage is the seven-day
+December window: three VMs at 20 hours each, 80 GiB new storage for 168 hours,
+and zero/two/seven days of legacy 60 GiB storage overlap (Low/Mid/High).
+December storage is prorated against 744 hours. Internet egress is assumed at
+1/5/20 GiB; no credit deduction or tax calculation is included. KMS is explicitly
+unpriced in the report. The new allowance has not been authorized.
+
+> The most likely bill is about $8.25/month, with a plausible range of $7.58 - $10.37.
+>
+> Top cost drivers:
+> 1. AmazonEC2: $7.50 (91%)
+> 2. AWSDataTransfer: $0.45 (5%)
+> 3. AmazonVPC: $0.30 (4%)
+>
+> Monthly cost estimate (public on-demand rates, us-east-2)
+>
+> | Service | Low | Mid | High | % of total |
+> |---|---|---|---|---|
+> | AmazonEC2 | $7.19 | $7.50 | $8.27 | 91% |
+> | AWSDataTransfer | $0.09 | $0.45 | $1.80 | 5% |
+> | AmazonVPC | $0.30 | $0.30 | $0.30 | 4% |
+> | **Total** | **$7.58** | **$8.25** | **$10.37** | **100%** |
+>
+> Not included in the total:
+> - awskms / us-east-2-KMS-Requests: the pricing API returned $0 for usage the Price List charges for, so no cost
+>
+> Saved this estimate as cost-estimate-request-20261206-134301.json and cost-estimate-priced-20261206-134301.json.
+> Each line's usage, cost and assumption is in cost-estimate-priced-20261206-134301.json.
+
+Seven selected usage lines passed the official validator. Catalog enumeration
+succeeded using isolated boto3 1.44.19 with botocore[crt] for the login provider.
+Private requests, catalog, raw inventory and priced report remain ignored under
+artifacts/aws-cost-20261206/. No provisioning or deletion occurred.
+
+## December 4 historical preparation
+
 Updated December 4, 2026, America/Chicago. Local preparation is complete;
 **Gate 8 remains open**. The user explicitly chose to leave AWS access pending.
 No instance, volume, stack, billing setting or project plan was changed. The

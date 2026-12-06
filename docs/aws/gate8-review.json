@@ -1,6 +1,6 @@
 {
-  "status": "local preparation complete; AWS access pending at user request",
-  "review_date": "2026-12-04",
+  "status": "AWS access and pricing verified; replacement credit allowance pending",
+  "review_date": "2026-12-06",
   "region": "us-east-2",
   "profile": "timesheet-lab",
   "release": {"version": "gate7-r4", "source_revision": "5b17763934a660014183ca6d2125ad5c742c2130"},
@@ -10,10 +10,15 @@
     "compute_instance": "i-0c50f15363d05f7c2",
     "historical_type": "m7i-flex.large",
     "historical_root_gib": [40, 20],
-    "live_states_verified": false,
-    "volume_ids_verified": false,
+    "live_states_verified": true,
+    "live_states": ["stopped", "stopped"],
+    "volume_ids_verified": true,
+    "root_volumes": ["vol-0a89c5227b1c8b9f2", "vol-0a1bd27c1a85ee398"],
+    "delete_on_termination": true,
     "original_credit_allowance_usd": 20,
     "current_usage_and_credits_verified": false,
+    "plan_and_credits_user_verified": {"plan": "FREE", "status": "ACTIVE", "credits_usd": 118.369888, "expiration_utc": "2027-06-01T06:05:53.607000+00:00"},
+    "dated_cost_explorer_usage_verified": false,
     "recorded_cleanup_date": "2026-12-08"
   },
   "archive_session_proposal": {
@@ -22,7 +27,7 @@
     "compute": "keep stopped after confirming actual state",
     "new_cloud_resources": 0,
     "guard": "verify existing boot shutdown timer; stop started instance after export",
-    "execution": "pending restored access and live scope/usage check"
+    "execution": "historical optional procedure; legacy archive/restore no longer blocks fresh replacement"
   },
   "candidate_options": [
     {
@@ -42,17 +47,29 @@
       "eligibility": "m7i-flex.large appears in current public list; live Region offerings, quota and permission still required"
     }
   ],
-  "proposed_new_lab_envelope": {"run_hours_per_node": 20, "storage_days": 7, "source": "planning proposal only; not approved"},
+  "selected_candidate_for_review": "three m7i-flex.large nodes; one infrastructure and two compute",
+  "standard_ondemand_vcpu_quota_user_verified": 16,
+  "m7i_flex_large_user_verified": {"free_tier_eligible": true, "vcpus": 2, "memory_gib": 8},
+  "offered_availability_zones_verified": ["us-east-2a", "us-east-2b", "us-east-2c"],
+  "proposed_new_lab_envelope": {"run_hours_per_node": 20, "storage_days": 7, "source": "user accepted estimation window December 6; credit allowance and creation still pending"},
   "pricing": {
     "rate_type": "BEFORE_DISCOUNTS",
     "basis": "carry forward the user's public On-Demand preference",
-    "estimate_produced": false,
+    "estimate_produced": true,
+    "evidence_directory_ignored": "artifacts/aws-cost-20261206",
+    "request": "cost-estimate-request-20261206-134301.json",
+    "priced_result": "cost-estimate-priced-20261206-134301.json",
+    "report": "cost-estimate-report.md",
+    "usage_validation": "OK: 7 lines checked",
+    "window": "seven days in December 2026; 60 total instance-hours; 744-hour December storage proration",
+    "unpriced_line": "awskms / us-east-2-KMS-Requests: pricing API returned zero despite chargeable catalog usage",
+    "proposed_new_credit_allowance_usd": 20,
     "new_spending_authorized": false,
     "included_review": ["compute", "gp3 storage including stopped periods", "in-use public IPv4", "old-lab retained-storage overlap", "internet egress", "applicable encryption requests"],
     "baseline": "included gp3 IOPS/throughput; one AZ; no NAT gateway, load balancer, EKS, managed database, ECR, object-storage backup or paid telemetry added"
   },
-  "data_disposition_proposal": "retain and restore-verify legacy backup privately; generate fresh versioned bot fixtures for replacement lab",
-  "retirement": "after verified remote archives, database restore, exact IDs, reviewed scope and replacement acceptance; no deletion executed",
+  "data_disposition_proposal": "user accepted fresh versioned bot fixtures, no legacy migration/restore prerequisite; preserve collected local evidence; old database and December 3 raw remote runs remain unarchived",
+  "retirement": "only exact old project resources under recorded scope; root data loss accepted in fresh-start direction; no deletion executed; exact teardown order pending",
   "source_urls": [
     "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html",
     "https://docs.aws.amazon.com/ec2/latest/instancetypes/co.html",

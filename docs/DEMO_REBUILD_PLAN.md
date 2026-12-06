@@ -136,20 +136,30 @@ Run checks appropriate to the final changes, including OpenAPI freshness when af
 
 **Exit evidence:** a checksummed release with passing Compose installation/update checks, correct identity reporting and validated cloud deployment artifacts. Actual Kubernetes rollout remains Gate 9 evidence.
 
-## Gate 8 Archive and review replacement scope
+## Gate 8 Review replacement scope
 
 Local preparation completed December 4; [GATE8_REVIEW.md](GATE8_REVIEW.md) records
-archive checks, tested snapshot/restore tools and unpriced capacity candidates.
-The user left authenticated AWS access pending. Remote evidence/backup, actual
-legacy restore, live inventory/credits and resource/cost approval remain open.
+archive checks, tested snapshot/restore tools and replacement capacity review.
+AWS access was restored December 6. The user accepted fresh seeded data and
+retirement of the old cluster without a required migration/legacy restore.
 
-Before retiring the old lab, export its latest remote evidence and create a database backup. The locally observed evidence archive on December 3 was still the December 1 archive; pasted December 3 summaries do not substitute for exporting those raw runs. Starting old nodes briefly for archival is a separate, recorded cloud operation within the agreed allowance.
+Preserve the already collected local archives. Record that December 3 raw remote
+evidence and the actual old database remain unarchived; pasted summaries are not
+raw evidence. Additional archival is available if requested, without blocking
+the accepted fresh deployment. Starting old nodes briefly for archival would
+remain a separate, recorded cloud operation within the agreed allowance.
 
-Check archive contents/checksums and restore the database backup into an isolated local PostgreSQL instance. Inventory exact old instance/volume/stack identities and decide which user data should be restored versus regenerated fixtures. Record the intended retirement order and handling of retained resources. The old template deletes root volumes on explicit instance termination.
+Inventory exact old instance/volume/stack identities. Use newly generated bot
+fixtures in the replacement. Record the intended retirement order and handling
+of retained resources. The old template deletes root volumes on explicit
+instance termination; no old user data is promised to survive that operation.
 
 Review a concrete replacement plan in us-east-2: infrastructure about two vCPU/eight GiB; compute about four vCPU/at least eight GiB, with exact types selected from current compatibility, plan eligibility and pricing. Include disks, running hours, temporary overlap, retained storage, shutdown guards and cleanup dates. Account for the original USD 20 credit allowance and usage already incurred; a larger replacement configuration is not covered by an assumed new allowance.
 
-**Exit evidence:** verified archives and restored backup, exact resource scope, reviewed cost/credit bounds, retirement plan and authorization for the specified cloud actions. Prepare everything reviewable before requesting any required spending or destructive-action approval.
+**Exit evidence:** preserved local evidence, explicit legacy-data disposition,
+exact resource scope, reviewed cost/credit bounds, retirement plan and authorization
+for the specified cloud actions. Prepare everything reviewable before requesting
+any required spending or destructive-action approval.
 
 ## Gate 9 Provision and deploy from scratch
 
@@ -173,8 +183,10 @@ Gate 7 is complete: frozen gate7-r4 release, fresh Compose installation/update,
 failure recovery, preservation, backup restore, static Kubernetes checks and
 verified shutdown are recorded in [GATE7_RESULTS.md](GATE7_RESULTS.md).
 Gate 8 local preparation is recorded in [GATE8_REVIEW.md](GATE8_REVIEW.md).
-Authenticated AWS work remains pending at the user's request. On an authorized
-resume, archive/restore old-cloud evidence and data, inventory exact resources,
-and review replacement sizing, spending/credit bounds and retirement scope.
+Authenticated AWS access and read-only inventory succeeded December 6. Three
+m7i-flex.large nodes are proposed; the user accepted 20 running hours per node
+and seven days of disks for estimation. Official pricing succeeded with one
+explicitly unpriced KMS line. Review the concrete credit allowance and retirement
+scope, then prepare the reviewed three-node deployment; no creation has occurred.
 Preserve Gate 6/7 evidence. Actual Kubernetes rollout/KEDA acceptance remains
 Gate 9/10 work under the agreed cloud scope.
