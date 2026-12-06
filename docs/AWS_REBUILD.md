@@ -52,10 +52,11 @@ validation passed. The user created the review change set on December 6. It is
 CREATE_COMPLETE/AVAILABLE with 16 Add actions, exactly three EC2 instances and no
 VALIDATION_ERROR events returned by scoped DescribeEvents. AWS's stored planned
 template matches the reviewed local file. The user executed that exact plan;
-the stack is now CREATE_COMPLETE and all three VMs are running. Infrastructure
-and compute 2 have three healthy checks; compute 1's instance check was still
-initializing at first inspection, with system/storage healthy. Kubernetes and
-application bootstrap have not begun. See PROGRESS.md for exact instance IDs.
+the stack is now CREATE_COMPLETE and all three VMs are running. The user has
+confirmed all three EC2 checks healthy on every node. SSH public host keys have
+been verified against EC2 console fingerprints and saved in the dedicated local
+known_hosts file. Kubernetes/application bootstrap and SSH timer inspection
+have not begun. See PROGRESS.md for exact instance IDs and first addresses.
 
 An ignored local artifacts/aws-rebuild-20261206/parameters.json contains the
 operator's current public IPv4 /32, the existing dedicated ED25519 public key,
@@ -88,6 +89,27 @@ read-only inventory, so durable audit retention is not configured. Do not add
 paid logging services implicitly.
 
 ## Bootstrap after launch
+
+First host-key verification is complete for the three recorded instance IDs.
+Use the dedicated ignored artifacts/aws-rebuild-20261206/known_hosts file with
+StrictHostKeyChecking=yes. The original operator key remains in its original
+private location. From the repository root, inspect the infrastructure timer:
+
+```powershell
+ssh -i .\artifacts\aws-planning\operator-key `
+  -o "UserKnownHostsFile=artifacts/aws-rebuild-20261206/known_hosts" `
+  -o StrictHostKeyChecking=yes `
+  ubuntu@3.135.197.170 `
+  "sudo systemctl status lab-session-stop.timer --no-pager"
+```
+
+The command should show an active waiting timer and scheduled trigger, then
+return to PowerShell. Verify each node's timer before a prolonged session.
+Refresh public addresses after stop/start and bind them only to the already
+authenticated host keys for the same instance IDs. The Windows ssh-keyscan tool
+reported an unsupported KEX method on first inspection; Git's bundled scanner
+successfully negotiated and matched the console fingerprints. No SSH algorithms
+or server configuration were weakened.
 
 Verify the three EC2 identities, Ubuntu/host fingerprints and status checks.
 Use strict SSH host-key verification and refresh addresses from actual instance

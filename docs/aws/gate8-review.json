@@ -1,5 +1,5 @@
 {
-  "status": "replacement stack CREATE_COMPLETE; three VMs running; final compute health check initializing",
+  "status": "three VMs healthy per user output; SSH host keys verified; first timer inspection next",
   "review_date": "2026-12-06",
   "region": "us-east-2",
   "profile": "timesheet-lab",
@@ -87,7 +87,10 @@
     "resources_launched": true,
     "stack_status": "CREATE_COMPLETE",
     "instance_ids": {"infrastructure": "i-056613d34e1084498", "compute_one": "i-0d018d71640c271cd", "compute_two": "i-0607b627635c6fe73"},
-    "initial_health": "all running; infrastructure and compute two all three checks ok; compute one instance check initializing, system/storage ok",
+    "initial_health": "all running; compute one instance check initially initializing; user subsequently confirmed system/instance/storage all ok for all three",
+    "ssh_host_keys_verified": true,
+    "known_hosts_ignored": "artifacts/aws-rebuild-20261206/known_hosts",
+    "addresses_at_first_access": {"infrastructure": {"public": "3.135.197.170", "private": "10.81.1.229"}, "compute_one": {"public": "3.147.128.132", "private": "10.81.1.234"}, "compute_two": {"public": "3.131.37.27", "private": "10.81.1.214"}},
     "local_validation": "cfn-lint 1.61.0 passed; five shared Guard and three rebuild Guard rules passed",
     "aws_validate_template": "passed; scoped DescribeEvents returned successful change-set creation with no VALIDATION_ERROR events",
     "parameters_ignored": "artifacts/aws-rebuild-20261206/parameters.json",

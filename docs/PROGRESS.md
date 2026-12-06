@@ -44,7 +44,42 @@ No application test is needed for remote configuration/documentation. No AWS act
 
 ## Current milestone
 
-Gate 9 infrastructure creation is complete: the user executed the reviewed change set under the USD 25 allowance, and timesheet-demo-20261206 is CREATE_COMPLETE. Three replacement m7i-flex.large VMs are running. Infrastructure and compute 2 have all three EC2 checks healthy; compute 1's instance check was still initializing at first inspection. Kubernetes/application bootstrap has not begun. Finish VM health checks, verify SSH host identities and shutdown guards, then install the three-node K3s/new-demo release. The 20-hour-per-node/seven-day-disk window and Free-plan scope remain. [AWS_REBUILD.md](AWS_REBUILD.md) records the plan. Old nodes were not changed. Actual K3s/KEDA/operator-adapter acceptance remains open.
+Gate 9 infrastructure creation is complete under the USD 25 allowance. The user confirmed all three EC2 health checks ok on every new VM and supplied their addresses. SSH public host keys for all three were independently matched to EC2 console fingerprints and saved in a dedicated ignored known_hosts file. First SSH authentication and guest shutdown-timer inspection are next; Kubernetes/application bootstrap has not begun. The 20-hour-per-node/seven-day-disk window and Free-plan scope remain. [AWS_REBUILD.md](AWS_REBUILD.md) records the first access command. Old nodes were not changed. Actual K3s/KEDA/operator-adapter acceptance remains open.
+
+## SSH host identity preparation December 6 2026
+
+The user supplied a table with system/instance/storage checks all ok for all
+three new instances, followed by these actual addresses:
+
+| Role | Public IPv4 | Private IPv4 | EC2-console-matched ED25519 fingerprint |
+| --- | --- | --- | --- |
+| Infrastructure | 3.135.197.170 | 10.81.1.229 | SHA256:9AKchRcGKH3HgDQymNVDqarxw0A+Gi99LYmVDYhS+8Y |
+| Compute 1 | 3.147.128.132 | 10.81.1.234 | SHA256:q8dUOXHg2nR+BACddTDKksXksQUioPF4Eope74pmtXA |
+| Compute 2 | 3.131.37.27 | 10.81.1.214 | SHA256:yYCWOrW8hG4c91+X1PGE97+vLQn2Xz2h9HyiM4EWFFE |
+
+Read-only GetConsoleOutput calls were bound to the exact recorded instance IDs.
+The Windows CLI could not serialize a Unicode arrow in the boot logs with its
+active code page; the existing isolated boto3 1.44.19/CRT runtime read them
+successfully without changing global settings or exporting credentials. The
+Windows ssh-keyscan reached TCP 22 and Ubuntu's SSH banner but failed with
+unsupported sntrup761x25519-sha512@openssh.com KEX. Git's existing bundled scanner
+successfully returned each ED25519 public key; its SHA-256 matched the trusted
+console fingerprint. No network/SSH configuration was changed. The current
+operator public IPv4 still matched the prepared /32 restriction.
+
+Only after all three matches, wrote the dedicated ignored
+artifacts/aws-rebuild-20261206/known_hosts and verified-hosts.json. Raw console
+outputs and verification helper stay private/ignored there. No existing known
+hosts file or private key was changed, copied or displayed. No SSH authentication
+or remote command has yet been performed by the agent. Public IPs are first-boot
+observations and must be refreshed after stop/start.
+
+Next presenter step: use the strict SSH command in AWS_REBUILD.md to inspect
+the infrastructure lab-session-stop.timer and paste its output. Then check
+remaining timers, guest identities and protected bootstrap/delivery. Application
+code is unchanged. JSON parse and git diff --check precede local commit
+docs: record verified AWS SSH host identities; no application test/public push.
+Confirm clean Git status. The provisioned runtime guard is not yet guest-verified.
 
 ## Replacement launch and endpoint retry December 6 2026
 
