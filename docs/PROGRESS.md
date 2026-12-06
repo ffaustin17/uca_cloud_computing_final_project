@@ -44,7 +44,34 @@ No application test is needed for remote configuration/documentation. No AWS act
 
 ## Current milestone
 
-Gate 9 infrastructure creation is complete under the USD 25 allowance. The user confirmed all three EC2 health checks ok on every new VM and supplied their addresses. SSH public host keys for all three were independently matched to EC2 console fingerprints and saved in a dedicated ignored known_hosts file. First SSH authentication and guest shutdown-timer inspection are next; Kubernetes/application bootstrap has not begun. The 20-hour-per-node/seven-day-disk window and Free-plan scope remain. [AWS_REBUILD.md](AWS_REBUILD.md) records the first access command. Old nodes were not changed. Actual K3s/KEDA/operator-adapter acceptance remains open.
+Gate 9 VM access is verified: all three new VMs have healthy EC2 checks, matched SSH host keys, successful strict SSH access and user-verified enabled/active guest shutdown timers. All timers are scheduled for December 6 at 22:05:16 UTC. The next presenter step is copying the reviewed bootstrap script to the three VMs, followed by infrastructure/server installation first; Kubernetes/application bootstrap has not begun. The USD 25 allowance, 20-hour-per-node/seven-day-disk window and Free-plan scope remain. [AWS_REBUILD.md](AWS_REBUILD.md) records the transfer. Old nodes were not changed. Actual K3s/KEDA/operator-adapter acceptance remains open.
+
+## Guest timer verification and bootstrap staging December 6 2026
+
+The user ran the strict SSH timer command on infrastructure and then both
+compute nodes. All returned Loaded enabled and Active active (waiting), with
+Trigger 2026-12-06 22:05:16 UTC. Their activation timestamps were 20:05:28,
+20:05:26 and 20:05:27 UTC respectively. At the user's last paste the compute
+timers reported about 1h32 remaining; do not treat that as a current countdown.
+This verifies authentication and configured waiting timers. Actual timed poweroff
+and EC2 stop behavior are not yet demonstrated on these fresh instances.
+
+Checked the tracked bootstrap-node.sh before the next transfer: 3,446 bytes,
+Unix line endings, optional unique fourth node-name argument present, SHA-256
+7f9c60e0483524d8acc6f31520c433a46565cf874aef181e3179e6ce9c50caf0.
+Local JSON evidence stays ignored in artifacts/aws-rebuild-20261206/.
+The upcoming strict SCP loop stages only this script at /home/ubuntu on the
+three recorded fresh public addresses. It does not execute it or copy keys.
+No remote copy/bootstrap was performed by the agent in this step. New application
+source/images and remote operator adapters remain undelivered.
+
+Next: user copies script and returns done/errors; verify remote checksum/guest
+identity, install the infrastructure K3s server, protect/deliver its join token,
+then install uniquely named compute agents. Keep the 22:05 UTC stop boundary
+visible while working and recheck timer/remaining approved hours before further
+sessions. JSON parse and git diff --check precede local commit
+docs: record VM timer verification and bootstrap transfer step. Application
+code is unchanged; no application tests or public push. Confirm clean status.
 
 ## SSH host identity preparation December 6 2026
 

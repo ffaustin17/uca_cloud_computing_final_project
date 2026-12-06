@@ -1,5 +1,5 @@
 {
-  "status": "three VMs healthy per user output; SSH host keys verified; first timer inspection next",
+  "status": "three VMs healthy; strict SSH and all guest timers verified by user; bootstrap transfer next",
   "review_date": "2026-12-06",
   "region": "us-east-2",
   "profile": "timesheet-lab",
@@ -90,6 +90,8 @@
     "initial_health": "all running; compute one instance check initially initializing; user subsequently confirmed system/instance/storage all ok for all three",
     "ssh_host_keys_verified": true,
     "known_hosts_ignored": "artifacts/aws-rebuild-20261206/known_hosts",
+    "ssh_timer_checks_user_verified": {"infrastructure": "enabled; active waiting", "compute_one": "enabled; active waiting", "compute_two": "enabled; active waiting", "scheduled_trigger_utc": "2026-12-06T22:05:16Z"},
+    "bootstrap_source_sha256": "7f9c60e0483524d8acc6f31520c433a46565cf874aef181e3179e6ce9c50caf0",
     "addresses_at_first_access": {"infrastructure": {"public": "3.135.197.170", "private": "10.81.1.229"}, "compute_one": {"public": "3.147.128.132", "private": "10.81.1.234"}, "compute_two": {"public": "3.131.37.27", "private": "10.81.1.214"}},
     "local_validation": "cfn-lint 1.61.0 passed; five shared Guard and three rebuild Guard rules passed",
     "aws_validate_template": "passed; scoped DescribeEvents returned successful change-set creation with no VALIDATION_ERROR events",

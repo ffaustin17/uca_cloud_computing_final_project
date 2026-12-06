@@ -55,8 +55,10 @@ template matches the reviewed local file. The user executed that exact plan;
 the stack is now CREATE_COMPLETE and all three VMs are running. The user has
 confirmed all three EC2 checks healthy on every node. SSH public host keys have
 been verified against EC2 console fingerprints and saved in the dedicated local
-known_hosts file. Kubernetes/application bootstrap and SSH timer inspection
-have not begun. See PROGRESS.md for exact instance IDs and first addresses.
+known_hosts file. The user connected with strict checking and verified all three
+guest timers enabled and active, scheduled for December 6 at 22:05:16 UTC.
+Kubernetes/application bootstrap has not begun. See PROGRESS.md for exact instance
+IDs and first addresses.
 
 An ignored local artifacts/aws-rebuild-20261206/parameters.json contains the
 operator's current public IPv4 /32, the existing dedicated ED25519 public key,
@@ -104,12 +106,34 @@ ssh -i .\artifacts\aws-planning\operator-key `
 ```
 
 The command should show an active waiting timer and scheduled trigger, then
-return to PowerShell. Verify each node's timer before a prolonged session.
+return to PowerShell. The user has verified this on all three nodes. Verify
+each node's timer again after a new boot and before a prolonged session.
 Refresh public addresses after stop/start and bind them only to the already
 authenticated host keys for the same instance IDs. The Windows ssh-keyscan tool
 reported an unsupported KEX method on first inspection; Git's bundled scanner
 successfully negotiated and matched the console fingerprints. No SSH algorithms
 or server configuration were weakened.
+
+The next presenter step transfers the reviewed bootstrap script to the three
+fresh VMs. Its checked local source is 3,446 bytes, uses Unix line endings and
+has SHA-256 7f9c60e0483524d8acc6f31520c433a46565cf874aef181e3179e6ce9c50caf0.
+The fourth node-name argument is present in this local committed version.
+
+```powershell
+foreach ($nodeAddress in @("3.135.197.170", "3.147.128.132", "3.131.37.27")) {
+  scp -i .\artifacts\aws-planning\operator-key `
+    -o "UserKnownHostsFile=artifacts/aws-rebuild-20261206/known_hosts" `
+    -o StrictHostKeyChecking=yes `
+    .\infra\aws\bootstrap-node.sh `
+    "ubuntu@${nodeAddress}:/home/ubuntu/bootstrap-node.sh"
+
+  if ($LASTEXITCODE -ne 0) { throw "Bootstrap copy failed for $nodeAddress" }
+}
+```
+
+This stages the script without executing it. Install the infrastructure/server
+first, then deliver its join token privately and add the two uniquely named
+compute agents. Source/image delivery is separate from cluster bootstrap.
 
 Verify the three EC2 identities, Ubuntu/host fingerprints and status checks.
 Use strict SSH host-key verification and refresh addresses from actual instance
