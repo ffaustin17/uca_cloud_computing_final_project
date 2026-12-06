@@ -51,8 +51,11 @@ rebuild.guard rules. AWS ValidateTemplate accepted its structure. Bash syntax
 validation passed. The user created the review change set on December 6. It is
 CREATE_COMPLETE/AVAILABLE with 16 Add actions, exactly three EC2 instances and no
 VALIDATION_ERROR events returned by scoped DescribeEvents. AWS's stored planned
-template matches the reviewed local file. The change set has not been executed;
-no replacement resources have been launched. Creation does not reserve capacity.
+template matches the reviewed local file. The user executed that exact plan;
+the stack is now CREATE_COMPLETE and all three VMs are running. Infrastructure
+and compute 2 have three healthy checks; compute 1's instance check was still
+initializing at first inspection, with system/storage healthy. Kubernetes and
+application bootstrap have not begun. See PROGRESS.md for exact instance IDs.
 
 An ignored local artifacts/aws-rebuild-20261206/parameters.json contains the
 operator's current public IPv4 /32, the existing dedicated ED25519 public key,
@@ -77,9 +80,9 @@ aws cloudformation create-change-set `
 This creates a plan and REVIEW_IN_PROGRESS stack metadata. It does not launch
 VMs. DescribeChangeSet and DescribeEvents were inspected using the returned Id.
 All actions are Add, with exactly Infrastructure, ComputeOne and ComputeTwo as
-EC2 instances. The next presenter step is execution of that exact reviewed
-change-set ARN ending db36362f-87d8-479e-9d36-b7c6418a6079; then observe stack
-creation before attempting SSH/bootstrap. No IAM capability is needed. Default CloudTrail
+EC2 instances. The user executed the exact reviewed change-set ARN ending
+db36362f-87d8-479e-9d36-b7c6418a6079 and stack creation completed. Finish all
+EC2 health checks before attempting SSH/bootstrap. No IAM capability is needed. Default CloudTrail
 event history has limited retention; no dedicated trail was returned in the
 read-only inventory, so durable audit retention is not configured. Do not add
 paid logging services implicitly.

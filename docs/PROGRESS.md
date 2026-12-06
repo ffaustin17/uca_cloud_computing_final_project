@@ -44,7 +44,37 @@ No application test is needed for remote configuration/documentation. No AWS act
 
 ## Current milestone
 
-Gate 8 scope/cost review is complete for the replacement operating envelope: the user approved USD 25 of credits, three m7i-flex.large nodes, up to 20 running hours per node and seven days of disks, staying on the Free plan. The user created the exact reviewed CREATE change set; its status is CREATE_COMPLETE/AVAILABLE with 16 Add actions, exactly three EC2 instances, an exact template match and no validation-error events returned. It has not been executed and no replacement instances have launched. [AWS_REBUILD.md](AWS_REBUILD.md) records the plan and bootstrap. Both old nodes remain stopped. Fresh seeded data replaces the old lab without a legacy migration/restore prerequisite. The frozen gate7-r4 application release is unchanged; actual K3s/KEDA deployment and remote adapter acceptance remain Gate 9/10 work.
+Gate 9 infrastructure creation is complete: the user executed the reviewed change set under the USD 25 allowance, and timesheet-demo-20261206 is CREATE_COMPLETE. Three replacement m7i-flex.large VMs are running. Infrastructure and compute 2 have all three EC2 checks healthy; compute 1's instance check was still initializing at first inspection. Kubernetes/application bootstrap has not begun. Finish VM health checks, verify SSH host identities and shutdown guards, then install the three-node K3s/new-demo release. The 20-hour-per-node/seven-day-disk window and Free-plan scope remain. [AWS_REBUILD.md](AWS_REBUILD.md) records the plan. Old nodes were not changed. Actual K3s/KEDA/operator-adapter acceptance remains open.
+
+## Replacement launch and endpoint retry December 6 2026
+
+The user executed the exact reviewed change set and received no CLI error.
+Their subsequent describe-stacks call could not connect to the Ohio CloudFormation
+endpoint. Read-only checks from the same workstation then resolved the endpoint,
+connected to TCP 443, and returned stack CREATE_COMPLETE. The original connection
+failure was not reproduced; no DNS, proxy, VPN, firewall or AWS settings changed.
+Do not infer the precise cause of the earlier failure or re-execute the launch.
+
+Live resource inventory identifies:
+
+| Role | New instance ID | First observed EC2 checks |
+| --- | --- | --- |
+| Infrastructure | i-056613d34e1084498 | running; system/instance/storage ok |
+| Compute 1 | i-0d018d71640c271cd | running; system/storage ok; instance initializing |
+| Compute 2 | i-0607b627635c6fe73 | running; system/instance/storage ok |
+
+All three instance resources are CREATE_COMPLETE. Raw resource inventory and
+health data remain ignored under artifacts/aws-rebuild-20261206/. These are VM
+health results, not application/Kubernetes readiness or measured demo results.
+No SSH/bootstrap/application change was performed. New VM compute/address time
+and disks now consume the approved allowance; shutdown-timer installation and
+behavior still require verification after access. Old resources were not changed.
+
+Next presenter step: query health for these exact three IDs until all checks
+are ok; then verify SSH host keys/addresses and the per-boot shutdown guard.
+Only documentation/worksheet state changed. JSON parse and git diff --check
+precede local commit docs: record fresh AWS instances and connectivity recovery;
+no application tests or public push. Confirm clean Git status after commit.
 
 ## Replacement change-set review December 6 2026
 
