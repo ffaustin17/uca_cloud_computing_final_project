@@ -2,6 +2,34 @@
 
 Updated: 2026-12-06 (America/Chicago). Read PROJECT_SPEC.md for accepted intent; this file records actual execution.
 
+## GitHub publication December 6 2026
+
+The user authorized the credential review and initial push. Published main to
+https://github.com/ffaustin17/uca_cloud_computing_final_project with all existing
+commit history preserved; the first remote head is 3154d4d61ae2a9cbdfa53443452201f39003f22d.
+The GitHub repository is public. Native git push succeeded and main now tracks
+origin/main. No other branch, tag, release or image asset was published.
+
+Official Gitleaks v8.30.1 was downloaded into ignored artifacts and verified
+against its release checksums (Windows archive SHA-256
+d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e).
+Default-rule all-history scan: 59 commits, no leaks. An independent comparison
+read all 508 reachable Git blobs (8,010,119 bytes) against 48 retained private
+patterns, including local credentials and the dedicated SSH private key: zero
+matches. No private artifacts, actual .env, .pem or .key paths were found in the
+reviewed history. The initial known-value pass flagged only RELEASE_PLACEHOLDER
+in two package_release.py versions; reviewed this fixed credential-free template
+sentinel, excluded it explicitly and retained both reports. No real credential
+exception or history rewrite was needed. Redacted logs and scan reports remain
+under ignored artifacts/publish-20261206/.
+
+This handoff adds documentation only. Run the scanner on the handoff commit,
+push it and verify exact local/remote main equality and clean Git status. No
+application tests are needed for the unchanged application. AWS resources and
+the frozen gate7-r4 bundle remain unchanged. Next: use the published source for
+the fresh AWS deployment once sign-in/resource scope are ready; private runtime
+files stay local and tested image artifacts require separate delivery.
+
 ## GitHub remote configured December 6 2026
 
 The user supplied https://github.com/ffaustin17/uca_cloud_computing_final_project.git
