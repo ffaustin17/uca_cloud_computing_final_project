@@ -15,6 +15,8 @@ def main():
     parser.add_argument("--url", default="http://127.0.0.1:43000")
     parser.add_argument("--password-file", type=Path, required=True)
     parser.add_argument("--token-file", type=Path, required=True)
+    parser.add_argument("--refresh-invalid", action="store_true",
+                        help="Replace a rejected token after disposable Grafana storage is recreated")
     args = parser.parse_args()
     url = urlsplit(args.url)
     if (
@@ -35,9 +37,11 @@ def main():
             headers={"Authorization": "Bearer " + target.read_text(encoding="utf-8").strip()},
             timeout=5,
         ) as client:
-            client.get("/api/dashboards/uid/timesheet-demo").raise_for_status()
-        print(json.dumps({"credential_reused": True, "token_file": str(target)}))
-        return
+            response = client.get("/api/dashboards/uid/timesheet-demo")
+            if response.status_code != 401 or not args.refresh_invalid:
+                response.raise_for_status()
+                print(json.dumps({"credential_reused": True, "token_file": str(target)}))
+                return
     password = args.password_file.read_text(encoding="utf-8").strip()
     with httpx.Client(base_url=args.url, auth=("admin", password), timeout=5) as client:
         client.get("/api/dashboards/uid/timesheet-demo").raise_for_status()

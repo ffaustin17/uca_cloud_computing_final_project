@@ -1,6 +1,6 @@
 # Progress and handoff
 
-Updated: 2026-12-06 (America/Chicago). Read PROJECT_SPEC.md for accepted intent; this file records actual execution.
+Updated: 2026-12-07 (America/Chicago). Read PROJECT_SPEC.md for accepted intent; this file records actual execution.
 
 ## GitHub publication December 6 2026
 
@@ -44,7 +44,232 @@ No application test is needed for remote configuration/documentation. No AWS act
 
 ## Current milestone
 
-Gate 9 VM access is verified: all three new VMs have healthy EC2 checks, matched SSH host keys, successful strict SSH access and user-verified enabled/active guest shutdown timers. All timers are scheduled for December 6 at 22:05:16 UTC. The next presenter step is copying the reviewed bootstrap script to the three VMs, followed by infrastructure/server installation first; Kubernetes/application bootstrap has not begun. The USD 25 allowance, 20-hour-per-node/seven-day-disk window and Free-plan scope remain. [AWS_REBUILD.md](AWS_REBUILD.md) records the transfer. Old nodes were not changed. Actual K3s/KEDA/operator-adapter acceptance remains open.
+The user delegated remaining setup/configuration and verification to the agent,
+requesting attention only for demo readiness or a real blocker. Resumed December 7
+after the approval-review usage interruption. The fresh three-node K3s/KEDA cluster
+is running again. Independent publisher/broker/worker recovery, real-service
+integration, network enforcement, two automatic scaling cycles and the browser
+presentation path pass. Final presenter Status reports ready=true and an idle
+fixed-one baseline. The USD 25/20-hour-per-node/seven-day scope
+remains; the current infrastructure guard stops it December 7 at 15:17:05 UTC
+(09:17:05 Central). Old nodes remain stopped and untouched.
+[CLOUD_DEMO.md](CLOUD_DEMO.md) describes the thin client and host-only authority.
+
+## Cloud demonstration acceptance completed December 7 2026
+
+Live evidence establishes functional demo readiness for the replacement lab:
+
+| Check | Actual result |
+| --- | --- |
+| API/data oracle | Both export modes across Alice/Bob/Charlie passed; deployed gate7-r4 identities match the frozen application source |
+| Publisher recovery | e4dcb693-8f92-47f7-b7f9-e63208aa24fd: passed, 21 verified tasks, cleanup verified |
+| Broker recovery after probe fix | d6fb47ab-fe8b-478a-834c-410c00ecbf51: passed, 13 verified tasks, cleanup verified |
+| Worker crash after commit/before ACK | 19a8065c-a9fb-462d-b5ab-00ba0ee942b8: passed, task-specific commit/crash/redelivery/duplicate-ACK proof, one nonempty target result, cleanup verified |
+| PostgreSQL/RabbitMQ integration | 13 passed, six existing warnings, 28.69 seconds in cloud-integration-gate9; separate timesheet_cloud_gate9_test DB and exports.test queue |
+| Compute-node isolation probe | PostgreSQL 5432, AMQP 5672 and metadata 169.254.169.254:80 blocked after successful name resolution; allowed application paths exercised by recovery/integration |
+| Automatic scaling | 20261207T133052-scaling: passed, 76 requests/147 verified files; 20261207T134118-scaling: passed, 79 requests/150 verified files |
+| Placement | Four Ready workers observed, two on each compute node; actual node capacity/allocatable values and per-pod resources retained |
+| Browser presentation path | Ordinary export and annual consolidated export passed; 738-row annual CSV checksum matches persistence, both live stages painted in Grafana, no browser console errors |
+| Final readiness | Three Ready nodes, available deployments, two Ready stateful services, three Bound PVCs, external metrics, healthy observer/annotations and enabled guards; one Ready worker, no autoscaler/claim, empty queue/outbox and zero unfinished tasks |
+
+Both automatic runs observed Ready counts 1/2/3/4, then return to one before
+cleanup. The controller submitted authenticated mixed exports on the normal,
+burst and normal-return profiles. Timing-dependent admission counts differ;
+these are functional elasticity rehearsals, not equal-input throughput trials.
+The disclosed rows-v1 model remains base 1s/.02s per row/cap 18s. No CPU-throughput
+or high-availability claim follows from these runs. Scaler cleanup removes the
+actual HPA/ScaledObject; the attempted post-run policy snapshot honestly contains
+zero objects. The exact applied policy remains in the frozen deployment plan.
+
+Visual inspection found valid but empty Compose-specific queries in the first
+cloud capture. Kubernetes uses RabbitMQ per-object metric names and app labels;
+Prometheus now preserves exporter pod labels so kube-state-metrics joins cAdvisor
+correctly. CPU, working-set memory, queue and process-scrape queries now have real
+series. Prometheus was reloaded in place, preserving history. The dashboard's
+CPU query uses a two-minute rate window: final idle testing exposed intermittent
+empty thirty-second rates with too few distinct cAdvisor source observations.
+An observed two-minute window had seven points and a real idle CPU rate; no
+missing measurement was replaced with zero. Query acceptance also waits for
+fresh, error-free telemetry matching the newly acknowledged UI view, rather
+than accepting the previous view's observer checkpoint. The dashboard's
+default annotation query selects story milestones; detailed publication events
+remain stored. Startup model displays the last actual observation within one
+minute, while resource observations retain their original measurement timestamps.
+
+Grafana's disposable database invalidated its previous service token after
+restart (401). The host observer can renew only its own rejected Editor token
+using the private retained admin password. A 403 remains a permission failure.
+Three focused tests cover healthy/rejected/forbidden token responses. No token
+or admin credential was passed to the app or private traffic controller.
+
+First browser attempt failed to sample the processing stage. The capture now
+uses the acknowledged server boundary instead of the client's later timestamp.
+The next attempt reached the download but hit a cancelled old
+Grafana refresh body during navigation. The harness ignores only unreadable
+cancelled responses and still requires a successfully decoded live stage. Both
+attempts remain saved. browser-ui-final passed login, exports, screenshots,
+738-row download/checksum, Generating export and Export complete, with zero
+console errors. Browser artifacts are under artifacts/aws-rebuild-20261206/.
+
+Raw recovery/controller checkpoints, both scaling runs, actual range-query
+responses, integration logs, final readiness, placement and operator file hashes
+are retained privately on the server and downloaded into ignored cloud-evidence.
+Every deployed operator source hash matches the workspace. The original frozen
+release bundle and app images remain unchanged. The installer now records the
+readiness, label-preservation and Kubernetes dashboard deployment overrides;
+its revised clean-install path has static verification but was not reprovisioned
+from scratch a second time. No public push, old-resource retirement or extra
+managed AWS service occurred.
+
+Local checks: 26 operator/observation tests passed (one existing TestClient
+deprecation warning), Ruff, Node syntax, PowerShell parsing and actual Windows
+PowerShell Status passed. Fourteen Kubernetes/KEDA overlays passed pinned native
+and CRD schemas after the probe change; actual Prometheus config passed promtool.
+The temporary test Jobs/policies/disposable database were removed. The remaining
+Windows browser-verification tunnel is agent-owned and will be closed before
+handoff so the presenter can run Serve without a port conflict.
+
+Commit boundaries: scoped Kubernetes operator/recovery/observation and thin
+presenter client; deployment/monitoring/browser corrections and synchronized
+navigation/evidence. Only reviewed source/tests/docs are committed. Confirm final
+git status and record commit IDs before handing off; private runtime files stay
+ignored. Next: begin the user's guided demo with tools/demo-cloud.ps1, keep the
+09:17:05 Central guard deadline visible and stop all three fresh nodes afterward.
+Later project work remains instructor environment acceptance, report/presentation
+refresh and representative repeated equal-input cloud resource evaluation.
+Old stopped-node/disk retirement and December 13 replacement teardown remain
+separate exact-resource actions; the expiry tag does not delete anything.
+
+## Resumed cloud acceptance December 7 2026
+
+AWS CLI credentials had expired. Refreshed the existing timesheet-lab profile
+through the user's school browser session and verified the expected project.
+AWS reports ACTIVE/FREE and USD 117.624077 remaining credits. Read-only inventory
+found all five old/new project instances stopped. Started only the three approved
+replacement IDs, retaining the original disks, private addresses and verified
+SSH keys. Authenticated EC2 inventory supplied new public addresses; rebound the
+original pinned keys and refreshed the private client configuration. All three
+K3s nodes became Ready; private forwards and observer restarted through systemd.
+The original per-boot two-hour guards remain active. No new infrastructure,
+plan upgrade, public push, old-instance mutation or legacy-data deletion.
+
+The interrupted broker run b3a7ef92-c0f4-4fab-8905-8b7f90d5b529 retained ownership.
+Cleanup-only Recover verified all 13 accepted tasks, empty queue and one consumer,
+then released the claim through normal controller checks. Its outcome remains
+Failed with cleanup_verified=true because the controller restarted before the
+run finished. The first retry a8ec3529-f7b4-43aa-83a8-2b79208655c4 reproduced the
+cleanup timeout and retained that failed acceptance before successful cleanup.
+Added safe timeout-boundary diagnostics and corrected acceptance cleanup to use
+Recover for a terminal CleanupFailed guardian, whose process cannot consume a
+Restore request. Recovery still uses the original claim, UID scope and OS lock;
+no fault replay or admission bypass.
+
+Actual Kubernetes events identified repeated readiness failures: RabbitMQ's
+Erlang diagnostics command was killed after the default one-second probe timeout.
+Three successful operator measurements took 1.684, 3.115 and 1.598 seconds including
+kubectl overhead. Set timeoutSeconds=5 in the canonical manifest and cloud
+installer; record the latter as a deployment override, preserving the frozen
+bundle and application image/source identities. Patched only the owned StatefulSet
+template. Its unready old pod prevented ordinary ordered rollout, so replaced
+that exact owned pod once, retaining the StatefulSet UID and PVC. The new pod
+became Ready in twelve seconds. A subsequent clean broker run
+d6fb47ab-fe8b-478a-834c-410c00ecbf51 passed all assertions and cleanup;
+acceptance: 20261207T132521-recovery-broker. Original failed checkpoints/logs remain.
+
+Local operator/observation tests: 23 passed with one existing Starlette TestClient
+deprecation warning. Ruff passed before the final diagnostic assertion was added;
+repeat the final relevant checks before commit. The earlier stalled Windows test
+processes were already stopped after ownership verification; they are not pending
+cleanup. The old browser-test tunnel had exited; started a new owned hidden SSH
+tunnel using original host keys and loopback-only listeners. Credentials stay in
+ignored private files. Work remains uncommitted pending completed acceptance and
+diff review; no cloud scaling or browser happy-path success is claimed yet.
+
+The following was the intermediate checkpoint, superseded by the completed
+acceptance above. Next at that checkpoint: finish independent worker recovery, isolated PostgreSQL/RabbitMQ integration
+and network enforcement checks, then real normal/burst/normal KEDA scaling,
+browser UI export and final baseline/query audit. Save host-tool hashes and actual
+evidence, close the owned test tunnel, review and commit in small boundaries.
+
+## Autonomous deployment and acceptance in progress December 6 2026
+
+User instruction changed from one-command-at-a-time setup to autonomous completion.
+No repeat approval is needed for necessary work within the agreed scope. No new
+public push, paid upgrade, managed service or old-resource retirement is authorized
+by that delegation. The three fresh VM instance IDs/host keys remain unchanged.
+
+Transferred the reviewed bootstrap and validated guest IDs/checksums. Installed
+the server, relayed its join token in memory to root-only files on both agents,
+and installed distinct timesheet-compute-1/timesheet-compute-2 identities. All
+three nodes Ready, Ubuntu 24.04.5, containerd 2.3.7-k3s1.36. Installed checksum-
+verified Helm 3.22.1 and KEDA 2.21.1 on infrastructure; operator, webhook and
+external-metrics deployments became healthy. Initial readiness hit kubeconfig
+creation timing and generated Windows CRLF in an operator shell script; explicit
+KUBECONFIG/readiness wait and line-ending normalization resolved those before
+acceptance. No application code or local VM/Kubernetes setup changed.
+
+The full 636 MB release transport was too slow over the laptop uplink. Stopped
+only the three owned upload processes after verifying their process ancestry;
+partial files remain on the new hosts. Selected unchanged OCI blobs from the
+verified original archive: backend-only transport 105,717,760 bytes, SHA-256
+8e06b5164b22942aeaf4b65764d8c26b0fdcb8e980d23dcc297a5441990e73e6;
+backend/frontend transport 126,822,400 bytes, SHA-256
+2b00e6ede8e5228854cd069ce96fc3aa16f06460dc889ff2340d68d7fb1ce9e0.
+Imported backend on both compute nodes and apps on infrastructure. Pulled five
+public data/monitoring images directly by exact frozen manifest digest and
+verified all infrastructure aliases/root digests. Local frozen bundle unchanged.
+The remote metadata/source copy deliberately omits full images.tar; do not run
+the old full-bundle validator against that reduced transport.
+
+Verified/extracted frozen source into /home/ubuntu/timesheet-lab with its source
+marker; installed isolated /opt/timesheet/operator-venv using exported locked
+requirements with package hashes. New host tools are a separate source overlay,
+not changes to the frozen application images. Installer created an owned namespace,
+independent application credentials, stateful services, successful migration,
+application roles, API-only Alice/Bob/Charlie fixtures and controller Secret,
+then activated publisher control. Three PVCs are Bound. Root-only systemd forwards
+bind app 18080, Grafana 13000, Prometheus 19090 and controller 19010 to loopback.
+The observer has a separate Grafana Editor service token and cluster scope binding
+instance/namespace/workload UIDs and exact image refs. No app JWT/controller gained
+cluster authority. Runtime scope/credentials/logs stay private and ignored.
+
+New cloud dashboard puts desired/Ready replicas, connected and busy consumers in
+the main graph, with Kubernetes cAdvisor CPU/working-set queries. Independent
+PodMetrics telemetry retains actual measurement timestamps. A temporary owned,
+hidden localhost SSH tunnel and private browser-test credentials are prepared for
+headless verification; close only this test tunnel before the user starts Serve.
+First Grafana capture: browser-evidence/cloud-recovery*.png, no console errors.
+
+Live API acceptance passed ordinary owned exports in both modes for all three
+personas against the independent month-range CSV oracle. Deployed public version
+identities match gate7-r4/5b17763934a660014183ca6d2125ad5c742c2130. Dashboard query
+audit passed including real worker replica series. First publisher rehearsal
+0ae946d3-fd6f-4f5f-b905-da9bb8b5c55a hit CleanupFailed/TimeoutError after services,
+downloads and queue had recovered; controller ownership was subsequently released
+through its existing idle checks, without clearing data or bypassing admission.
+Its failure and the acceptance timeout are retained. Retry
+b71acd0b-d991-4cfd-91de-765034d74035 passed all checks with 21 verified tasks and
+cleanup_verified=true. Added precise release-refusal evidence and one bounded
+cleanup replay requiring the same owner; faults are never repeated by this retry.
+All-three recovery acceptance is currently running before the scaling test.
+
+Local focused checks: eleven new operator tests pass (scope/image drift, foreign
+pod owners, exec restriction, previous/current crash-log proof, resource units and
+bounded owner-checked cleanup retry). Earlier twenty combined operator/telemetry
+tests passed outside the Windows sandbox with one existing TestClient deprecation
+warning; the restricted test-client run hung and needs its exact owned process
+stopped, without touching unrelated Python processes. Ruff and compilation pass
+for new Python tools. PowerShell client parses and live Status returns healthy
+cluster facts. No final recovery/scaling or browser-UI acceptance is claimed yet.
+
+Next: inspect ongoing recovery; correct any failure while restoring the recorded
+baseline; run isolated PostgreSQL/RabbitMQ integration checks, UI/browser download,
+actual normal/burst/normal KEDA scaling and final query/baseline checks. Preserve
+all failures/raw evidence, verify exact deployed host-tool hashes, review/commit
+the scoped operator/tooling changes, download evidence and stop the owned test
+tunnel. Track the 22:05 UTC timer; if another session is needed, stop/start only
+the approved fresh nodes and rebind existing authenticated host keys to refreshed
+addresses within the same allowance. Do not silently disable or extend guards.
 
 ## Guest timer verification and bootstrap staging December 6 2026
 
