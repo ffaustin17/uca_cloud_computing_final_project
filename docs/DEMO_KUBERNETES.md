@@ -1,5 +1,11 @@
 # Planned one-to-four deployment configuration
 
+This document records the configuration and static Gate 6 review. The overlays
+have since been deployed on the fresh three-node EC2 cluster; December 7 live
+recovery, network and one-to-four scaling results are in [progress](PROGRESS.md).
+Use the [cloud operator guide](CLOUD_DEMO.md) for the current presentation path.
+Repeated equal-input resource evaluation remains separate from demo acceptance.
+
 Gate 6 validates source configuration; it does not deploy these overlays. The historical base, static-two and EC2 one-to-two configurations remain available. New overlays under `infra/k8s/overlays/demo-*` prepare the redesigned release:
 
 | Overlay | Worker allocation |

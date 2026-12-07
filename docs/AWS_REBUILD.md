@@ -15,8 +15,9 @@ window estimate and its unpriced KMS line are in [Gate 8 review](GATE8_REVIEW.md
 | Compute agent 1 | m7i-flex.large | 2 vCPU / 8 GiB | 20 GiB |
 | Compute agent 2 | m7i-flex.large | 2 vCPU / 8 GiB | 20 GiB |
 
-Four worker pods request 2 vCPUs combined across the two compute nodes. Actual
-scheduling/headroom and KEDA one-to-four behavior still need live verification.
+Four worker pods request 2 vCPUs combined across the two compute nodes. Live
+KEDA acceptance observed all four Ready and return to one on December 7;
+actual configuration, samples and remaining evaluation work are in PROGRESS.md.
 This setup has one control plane, PostgreSQL instance and RabbitMQ instance;
 it makes no high-availability claim. M7i-flex CPU behavior remains an evaluation
 limitation. Worker scaling changes pods within these three fixed VMs.
@@ -39,7 +40,7 @@ instance-initiated shutdown stops the VM. This does not enforce cumulative
 20-hour usage, dollar spending or disk deletion. Verify actual timer behavior
 after launch. The ExpiresOn tag is a manual cleanup deadline, not automation.
 
-## Current preparation and next step
+## Provisioning record
 
 The pinned Canonical Ubuntu 24.04 amd64 AMI ami-0b01ed713590ef077 was rechecked:
 available, x86_64, FreeTierEligible=true, Canonical owner 099720109477, root
@@ -57,8 +58,10 @@ confirmed all three EC2 checks healthy on every node. SSH public host keys have
 been verified against EC2 console fingerprints and saved in the dedicated local
 known_hosts file. The user connected with strict checking and verified all three
 guest timers enabled and active, scheduled for December 6 at 22:05:16 UTC.
-Kubernetes/application bootstrap has not begun. See PROGRESS.md for exact instance
-IDs and first addresses.
+Kubernetes/application bootstrap and initial acceptance are now complete; use
+[CLOUD_DEMO.md](CLOUD_DEMO.md) for the current operator commands. The original
+addresses below are first-launch history. Public addresses change on stop/start;
+PROGRESS.md and the ignored connection record contain the current session facts.
 
 An ignored local artifacts/aws-rebuild-20261206/parameters.json contains the
 operator's current public IPv4 /32, the existing dedicated ED25519 public key,

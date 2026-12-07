@@ -1,5 +1,14 @@
 # Operator tools
 
+For the fresh three-node AWS deployment, use
+[CLOUD_DEMO.md](../docs/CLOUD_DEMO.md) and `demo-cloud.ps1`. The host-only
+`kubernetes_operator.py` adapter scopes recovery and observation to recorded
+instance/namespace/workload identities. `cloud_demo.py`, `cloud_runtime.py`,
+`deploy_cloud_release.py` and `verify_cloud_demo.py` provide remote watchdogs,
+readiness/allocation controls, installation and live acceptance. Application
+accounts and the private traffic controller receive no Kubernetes authority.
+The earlier `demo.ps1` below remains specific to the retained two-node lab.
+
 [Gate 8 archive preparation](../docs/GATE8_REVIEW.md) documents
 `archive_postgres.py` (read-only exported snapshot plus matching dump),
 `verify_archive.py` (checksummed safe tar inspection/extraction) and

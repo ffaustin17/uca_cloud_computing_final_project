@@ -1,14 +1,16 @@
 # System architecture and navigation
 
-The [fresh AWS rebuild](AWS_REBUILD.md) is approved for one infrastructure VM
-and two compute agents hosting one-to-four worker pods. Its separate three-node
-template is prepared; live deployment and KEDA acceptance remain pending. The
-earlier one-to-two-worker/two-VM baseline below remains the historical cloud
-implementation until replacement acceptance.
+The [fresh AWS rebuild](AWS_REBUILD.md) now runs one infrastructure VM and two
+compute agents with the frozen redesigned application and KEDA installed. The
+[cloud operator guide](CLOUD_DEMO.md) describes scoped host recovery/observation
+and the thin PowerShell client. Actual recovery/scaling acceptance is recorded
+in PROGRESS.md. The earlier one-to-two-worker/two-VM baseline below remains
+the historical deployment record.
 
 [Release packaging and installation](RELEASE.md) covers source-matched image
 archives, isolated Compose installation/update, version verification and staged
-Kubernetes deployment artifacts. Runtime Kubernetes execution remains a later gate.
+Kubernetes artifacts. The cloud guide records the host overlay and deployment
+corrections used alongside the unchanged application images.
 
 ## Logical flow
 
@@ -18,7 +20,7 @@ flowchart LR
   API -->|atomic snapshot + tasks + outbox| PG[(PostgreSQL)]
   Publisher -->|read pending / mark confirmed| PG
   Publisher -->|AMQP persistent publish + confirm| MQ[RabbitMQ]
-  MQ -->|delivery| Workers[1-2 export workers]
+  MQ -->|delivery| Workers[1-4 export workers]
   Workers -->|commit CSV + completion| PG
   Workers -->|manual ACK after commit| MQ
   API -->|owned status/download| PG
@@ -77,13 +79,13 @@ The selected [EC2 deployment plan](AWS_DEPLOYMENT_PLAN.md) preserves these roles
 - DB unavailable: API cannot accept work; consumers must not ACK uncommitted results.
 - Node/disk/physical host loss: outside baseline availability guarantees.
 
-## Planned interactive demonstration
+## Interactive demonstration
 
-The accepted [local verification and rebuild plan](DEMO_REBUILD_PLAN.md) adds a remote workload/controller process, live publisher pacing controls, independent recovery scenarios and a one-to-four-worker scaling session. It retains the application data path and operator isolation described above. Current deployed behavior remains the initial one-to-two-worker prototype until the plan's implementation and deployment gates pass. Fresh delivery will use versioned source/image artifacts and explicit operator deployment commands.
+The accepted [verification and rebuild plan](DEMO_REBUILD_PLAN.md) provides a remote workload/controller process, live publisher pacing controls, independent recovery scenarios and a one-to-four-worker scaling session. It retains the application data path and operator isolation described above. The replacement deployment uses versioned application images and a separately checksummed host operator overlay; actual cloud recovery, scaling and browser acceptance are recorded in progress.
 
-The [controller contract](DEMO_CONTROL_CONTRACT.md) defines the locally implemented private HTTP interface and desired/applied revisions. A controller process has application credentials for bot traffic; infrastructure faults remain the separate operator adapter's responsibility. The [Gate 1 baseline](GATE1_BASELINE.md) records the current implementation's Compose verification. The local VM proposal was withdrawn; genuine Kubernetes scaling is verified during AWS acceptance.
+The [controller contract](DEMO_CONTROL_CONTRACT.md) defines the private HTTP interface and desired/applied revisions. A controller process has application credentials for bot traffic; infrastructure faults remain the separate operator adapter's responsibility. The [Gate 1 baseline](GATE1_BASELINE.md) records Compose verification. The local VM proposal was withdrawn; genuine Kubernetes scaling was verified during AWS acceptance.
 
-[Gate 2](GATE2_RESULTS.md) implements repeatable nonempty user histories and a default-disabled row-based worker service-time model. Actual CSV rendering and simulated wait are measured separately; existing snapshot, result-uniqueness and ACK boundaries remain. [Gate 3](GATE3_RESULTS.md) implements a persistent controller, independent HTTP bot schedules, bounded journaled controls and publisher reload/lease expiry. The controller has application credentials only and does not select outbox records or change worker replicas. [Commands and restart semantics](DEMO_CONTROLS.md) are verified with Compose. [Gate 4 recovery](DEMO_RECOVERY.md) adds separate locally verified operator scenarios with a detached restoration guardian and exclusive controller claims. It holds Docker authority outside the application/controller. [Gate 5 monitoring](DEMO_MONITORING.md) adds locally verified current-view Grafana metrics and observed annotations through a separate read-only operator observer. Cloud delivery remains a later gate.
+[Gate 2](GATE2_RESULTS.md) implements repeatable nonempty user histories and a default-disabled row-based worker service-time model. Actual CSV rendering and simulated wait are measured separately; existing snapshot, result-uniqueness and ACK boundaries remain. [Gate 3](GATE3_RESULTS.md) implements a persistent controller, independent HTTP bot schedules, bounded journaled controls and publisher reload/lease expiry. The controller has application credentials only and does not select outbox records or change worker replicas. [Commands and restart semantics](DEMO_CONTROLS.md) are verified with Compose. [Gate 4 recovery](DEMO_RECOVERY.md) adds separate locally verified operator scenarios with a detached restoration guardian and exclusive controller claims. It holds Docker authority outside the application/controller. [Gate 5 monitoring](DEMO_MONITORING.md) records locally verified current-view Grafana metrics and observed annotations. The cloud operator guide describes their deployed Kubernetes adapters and cloud acceptance.
 
 ## Component navigation
 

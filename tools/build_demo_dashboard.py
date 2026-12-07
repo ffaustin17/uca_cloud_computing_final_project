@@ -1,5 +1,6 @@
 """Generate the provisioned presentation dashboard from reviewed query definitions."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -69,7 +70,9 @@ def text(title, pos, content):
     return value
 
 
-def build():
+def build(platform="compose"):
+    if platform not in ("compose", "kubernetes"):
+        raise ValueError("Unknown dashboard observation platform")
     PANELS.clear()
     text(
         "Follow the export",
@@ -301,12 +304,51 @@ def build():
                 }
             ]
         },
-        "panels": PANELS,
+        "panels": list(PANELS),
     }
+    if platform == "kubernetes":
+        annotation = dashboard["annotations"]["list"][0]
+        annotation["type"] = "tags"
+        annotation["target"] = {
+            "type": "tags", "matchAny": True, "limit": 100,
+            "tags": ["window_started", "traffic_applied", "publisher_applied",
+                     "operator_observation", "session_completed", "session_failed",
+                     "controller_restarted", "ui_export_accepted", "worker_crashed",
+                     "task_redelivered", "duplicate_ack", "task_committed"],
+        }
+        workers["title"] = "Worker replicas and activity · Kubernetes"
+        workers["description"] = "Desired and Ready pods from kube-state-metrics; connected and busy consumers from the broker and workers."
+        template = workers["targets"][0]
+        workers["targets"] = [
+            {**template, "expr": 'kube_deployment_spec_replicas{namespace="timesheet-lab",deployment="worker"}', "legendFormat": "Desired worker pods"},
+            {**template, "expr": 'kube_deployment_status_replicas_available{namespace="timesheet-lab",deployment="worker"}', "legendFormat": "Ready worker pods"},
+            *workers["targets"][1:],
+        ]
+        for index, target in enumerate(workers["targets"]):
+            target["refId"] = chr(65 + index)
+        dashboard["panels"] = [item for item in dashboard["panels"] if item is not row]
+        for item in dashboard["panels"]:
+            for target in item.get("targets", []):
+                # Kubernetes scrapes RabbitMQ's per-object endpoint and uses
+                # pod-discovery app labels instead of Compose job names.
+                target["expr"] = target["expr"].replace("rabbitmq_detailed_queue_", "rabbitmq_queue_")
+                for service in ("publisher", "rabbitmq", "demo-controller"):
+                    target["expr"] = target["expr"].replace(f'up{{job="{service}"}}', f'up{{app="{service}"}}')
+            if item["title"] == "Worker CPU":
+                item["description"] = "Worker CPU rate over two minutes from kubelet cAdvisor, joined to currently running worker pods and expressed in cores; the window accommodates slower idle observations."
+                item["targets"][0]["expr"] = 'sum(rate(container_cpu_usage_seconds_total{namespace="timesheet-lab",container="worker"}[2m]) and on(pod) (kube_pod_container_status_running{namespace="timesheet-lab",container="worker"} == 1))'
+            elif item["title"] == "Worker memory":
+                item["description"] = "Working-set memory from kubelet cAdvisor for currently running worker pods."
+                item["targets"][0]["expr"] = 'sum(container_memory_working_set_bytes{namespace="timesheet-lab",container="worker"} and on(pod) (kube_pod_container_status_running{namespace="timesheet-lab",container="worker"} == 1))'
+            elif item["title"] == "Observed work model":
+                item["description"] = "Startup model observed within the past minute; model settings stay fixed during each run."
+                item["targets"][0]["expr"] = 'last_over_time(lab_demo_work_model[1m])'
     return dashboard
 
 
 if __name__ == "__main__":
-    (ROOT / "infra/monitoring/demo.json").write_text(
-        json.dumps(build(), indent=2) + "\n", encoding="utf-8"
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--platform", choices=("compose", "kubernetes"), default="compose")
+    parser.add_argument("--output", type=Path, default=ROOT / "infra/monitoring/demo.json")
+    args = parser.parse_args()
+    args.output.write_text(json.dumps(build(args.platform), indent=2) + "\n", encoding="utf-8")

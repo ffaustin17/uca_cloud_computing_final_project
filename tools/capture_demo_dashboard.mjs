@@ -33,7 +33,9 @@ try {
     await page.bringToFront();
     const paintedStage = expectedStage ? page.waitForResponse(async response => {
       if (!response.ok() || !response.url().includes('/api/ds/query')) return false;
-      const payload = await response.json();
+      let payload;
+      try { payload = await response.json(); }
+      catch { return false; } // Navigation can cancel an older Grafana refresh.
       return Object.values(payload.results || {}).some(result => (result.frames || []).some(frame =>
         frame.schema.fields.some((field, index) => field.labels?.stage === expectedStage && frame.data.values[index].at(-1) === 1)
       ));
@@ -64,7 +66,13 @@ try {
       for (let attempt=0; attempt<15; attempt++) {
         const current = await (await fetch(controlURL+'/v1/status', { headers })).json();
         const response = await fetch(controlURL+'/v1/window', { method: 'POST', headers, body: JSON.stringify({ command_id: randomUUID(), expected_revision: current.revision, duration_seconds: 600 }) });
-        if (response.ok) return Date.now();
+        if (response.ok) {
+          // Compare metrics with the controller's own boundary. Client/network
+          // latency must not exclude the just-accepted observation window.
+          const confirmed = await (await fetch(controlURL+'/v1/status', { headers })).json();
+          if (confirmed.view?.kind !== 'ui') throw new Error('UI window acknowledgement has no observed boundary');
+          return Math.round(confirmed.view.started_at * 1000);
+        }
         if (response.status !== 409 || current.operation) throw new Error('Unable to begin a scoped UI window: HTTP '+response.status);
         await new Promise(resolve => setTimeout(resolve, 500));
       }

@@ -125,15 +125,20 @@ Local checks: 26 operator/observation tests passed (one existing TestClient
 deprecation warning), Ruff, Node syntax, PowerShell parsing and actual Windows
 PowerShell Status passed. Fourteen Kubernetes/KEDA overlays passed pinned native
 and CRD schemas after the probe change; actual Prometheus config passed promtool.
-The temporary test Jobs/policies/disposable database were removed. The remaining
-Windows browser-verification tunnel is agent-owned and will be closed before
-handoff so the presenter can run Serve without a port conflict.
+The temporary test Jobs/policies/disposable database were removed. Closed the
+Windows browser-verification SSH process only after checking its PID, target,
+known-hosts path and private controller forward. All four verification ports
+are free so the presenter can run Serve without a port conflict. Remote systemd
+forwards, observer and application remain running for the guided demo.
 
-Commit boundaries: scoped Kubernetes operator/recovery/observation and thin
-presenter client; deployment/monitoring/browser corrections and synchronized
-navigation/evidence. Only reviewed source/tests/docs are committed. Confirm final
-git status and record commit IDs before handing off; private runtime files stay
-ignored. Next: begin the user's guided demo with tools/demo-cloud.ps1, keep the
+Local e546316 contains the scoped Kubernetes operator/recovery/observation,
+thin presenter client, tests and guide. The next local boundary is
+`feat: finalize cloud deployment and monitoring acceptance`, containing the
+installer/acceptance harness, monitoring/browser fixes and synchronized navigation
+and this final evidence record. Only reviewed source/tests/docs are committed;
+private runtime files stay ignored. Final lint, syntax, link, staged secret-scan
+and clean-status checks accompany these commits; no public push. Next: begin
+the user's guided demo with tools/demo-cloud.ps1, keep the
 09:17:05 Central guard deadline visible and stop all three fresh nodes afterward.
 Later project work remains instructor environment acceptance, report/presentation
 refresh and representative repeated equal-input cloud resource evaluation.

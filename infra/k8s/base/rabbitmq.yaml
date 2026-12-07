@@ -53,6 +53,8 @@ spec:
             exec: {command: [rabbitmq-diagnostics, -q, ping]}
             initialDelaySeconds: 10
             periodSeconds: 10
+            # The Erlang CLI can take several seconds even for a healthy node.
+            timeoutSeconds: 5
       volumes:
         - name: plugins
           configMap: {name: rabbitmq-plugins}

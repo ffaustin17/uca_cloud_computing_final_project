@@ -4,6 +4,8 @@
 
 - [PROJECT_SPEC.md](PROJECT_SPEC.md): static scope, functional semantics, cloud mechanisms, evaluation requirements.
 - [PROGRESS.md](PROGRESS.md): living milestone status, checks, limitations, handoff instructions.
+- [CLOUD_DEMO.md](CLOUD_DEMO.md): fresh three-node AWS operator guide, private forwarding, independent recovery and interactive one-to-four worker scaling.
+- [AWS_REBUILD.md](AWS_REBUILD.md): approved replacement scope, fixed VM allocations and bootstrap history.
 - [RELEASE.md](RELEASE.md): committed-source packaging, portable private install/update/verify, recovery and staged Kubernetes commands; [Gate 7 acceptance](GATE7_RESULTS.md).
 - [GATE8_REVIEW.md](GATE8_REVIEW.md): verified local archive/restore preparation, pending AWS access, exact legacy scope and unpriced replacement candidates.
 - [DEMO_REBUILD_PLAN.md](DEMO_REBUILD_PLAN.md): gated Compose development/rehearsal, release packaging, archival and fresh AWS K3s verification; interactive demo redesign without CI/CD or local Kubernetes.
@@ -22,7 +24,7 @@
 - [PRESENTATION_HANDOFF.md](PRESENTATION_HANDOFF.md): standalone engineering PowerPoint build brief, demo-inclusive 20â€“25/12â€“15 minute routes, visual design and speaker-note requirements.
 - [Final presentation and saved-deck record](../tools/presentation/CONCISE_DECK.md): 32-slide scenario-to-design-to-demo-to-AWS sequence, editable diagrams, full narration and local fallback; original 43-slide preparation deck preserved.
 - [PRESENTATION_LEARNING_COMPANION.md](PRESENTATION_LEARNING_COMPANION.md): beginner-friendly explanations for all 32 slides, diagram walkthroughs, expanded talk-throughs and demo observations.
-- [LIVE_DEMO.md](LIVE_DEMO.md): current laptop/EC2 presentation instructions, repeatable helpers, timing and fallback.
+- [LIVE_DEMO.md](LIVE_DEMO.md): historical two-node laptop/EC2 instructions and rehearsals; use CLOUD_DEMO.md for the replacement deployment.
 - [LIVE_DEMO_RESULTS.md](LIVE_DEMO_RESULTS.md): measured repeated rehearsals, workload disclosure and evidence references.
 - [ARCHITECTURE.md](ARCHITECTURE.md): logical/physical design and failure boundaries.
 - Root [AGENTS.md](../AGENTS.md): repository working agreement.
