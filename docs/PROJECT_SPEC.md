@@ -12,6 +12,12 @@ Teacher feedback requires quantitative 1 versus 2 worker comparison using comple
 
 The UI alone is insufficient. Explain virtualization, container runtime, network paths/protocols, orchestration, persistent storage, acknowledgements, replication limits, scaling control loops, builds, and experiment methodology.
 
+On December 10, 2026 the user selected an 8-9-page report target, including
+figures and references, and approved the breadth-first production/audit sequence
+in [REPORT_PLAN.md](REPORT_PLAN.md). This authoring preference preserves the
+original course guidance above. Event-driven computing, reliability and
+scalability must be explicit in the report's central argument.
+
 ## Application scope
 
 ### Accounts

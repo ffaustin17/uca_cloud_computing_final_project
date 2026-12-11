@@ -1,6 +1,6 @@
 # Progress and handoff
 
-Updated: 2026-12-07 (America/Chicago). Read PROJECT_SPEC.md for accepted intent; this file records actual execution.
+Updated: 2026-12-10 (America/Chicago). Read PROJECT_SPEC.md for accepted intent; this file records actual execution.
 
 ## GitHub publication December 6 2026
 
@@ -43,6 +43,53 @@ progress record changed in the working tree; a local documentation commit follow
 No application test is needed for remote configuration/documentation. No AWS action.
 
 ## Current milestone
+
+Report production is now the active task. The user approved the general-to-specific
+argument, an 8-9-page target and staged breadth/narrative/evidence/citation/figure/
+editorial/rendered review passes, with event-driven computing, reliability and
+scalability explicit in the central argument. See [REPORT_PLAN.md](REPORT_PLAN.md).
+The earlier cloud-readiness statements below are historical December 7 evidence;
+no current AWS state is inferred and no resources were accessed or started for
+this report task.
+
+## Report coverage and broad draft December 10 2026
+
+Read the user's report-specific typography/prose instructions and the Documents/PDF
+skills. Recorded the accepted scope and sequential gates in REPORT_PLAN.md, and
+added only the accepted report-target clarification to PROJECT_SPEC.md. The course's
+original approximate 6-8-page guidance is preserved separately from the user's
+8-9-page authoring preference.
+
+Verified both retained evidence archive hashes, independently recomputed the nine
+earlier allocation-trial means and observed speedup (88.87/44.77/53.11 seconds;
+fixed-one/fixed-two ratio 1.985), and checked the two redesigned sessions' 76/79
+requests and 147/150 verified tasks. Raw recovery evidence confirms the selected
+publisher/broker/worker scenarios verified 21/13/10 tasks. Worker logs record
+commit, injected exit, redelivered receipt and duplicate acknowledgement in order.
+The earlier workload and redesigned system remain separately identified.
+
+Saved a 3,720-word broad manuscript before narrative tightening under ignored
+artifacts/report-20261210/01-broad-manuscript.txt. It covers synchronous constraints,
+the evolving asynchronous design, polling trade-offs, prototype transaction/input
+semantics, images/VMs/Kubernetes, access/network/storage, reconciliation, methods,
+all recovery/scaling evidence, limitations and managed-service/cost future work.
+Draft source markers and figure candidates are internal, not submission material.
+tools/report/audit_evidence.py derives the numerical exhibits from the retained
+archives without AWS access. A public read-only AWS skill lookup supplied current
+compute guidance; official mechanism documentation is being verified directly.
+
+The bundled Windows Python supplies docx/reportlab/pypdf/PDF extraction but has no
+Office renderer, and neither Word nor LibreOffice was found installed. An official
+LibreOffice MSI is downloading into ignored task artifacts for checksum-verified,
+isolated extraction; no application installation or existing-workload mutation.
+Document/PDF rendering and final visual review remain required before delivery.
+
+Next: save the narrative revision, finish the technical/source ledger and primary
+reference checks, create original figures from audited values, tighten prose,
+produce DOCX/PDF, inspect all pages and perform the final submission audit.
+Local commit boundary: report plan, accepted target clarification and raw-evidence
+audit tool/progress. No application tests or new cloud experiments are required
+for these source/report-only additions; no public push.
 
 The user delegated remaining setup/configuration and verification to the agent,
 requesting attention only for demo readiness or a real blocker. Resumed December 7
