@@ -17,6 +17,8 @@ figures and references, and approved the breadth-first production/audit sequence
 in [REPORT_PLAN.md](REPORT_PLAN.md). This authoring preference preserves the
 original course guidance above. Event-driven computing, reliability and
 scalability must be explicit in the report's central argument.
+In the subsequent sentence-flow review, the user explicitly prioritized explanatory
+flow and authorized additional pages beyond the initial 8-9-page authoring range.
 
 ## Application scope
 

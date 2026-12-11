@@ -1,5 +1,6 @@
 """Check report structure, typography, citation coverage and rendered geometry."""
 
+import argparse
 import hashlib
 import json
 import re
@@ -20,9 +21,14 @@ W = "{" + NS["w"] + "}"
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=OUT)
+    parser.add_argument("--review-dir", type=Path, default=BASE)
+    parser.add_argument("--max-pages", type=int)
+    args = parser.parse_args()
     manuscript = json.loads((ROOT / "docs/report/manuscript.json").read_text(encoding="utf-8"))
-    docx_path = OUT / (NAME + ".docx")
-    pdf_path = OUT / (NAME + ".pdf")
+    docx_path = args.output_dir / (NAME + ".docx")
+    pdf_path = args.output_dir / (NAME + ".pdf")
     document = Document(docx_path)
     captions = [p for p in document.paragraphs if p.style.name == "Caption"]
     assert [int(re.match(r"Figure (\d+)\.", p.text)[1]) for p in captions] == list(range(1, 7))
@@ -55,7 +61,9 @@ def main():
                 assert italic.get(W + "val") in ("0", "false") or caption
         assert len(tree.findall(".//w:hyperlink", NS)) == 15
     pdf = PdfReader(pdf_path)
-    assert 8 <= len(pdf.pages) <= 9
+    assert len(pdf.pages) > 0
+    if args.max_pages is not None:
+        assert len(pdf.pages) <= args.max_pages
     link_count = sum(len(page.get("/Annots", [])) for page in pdf.pages)
     assert link_count == 15, link_count
     pages = []
@@ -80,6 +88,17 @@ def main():
                 }
             )
         complete = "\n".join(p.extract_text() or "" for p in rendered.pages)
+        without_footers = "\n".join(
+            "\n".join((p.extract_text() or "").splitlines()[:-1]) for p in rendered.pages
+        )
+    # A stale PDF can pass layout checks while containing an earlier manuscript.
+    compact = re.sub(r"\s+", "", without_footers)
+    canonical = [manuscript["abstract"]] + [
+        b.get("text", b.get("caption", ""))
+        for b in manuscript["blocks"]
+        if b["type"] in ("p", "h1", "h2", "formula", "figure")
+    ]
+    assert all(re.sub(r"\s+", "", text) in compact for text in canonical)
     assert all(f"Figure {number:02}." in complete for number in range(1, 7))
     assert all(f"[{number}]" in complete for number in range(1, 16))
     result = {
@@ -87,6 +106,7 @@ def main():
         "figures": len(captions),
         "tables": len(document.tables),
         "references_and_links": link_count,
+        "canonical_prose_matches_rendered_pdf": True,
         "authored_font_families": sorted(fonts),
         "text_color": "black",
         "italics": "figure captions only",
@@ -97,7 +117,10 @@ def main():
         },
         "visual_review": "Recorded separately after inspecting all rendered pages",
     }
-    (BASE / "submission-audit.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    args.review_dir.mkdir(parents=True, exist_ok=True)
+    (args.review_dir / "submission-audit.json").write_text(
+        json.dumps(result, indent=2), encoding="utf-8"
+    )
     print(json.dumps(result, indent=2))
 
 

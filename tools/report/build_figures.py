@@ -1,5 +1,6 @@
 """Draw original monochrome report figures from the audited measurement series."""
 
+import argparse
 import json
 import math
 import subprocess
@@ -54,8 +55,8 @@ def arrow(c, x1, y1, x2, y2, dashed=False):
     c.drawPath(p, fill=1, stroke=0)
 
 
-def save(name, height, draw):
-    path = OUT / (name + ".pdf")
+def save(name, height, draw, output=OUT):
+    path = output / (name + ".pdf")
     c = canvas.Canvas(str(path), pagesize=(W, height))
     c.setTitle(name.replace("_", " "))
     c.setAuthor("Fabrice Faustin")
@@ -164,7 +165,7 @@ def recovery(c):
         "Result\ncommitted",
         "Injected\nprocess exit",
         "Redelivered\nreceipt",
-        "Duplicate\nacknowledgement",
+        "Redelivery\nacknowledged",
     ]
     times = ["0.000 s", "+0.077 s", "+1.978 s", "+2.180 s"]
     for index, (label, at) in enumerate(zip(labels, times)):
@@ -284,15 +285,18 @@ def earlier(c, evidence):
 
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=OUT)
+    args = parser.parse_args()
+    args.output_dir.mkdir(parents=True, exist_ok=True)
     evidence = json.loads((ROOT / "artifacts/report-20261210/audited-evidence.json").read_text())
-    save("architecture", 153, architecture)
-    save("deployment", 193, deployment)
-    save("control_loop", 75, control_loop)
-    save("worker_recovery", 73, recovery)
-    save("elasticity", 217, lambda c: elasticity(c, evidence))
-    save("earlier_comparison", 99, lambda c: earlier(c, evidence))
-    print(json.dumps({"figures": 6, "directory": str(OUT)}))
+    save("architecture", 153, architecture, args.output_dir)
+    save("deployment", 193, deployment, args.output_dir)
+    save("control_loop", 75, control_loop, args.output_dir)
+    save("worker_recovery", 73, recovery, args.output_dir)
+    save("elasticity", 217, lambda c: elasticity(c, evidence), args.output_dir)
+    save("earlier_comparison", 99, lambda c: earlier(c, evidence), args.output_dir)
+    print(json.dumps({"figures": 6, "directory": str(args.output_dir)}))
 
 
 if __name__ == "__main__":

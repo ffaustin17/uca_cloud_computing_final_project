@@ -44,14 +44,67 @@ No application test is needed for remote configuration/documentation. No AWS act
 
 ## Current milestone
 
-The project report is complete. The nine-page DOCX/PDF follows the accepted
-general-to-specific argument and staged breadth/narrative/evidence/citation/figure/
-editorial/rendered review passes, with event-driven computing, reliability and
-scalability explicit in its title, abstract, introduction and conclusion.
+The sentence-flow expansion review is complete. The current twelve-page DOCX/PDF
+preserves the accepted general-to-specific argument and the event-driven,
+reliability and scalability themes while supplying missing causal explanations
+and transitions. The original nine-page edition remains preserved.
 See [report navigation](report/README.md) and [REPORT_PLAN.md](REPORT_PLAN.md).
 The earlier cloud-readiness statements below are historical December 7 evidence;
 no current AWS state is inferred and no resources were accessed or started for
 this report task.
+
+## Sentence-flow expansion completed December 10 2026
+
+The user requested a sentence-by-sentence reading-context review and explicitly
+selected explanatory flow over the original 8-9-page range. Recorded that accepted
+change in PROJECT_SPEC.md and REPORT_PLAN.md. Reviewed all 188 original body,
+abstract and caption sentences across 37 prose paragraphs. The assessment retains
+67 ideas, recasts 31, expands 77, moves 5 and merges 8. Each decision and its reason
+is recorded against the original sentence in docs/report/LINE_EXPANSION_REVIEW.md.
+Short sentences are retained where their meaning and relation are complete.
+
+The revised manuscript has 4,102 body/abstract/caption words and 44 prose paragraphs.
+Expansions explain synchronous timeout/retry uncertainty, queue buffering, dual-write
+ordering, atomic outbox intent, confirmation/republication, at-least-once processing,
+idempotent persistence, retry exhaustion/redrive policy and immutable inputs. The
+prototype/cloud sections connect images to processes/pods/nodes, requests to limits,
+browser forwarding to Services/overlay paths, and PVC persistence to node locality.
+The control-loop and results sections now explain metric units, desired versus Ready
+capacity, stabilization, workload verification, modeled service time and the inference
+supported by each experiment. Mixed-topic retry/snapshot, publisher/worker, operator/
+observability, component-scaling and storage/managed-service passages have distinct
+paragraph purposes. Figure 04 now labels acknowledgement of the redelivery directly.
+
+Current outputs: artifacts/report-flow-review-20261210/final/ contains the twelve-page
+Word/PDF, sentence-review Markdown and evidence index/data/CSV; a separate ZIP bundles
+these six files. The original five deliverables in artifacts/report-20261210/final/
+were compared with their saved SHA-256 values and are unchanged. Both editions use
+the same measured evidence, fifteen source identities, six figures and two tables.
+No experiment, AWS state or new measured result was added. Source identities/table
+values/citation order were checked for equality or consistency with the baseline;
+the earlier verified URL/source register remains the reference-check record.
+
+Verification: native Documents rendering completed with exit zero using the same
+isolated renderer and cleanup-only Windows workaround documented below. Inspected
+all twelve full pages; after final refinements, inspected changed pages 3 and 4 again.
+The other ten final images match inspected pages byte for byte. Tables stay intact,
+captions remain below figures, the conclusion stays together, and no clipping or
+overlap was observed. Submission audit passes, including a new exact canonical-prose
+match against rendered PDF text, twelve page numbers, six captions, two tables,
+fifteen reference links, black text, Times New Roman/Consolas and caption-only italics.
+Ruff check/format-check pass for all six report tools; git diff --check passes.
+
+The authoring/figure/packaging/audit tools now accept separate output directories so
+revisions preserve earlier deliverables. A maximum-page audit is optional, matching
+the accepted expanded scope. No application code or deployment changed, so application
+tests and cloud operations were unnecessary. The review ledger, unchanged-evidence
+checks, render images and artifact hashes are retained under the new artifact folder.
+
+Local commit boundary: after the baseline report commit 28b66ef, the sentence-flow
+revision records expanded text, its review ledger, isolated-output support and this
+handoff. No public push. Next: user editorial review of the expanded edition; the
+cloud-demo rehearsal remains a separate task requiring an actual-state check.
+No required report-revision work remains.
 
 ## Report completed December 10 2026
 

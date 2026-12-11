@@ -1,5 +1,6 @@
 """Publish selected, credential-free report data with exact retained-run locators."""
 
+import argparse
 import csv
 import hashlib
 import json
@@ -17,7 +18,12 @@ SELECTED = {
 
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=OUT)
+    parser.add_argument("--pages", type=int, default=9)
+    args = parser.parse_args()
+    output = args.output_dir
+    output.mkdir(parents=True, exist_ok=True)
     evidence = json.loads((BASE / "audited-evidence.json").read_text(encoding="utf-8"))
     sources = json.loads((BASE / "sources/source-register.json").read_text(encoding="utf-8"))
     manuscript = json.loads((ROOT / "docs/report/manuscript.json").read_text(encoding="utf-8"))
@@ -40,8 +46,12 @@ def main():
                     "finished_at": state["finished_at"],
                 }
             )
-    (OUT / "Report_Evidence_Data.json").write_text(json.dumps(public, indent=2), encoding="utf-8")
-    with (OUT / "Earlier_Allocation_Trials.csv").open("w", newline="", encoding="utf-8") as handle:
+    (output / "Report_Evidence_Data.json").write_text(
+        json.dumps(public, indent=2), encoding="utf-8"
+    )
+    with (output / "Earlier_Allocation_Trials.csv").open(
+        "w", newline="", encoding="utf-8"
+    ) as handle:
         writer = csv.writer(handle)
         writer.writerow(
             ["condition", "completion_seconds", "unique_tasks_per_second", "archive_member"]
@@ -56,7 +66,7 @@ def main():
         "",
         "Scope",
         "This companion identifies the retained sources of the report's empirical results.",
-        "The report itself is nine pages, including references. This index is supplementary.",
+        f"The report itself is {args.pages} pages, including references. This index is supplementary.",
         "No new cloud trials were run for report preparation. December 7 status is historical.",
         "The GitHub URL in reference [5] supplies project source. The local archives below",
         "contain the retained experiment records; they are not claimed to be published on GitHub.",
@@ -130,7 +140,7 @@ def main():
                 f"  Supports: {source['supports']}",
             ]
         )
-    (OUT / "Report_Evidence_Index.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (output / "Report_Evidence_Index.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(
         json.dumps(
             {

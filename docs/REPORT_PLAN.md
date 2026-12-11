@@ -4,6 +4,10 @@ Accepted December 10, 2026. Target: 8-9 pages including figures and references,
 with title/author/course information on the first page. This authoring target
 does not change the course's original approximate 6-8-page guidance.
 
+For the subsequent sentence-level expansion review, the user explicitly authorized
+additional pages where explanation and reading flow need room. The original
+8-9-page edition is preserved; the revised edition follows this accepted preference.
+
 ## Central argument
 
 Event-driven document generation separates request handling from asynchronous
@@ -44,8 +48,10 @@ an implemented timesheet prototype and recorded cloud experiments.
    record supported claims and check both citation/reference directions.
 6. Figures/tables: author original grayscale diagrams and data-derived exhibits;
    retain underlying values. Gate: correct labels, readable captions and source traceability.
-7. Editorial tightening: remove repetition/procedures, preserve technical core and
-   reach the page target through editing and composition. Gate: accepted writing rules.
+7. Editorial review: remove repetition/procedures, preserve technical core and
+   supply missing causal explanations and sentence transitions. Gate: accepted
+   writing rules and sufficient reading context; the expanded edition may exceed
+   the initial page target.
 8. Document production: editable DOCX plus PDF; render and inspect every page.
    Gate: typography, caption placement, pagination and no clipping/overlap.
 9. Submission audit: check the final rendered text against evidence/citations and

@@ -1,5 +1,6 @@
 """Author the reviewed report with native Word structure and black typography."""
 
+import argparse
 import json
 import re
 from pathlib import Path
@@ -162,7 +163,13 @@ def add_table(document, block):
 
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=OUT)
+    parser.add_argument(
+        "--figure-dir", type=Path, default=ROOT / "artifacts/report-20261210/figures"
+    )
+    args = parser.parse_args()
+    args.output_dir.mkdir(parents=True, exist_ok=True)
     source = json.loads((ROOT / "docs/report/manuscript.json").read_text(encoding="utf-8"))
     document = Document()
     setup(document)
@@ -177,13 +184,19 @@ def main():
     abstract = document.add_paragraph()
     font(abstract.add_run("Abstract. "), bold=True)
     font(abstract.add_run(source["abstract"]))
+    section_title = ""
     for block in source["blocks"]:
         kind = block["type"]
         if kind in ("h1", "h2"):
+            if kind == "h1":
+                section_title = block["text"]
             p = document.add_paragraph(style="Heading 1" if kind == "h1" else "Heading 2")
             font(p.add_run(block["text"]), bold=True)
         elif kind == "p":
-            font(document.add_paragraph().add_run(block["text"]))
+            p = document.add_paragraph()
+            if section_title == "7 Conclusion":
+                p.paragraph_format.keep_together = True
+            font(p.add_run(block["text"]))
         elif kind == "formula":
             p = document.add_paragraph()
             p.paragraph_format.left_indent = Inches(0.15)
@@ -195,7 +208,7 @@ def main():
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             run = p.add_run()
             run.add_picture(
-                str(ROOT / "artifacts/report-20261210/figures" / block["file"]),
+                str(args.figure_dir / block["file"]),
                 width=Inches(block["width"]),
             )
             font(
@@ -217,7 +230,7 @@ def main():
         font(p.add_run(f"[{reference['id']}] {reference['organization']}, "), size=10.5)
         hyperlink(p, reference["title"], reference["url"])
         font(p.add_run(f". {reference['version']}. Accessed Dec. 10, 2026."), size=10.5)
-    target = OUT / "Timesheet_Cloud_Computing_Report.docx"
+    target = args.output_dir / "Timesheet_Cloud_Computing_Report.docx"
     document.save(target)
     text = "\n".join(p.text for p in document.paragraphs)
     assert "\u2014" not in text
