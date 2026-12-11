@@ -22,6 +22,9 @@ flow and authorized additional pages beyond the initial 8-9-page authoring range
 The user then set a hard maximum of ten pages, including figures and references,
 and directed expansion toward familiar scenarios and conceptual grounding rather
 than additional implementation detail. This is the current report constraint.
+The user also requires the project's own evidence to be accessible through the
+GitHub repository cited in the report. Publish reviewed, credential-free evidence
+records and reproduction tools; keep private operational material local.
 
 ## Application scope
 

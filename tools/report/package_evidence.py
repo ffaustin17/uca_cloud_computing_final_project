@@ -68,9 +68,10 @@ def main():
         "This companion identifies the retained sources of the report's empirical results.",
         f"The report itself is {args.pages} pages, including references. This index is supplementary.",
         "No new cloud trials were run for report preparation. December 7 status is historical.",
-        "The GitHub URL in reference [5] supplies project source. The local archives below",
-        "contain the retained experiment records; they are not claimed to be published on GitHub.",
-        "Raw archives include private operational material and are intentionally not bundled.",
+        "Reference [5] links the GitHub repository containing source and public experiment records:",
+        "https://github.com/ffaustin17/uca_cloud_computing_final_project/tree/main/evidence/report-20261210",
+        "The public records reproduce the report claims and plots using a standalone verifier.",
+        "Complete raw archives include private operational material and remain local.",
         "The accompanying JSON/CSV contains selected measurements and archive-member locators.",
         "",
         "Archive identities (SHA-256)",
@@ -128,7 +129,7 @@ def main():
             "",
             "Primary reference verification",
             "All fifteen URLs resolved successfully during preparation. Source identity, version",
-            "and relevance were reviewed; reference [5] uses the local evidence locators above.",
+            "and relevance were reviewed; reference [5] supplies the repository's public evidence index.",
         ]
     )
     for source in sources:

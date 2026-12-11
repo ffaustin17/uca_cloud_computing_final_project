@@ -9,6 +9,7 @@ The central mechanisms are a PostgreSQL transactional outbox, RabbitMQ competing
 
 ## Start here
 
+- [Experimental evidence](evidence/report-20261210/README.md) - public run records, verified synthetic download, plots and offline reproduction of the report's results.
 - [Accepted specification](docs/PROJECT_SPEC.md) - what we are building and why.
 - [Current progress](docs/PROGRESS.md) - what actually exists and what to do next.
 - [Project report](docs/report/README.md) - scenario-grounded report within ten pages, editorial reviews, sources and evidence reproduction.

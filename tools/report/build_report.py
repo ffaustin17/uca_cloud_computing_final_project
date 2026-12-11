@@ -230,8 +230,13 @@ def main():
         p.paragraph_format.line_spacing = 1.0
         p.paragraph_format.space_after = Pt(4)
         font(p.add_run(f"[{reference['id']}] {reference['organization']}, "), size=10.5)
-        hyperlink(p, reference["title"], reference["url"])
-        font(p.add_run(f". {reference['version']}. Accessed Dec. 10, 2026."), size=10.5)
+        if reference.get("show_url"):
+            font(p.add_run(f"{reference['title']}. {reference['version']}.\n"), size=10.5)
+            hyperlink(p, reference["url"], reference["url"])
+            font(p.add_run(". Accessed Dec. 10, 2026."), size=10.5)
+        else:
+            hyperlink(p, reference["title"], reference["url"])
+            font(p.add_run(f". {reference['version']}. Accessed Dec. 10, 2026."), size=10.5)
     target = args.output_dir / "Timesheet_Cloud_Computing_Report.docx"
     document.save(target)
     text = "\n".join(p.text for p in document.paragraphs)

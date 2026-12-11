@@ -1,0 +1,290 @@
+[
+  {
+    "id": "0ae946d3-fd6f-4f5f-b905-da9bb8b5c55a",
+    "stage": "CleanupFailed",
+    "passed": false,
+    "cleanup_verified": false,
+    "started_at": "2026-12-06T21:04:51.217960+00:00",
+    "scenario": "publisher",
+    "selected_for_report": false,
+    "source_member": "recovery/0ae946d3-fd6f-4f5f-b905-da9bb8b5c55a/state.json",
+    "stages": [
+      {
+        "at": "2026-12-06T21:04:51.217991+00:00",
+        "stage": "Preparing"
+      },
+      {
+        "at": "2026-12-06T21:04:54.697983+00:00",
+        "stage": "Armed"
+      },
+      {
+        "at": "2026-12-06T21:04:57.654460+00:00",
+        "stage": "FaultStopped"
+      },
+      {
+        "at": "2026-12-06T21:04:57.672372+00:00",
+        "stage": "Observing"
+      },
+      {
+        "at": "2026-12-06T21:05:26.883213+00:00",
+        "stage": "Restoring"
+      },
+      {
+        "at": "2026-12-06T21:06:39.072629+00:00",
+        "stage": "CleanupFailed"
+      }
+    ]
+  },
+  {
+    "id": "19a8065c-a9fb-462d-b5ab-00ba0ee942b8",
+    "stage": "Completed",
+    "passed": true,
+    "cleanup_verified": true,
+    "started_at": "2026-12-07T13:27:32.406888+00:00",
+    "finished_at": "2026-12-07T13:28:51.062619+00:00",
+    "verified_tasks": 10,
+    "scenario": "worker",
+    "selected_for_report": true,
+    "source_member": "recovery/19a8065c-a9fb-462d-b5ab-00ba0ee942b8/state.json",
+    "stages": [
+      {
+        "at": "2026-12-07T13:27:32.406918+00:00",
+        "stage": "Preparing"
+      },
+      {
+        "at": "2026-12-07T13:27:36.359724+00:00",
+        "stage": "Armed"
+      },
+      {
+        "at": "2026-12-07T13:27:39.327448+00:00",
+        "stage": "FaultStopped"
+      },
+      {
+        "at": "2026-12-07T13:27:46.285215+00:00",
+        "stage": "Observing"
+      },
+      {
+        "at": "2026-12-07T13:28:38.070569+00:00",
+        "stage": "Restoring"
+      },
+      {
+        "at": "2026-12-07T13:28:51.062645+00:00",
+        "stage": "Completed"
+      }
+    ]
+  },
+  {
+    "id": "a8ec3529-f7b4-43aa-83a8-2b79208655c4",
+    "stage": "Completed",
+    "passed": true,
+    "cleanup_verified": true,
+    "started_at": "2026-12-07T13:20:40.600191+00:00",
+    "finished_at": "2026-12-07T13:25:00.844072+00:00",
+    "verified_tasks": 13,
+    "scenario": "broker",
+    "selected_for_report": false,
+    "source_member": "recovery/a8ec3529-f7b4-43aa-83a8-2b79208655c4/state.json",
+    "stages": [
+      {
+        "at": "2026-12-07T13:20:40.600221+00:00",
+        "stage": "Preparing"
+      },
+      {
+        "at": "2026-12-07T13:20:45.031910+00:00",
+        "stage": "Armed"
+      },
+      {
+        "at": "2026-12-07T13:20:48.772228+00:00",
+        "stage": "FaultStopped"
+      },
+      {
+        "at": "2026-12-07T13:20:48.805197+00:00",
+        "stage": "Observing"
+      },
+      {
+        "at": "2026-12-07T13:21:17.007745+00:00",
+        "stage": "Restoring"
+      },
+      {
+        "at": "2026-12-07T13:23:30.718443+00:00",
+        "stage": "CleanupFailed"
+      },
+      {
+        "at": "2026-12-07T13:23:31.646476+00:00",
+        "stage": "Recovering"
+      },
+      {
+        "at": "2026-12-07T13:23:31.651473+00:00",
+        "stage": "Restoring"
+      },
+      {
+        "at": "2026-12-07T13:25:00.844115+00:00",
+        "stage": "Completed"
+      }
+    ]
+  },
+  {
+    "id": "b3a7ef92-c0f4-4fab-8905-8b7f90d5b529",
+    "stage": "Failed",
+    "passed": false,
+    "cleanup_verified": true,
+    "started_at": "2026-12-06T21:17:43.982096+00:00",
+    "finished_at": "2026-12-07T13:19:12.443405+00:00",
+    "verified_tasks": 13,
+    "scenario": "broker",
+    "selected_for_report": false,
+    "source_member": "recovery/b3a7ef92-c0f4-4fab-8905-8b7f90d5b529/state.json",
+    "stages": [
+      {
+        "at": "2026-12-06T21:17:43.982125+00:00",
+        "stage": "Preparing"
+      },
+      {
+        "at": "2026-12-06T21:17:47.998412+00:00",
+        "stage": "Armed"
+      },
+      {
+        "at": "2026-12-06T21:17:51.661805+00:00",
+        "stage": "FaultStopped"
+      },
+      {
+        "at": "2026-12-06T21:17:51.686988+00:00",
+        "stage": "Observing"
+      },
+      {
+        "at": "2026-12-06T21:18:22.886609+00:00",
+        "stage": "Restoring"
+      },
+      {
+        "at": "2026-12-06T21:20:36.211209+00:00",
+        "stage": "CleanupFailed"
+      },
+      {
+        "at": "2026-12-07T13:19:04.532166+00:00",
+        "stage": "Recovering"
+      },
+      {
+        "at": "2026-12-07T13:19:04.537209+00:00",
+        "stage": "Restoring"
+      },
+      {
+        "at": "2026-12-07T13:19:12.443432+00:00",
+        "stage": "Failed"
+      }
+    ]
+  },
+  {
+    "id": "b71acd0b-d991-4cfd-91de-765034d74035",
+    "stage": "Completed",
+    "passed": true,
+    "cleanup_verified": true,
+    "started_at": "2026-12-06T21:12:11.513452+00:00",
+    "finished_at": "2026-12-06T21:13:53.237520+00:00",
+    "verified_tasks": 21,
+    "scenario": "publisher",
+    "selected_for_report": false,
+    "source_member": "recovery/b71acd0b-d991-4cfd-91de-765034d74035/state.json",
+    "stages": [
+      {
+        "at": "2026-12-06T21:12:11.513481+00:00",
+        "stage": "Preparing"
+      },
+      {
+        "at": "2026-12-06T21:12:15.069849+00:00",
+        "stage": "Armed"
+      },
+      {
+        "at": "2026-12-06T21:12:17.769524+00:00",
+        "stage": "FaultStopped"
+      },
+      {
+        "at": "2026-12-06T21:12:17.803991+00:00",
+        "stage": "Observing"
+      },
+      {
+        "at": "2026-12-06T21:12:46.323686+00:00",
+        "stage": "Restoring"
+      },
+      {
+        "at": "2026-12-06T21:13:53.237540+00:00",
+        "stage": "Completed"
+      }
+    ]
+  },
+  {
+    "id": "d6fb47ab-fe8b-478a-834c-410c00ecbf51",
+    "stage": "Completed",
+    "passed": true,
+    "cleanup_verified": true,
+    "started_at": "2026-12-07T13:25:28.935404+00:00",
+    "finished_at": "2026-12-07T13:26:58.948387+00:00",
+    "verified_tasks": 13,
+    "scenario": "broker",
+    "selected_for_report": true,
+    "source_member": "recovery/d6fb47ab-fe8b-478a-834c-410c00ecbf51/state.json",
+    "stages": [
+      {
+        "at": "2026-12-07T13:25:28.935433+00:00",
+        "stage": "Preparing"
+      },
+      {
+        "at": "2026-12-07T13:25:33.257669+00:00",
+        "stage": "Armed"
+      },
+      {
+        "at": "2026-12-07T13:25:37.065216+00:00",
+        "stage": "FaultStopped"
+      },
+      {
+        "at": "2026-12-07T13:25:37.087526+00:00",
+        "stage": "Observing"
+      },
+      {
+        "at": "2026-12-07T13:26:04.107870+00:00",
+        "stage": "Restoring"
+      },
+      {
+        "at": "2026-12-07T13:26:58.948411+00:00",
+        "stage": "Completed"
+      }
+    ]
+  },
+  {
+    "id": "e4dcb693-8f92-47f7-b7f9-e63208aa24fd",
+    "stage": "Completed",
+    "passed": true,
+    "cleanup_verified": true,
+    "started_at": "2026-12-06T21:15:52.965357+00:00",
+    "finished_at": "2026-12-06T21:17:34.663691+00:00",
+    "verified_tasks": 21,
+    "scenario": "publisher",
+    "selected_for_report": true,
+    "source_member": "recovery/e4dcb693-8f92-47f7-b7f9-e63208aa24fd/state.json",
+    "stages": [
+      {
+        "at": "2026-12-06T21:15:52.965386+00:00",
+        "stage": "Preparing"
+      },
+      {
+        "at": "2026-12-06T21:15:56.484524+00:00",
+        "stage": "Armed"
+      },
+      {
+        "at": "2026-12-06T21:15:59.162554+00:00",
+        "stage": "FaultStopped"
+      },
+      {
+        "at": "2026-12-06T21:15:59.184277+00:00",
+        "stage": "Observing"
+      },
+      {
+        "at": "2026-12-06T21:16:26.870044+00:00",
+        "stage": "Restoring"
+      },
+      {
+        "at": "2026-12-06T21:17:34.663717+00:00",
+        "stage": "Completed"
+      }
+    ]
+  }
+]

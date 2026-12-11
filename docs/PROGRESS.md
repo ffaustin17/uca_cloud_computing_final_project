@@ -44,7 +44,10 @@ No application test is needed for remote configuration/documentation. No AWS act
 
 ## Current milestone
 
-The current report meets the user's hard ten-page cap, including references.
+The report's GitHub evidence publication is the active task. A public, field-selected
+evidence package and offline verifier are prepared; publication/remote verification
+are pending. Reference [5] now visibly displays the repository URL.
+The report retains the user's hard ten-page cap, including references.
 It grounds the event-driven reliability/scalability argument in a familiar
 timesheet-export experience, preserving conceptual examples while trimming
 repeated implementation detail. Earlier nine- and twelve-page editions remain preserved.
@@ -52,6 +55,37 @@ See [report navigation](report/README.md) and [REPORT_PLAN.md](REPORT_PLAN.md).
 The earlier cloud-readiness statements below are historical December 7 evidence;
 no current AWS state is inferred and no resources were accessed or started for
 this report task.
+
+## GitHub evidence package prepared December 10 2026
+
+The user requested the GitHub repository as the project's own evidence citation,
+including evidence in that repository. This authorizes publication of the reviewed
+evidence and synchronized project sources. The repository is public; refreshed
+origin/main and confirmed twelve local commits are ahead with no remote-only commits.
+The outgoing source/history requires credential review before its fast-forward push.
+
+Prepared evidence/report-20261210/ with nine controlled allocation summaries, three
+selected recovery runs including observations/checks/verified-download records,
+target-worker events, both scaling sessions with per-task verification and samples,
+queue series, placement/network/integration results, nonselected recovery outcomes,
+and an actual 738-row download from the fictional fixture. Retained source archive/
+member hashes and exported file hashes are recorded in provenance.json. Explicit
+field selection excludes credentials, URLs, host identities, user IDs and free-form
+private logs; node names use role aliases. Complete operational archives remain local.
+
+verify_public_evidence.py checks the committed records without private archives,
+recomputes 88.87/44.77/53.11-second means, 1.985 duration ratio, 21/13/10 recovery
+tasks, 147/150 scaling tasks and the commit/crash/redelivery/ack timing. It verifies
+file integrity and the browser download checksum. build_figures.py accepts this
+public-derived data; both empirical plots reproduce byte-for-byte. Public evidence
+directory Gitleaks scan passed. Export/verification/drawing tools run successfully;
+Ruff checks pass. No application/cloud changes or new experiments.
+
+Reference [5] names the GitHub repository and displays its URL explicitly. Updated
+repository/report navigation and added a claim-to-record evidence index. The revised
+Word/PDF build is under artifacts/report-github-evidence-20261210/. Next: finish
+render/page validation, audit the outgoing history for private values, publish by
+fast-forward and verify the public files and repository head before final delivery.
 
 ## Scenario-grounded ten-page report December 10 2026
 

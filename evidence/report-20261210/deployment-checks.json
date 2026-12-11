@@ -1,0 +1,18 @@
+{
+  "observed_at": 1796651024.9302254,
+  "node_count": 3,
+  "workers_per_compute_node": {
+    "compute-agent-1": 2,
+    "compute-agent-2": 2
+  },
+  "network_probe": {
+    "postgres": "blocked after name resolution: ConnectionRefusedError",
+    "rabbitmq": "blocked after name resolution: ConnectionRefusedError",
+    "instance_metadata": "blocked after name resolution: ConnectionRefusedError"
+  },
+  "integration": {
+    "passed": 13,
+    "warnings": 6,
+    "seconds": 28.69
+  }
+}

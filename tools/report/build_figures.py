@@ -287,9 +287,12 @@ def earlier(c, evidence):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=OUT)
+    parser.add_argument(
+        "--evidence", type=Path, default=ROOT / "artifacts/report-20261210/audited-evidence.json"
+    )
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    evidence = json.loads((ROOT / "artifacts/report-20261210/audited-evidence.json").read_text())
+    evidence = json.loads(args.evidence.read_text(encoding="utf-8"))
     save("architecture", 153, architecture, args.output_dir)
     save("deployment", 193, deployment, args.output_dir)
     save("control_loop", 75, control_loop, args.output_dir)

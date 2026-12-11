@@ -1,0 +1,15 @@
+{
+  "rows": 738,
+  "sha256": "b50d9225bc37046cc8be8ad684bbc47791921dc78440764da577cc0c76a7bf5c",
+  "recorded_checksum": "b50d9225bc37046cc8be8ad684bbc47791921dc78440764da577cc0c76a7bf5c",
+  "status": "completed",
+  "tasks": [
+    {
+      "id": "854f8e56-cd31-4501-be70-83a38b4771f9",
+      "status": "completed",
+      "completed_at": "2026-12-07T13:40:44.620813Z",
+      "row_count": 738,
+      "checksum": "b50d9225bc37046cc8be8ad684bbc47791921dc78440764da577cc0c76a7bf5c"
+    }
+  ]
+}

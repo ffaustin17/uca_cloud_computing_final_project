@@ -2,6 +2,7 @@
 
 ## Project and handoff
 
+- [Public experimental evidence](../evidence/report-20261210/README.md): report claims mapped to recorded runs, checksums, plots and a standalone verifier.
 - [PROJECT_SPEC.md](PROJECT_SPEC.md): static scope, functional semantics, cloud mechanisms, evaluation requirements.
 - [PROGRESS.md](PROGRESS.md): living milestone status, checks, limitations, handoff instructions.
 - [Project report](report/README.md): scenario-grounded manuscript within ten pages, editorial reviews and traceable recovery/scaling evidence; [accepted production plan](REPORT_PLAN.md).

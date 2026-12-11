@@ -9,26 +9,39 @@ sentence-by-sentence assessment is in [LINE_EXPANSION_REVIEW.md](LINE_EXPANSION_
 
 ## Deliverables
 
-The current ten-page edition lives under `artifacts/report-ten-page-20261210/final/`:
+The current ten-page edition with the explicit GitHub citation lives under
+`artifacts/report-github-evidence-20261210/final/`:
 
 - `Timesheet_Cloud_Computing_Report.docx`: editable, structured Word report.
 - `Timesheet_Cloud_Computing_Report.pdf`: matching rendered submission copy.
 - `Report_Evidence_Index.txt`: archive identities, selected run locators and source checks.
 - `Report_Evidence_Data.json` and `Earlier_Allocation_Trials.csv`: selected, sanitized measurements.
-- `Revision_Notes.md`: rationale for the scenario grounding and editorial choices.
+- The repository's [public evidence index](../../evidence/report-20261210/README.md)
+  supplies recorded run data, plots, an actual synthetic download and offline verification.
 
 The report is ten pages including references, matching the user's current hard cap.
 The original nine-page edition remains under `artifacts/report-20261210/`; the
 twelve-page sentence-expansion edition remains under `artifacts/report-flow-review-20261210/`.
-The current six-file bundle is `artifacts/report-ten-page-20261210/Timesheet_Report_Submission.zip`.
+The preceding ten-page edition remains under `artifacts/report-ten-page-20261210/`.
+The current bundle is `artifacts/report-github-evidence-20261210/Timesheet_Report_Submission.zip`.
 Supplementary evidence and review files do not
 extend the report's narrative. Private raw archives and runtime environments stay
-outside the submission bundle and Git history. The reference to the public source
-repository does not imply that private evidence archives are available there.
+outside the submission bundle and Git history. Reference [5] links the GitHub
+repository, whose evidence index maps report claims to public measurements and
+recorded verification. It no longer depends on an accompanying private archive.
 
 ## Reproduction
 
-The tools in `tools/report/` read retained evidence without connecting to AWS:
+The public evidence can be verified without private archives or cloud access:
+
+```powershell
+python tools/report/verify_public_evidence.py --figure-data artifacts/public-report/figure-data.json
+python tools/report/build_figures.py --evidence artifacts/public-report/figure-data.json --output-dir artifacts/public-report/figures
+```
+
+`export_public_evidence.py` is a maintainer tool that projects retained private
+records into the committed public schema. It is unnecessary for fresh-clone
+verification. The earlier archive-based tools remain available for provenance checks:
 
 1. `audit_evidence.py` verifies archive hashes and derives measurements.
 2. `audit_sources.py` opens the fifteen cited URLs and records identities and claim support.
@@ -47,11 +60,12 @@ Source access needs network connectivity; evidence and document generation are l
 For the current edition, preserve earlier output directories by passing explicit paths:
 
 ```powershell
-python tools/report/build_figures.py --output-dir artifacts/report-ten-page-20261210/figures
-python tools/report/build_report.py --output-dir artifacts/report-ten-page-20261210/final --figure-dir artifacts/report-ten-page-20261210/figures
+python tools/report/verify_public_evidence.py --figure-data artifacts/report-github-evidence-20261210/figure-data.json
+python tools/report/build_figures.py --evidence artifacts/report-github-evidence-20261210/figure-data.json --output-dir artifacts/report-github-evidence-20261210/figures
+python tools/report/build_report.py --output-dir artifacts/report-github-evidence-20261210/final --figure-dir artifacts/report-github-evidence-20261210/figures
 # Render this DOCX to the matching PDF before packaging or auditing it.
-python tools/report/package_evidence.py --output-dir artifacts/report-ten-page-20261210/final --pages 10
-python tools/report/audit_submission.py --output-dir artifacts/report-ten-page-20261210/final --review-dir artifacts/report-ten-page-20261210 --max-pages 10
+python tools/report/package_evidence.py --output-dir artifacts/report-github-evidence-20261210/final --pages 10
+python tools/report/audit_submission.py --output-dir artifacts/report-github-evidence-20261210/final --review-dir artifacts/report-github-evidence-20261210 --max-pages 10
 ```
 
 The submission audit also checks that every canonical prose passage appears in

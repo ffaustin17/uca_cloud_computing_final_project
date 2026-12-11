@@ -388,10 +388,11 @@
     {
       "id": 5,
       "organization": "F. Faustin",
-      "title": "Timesheet Lab source and experiment records",
-      "version": "December 1, 6 and 7, 2026; accompanying evidence index",
+      "title": "Timesheet Lab: source code and experimental evidence",
+      "version": "GitHub repository",
       "url": "https://github.com/ffaustin17/uca_cloud_computing_final_project",
-      "supports": "Implemented application/configuration and own empirical results; exact archive/run locators in the accompanying evidence index"
+      "supports": "Implemented source and committed public experiment records in evidence/report-20261210, including offline verification and plot reproduction",
+      "show_url": true
     },
     {
       "id": 6,

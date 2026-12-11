@@ -1,0 +1,3175 @@
+[
+  {
+    "id": "e4dcb693-8f92-47f7-b7f9-e63208aa24fd",
+    "stage": "Completed",
+    "options": {
+      "scenario": "publisher",
+      "requests": 8,
+      "interval_seconds": 2.0,
+      "hold_seconds": 30.0,
+      "drain_seconds": 300.0
+    },
+    "passed": true,
+    "started_at": "2026-12-06T21:15:52.965357+00:00",
+    "stopped_at": "2026-12-06T21:15:59.162531+00:00",
+    "restore_started_at": "2026-12-06T21:16:26.870018+00:00",
+    "finished_at": "2026-12-06T21:17:34.663691+00:00",
+    "checks": {
+      "controller_completed": true,
+      "all_artifacts_verified": true,
+      "requested_admissions_observed": true,
+      "fault_observed": true,
+      "no_unfinished_work": true
+    },
+    "cleanup_verified": true,
+    "verified_tasks": 21,
+    "source_member": "recovery/e4dcb693-8f92-47f7-b7f9-e63208aa24fd/state.json",
+    "observations": [
+      {
+        "observed_at": "2026-12-06T21:16:02.056940+00:00",
+        "scoped_tasks": 0,
+        "scoped_unpublished": 0,
+        "scoped_oldest_outbox_seconds": 0,
+        "global_unfinished": 3,
+        "global_unpublished": 3,
+        "armed_tasks": [],
+        "tasks": [],
+        "results": [],
+        "at": 1796591762.2555332,
+        "api_ready": true,
+        "publisher_running": false,
+        "broker_running": true
+      },
+      {
+        "observed_at": "2026-12-06T21:16:06.875360+00:00",
+        "scoped_tasks": 6,
+        "scoped_unpublished": 6,
+        "scoped_oldest_outbox_seconds": 7.584699,
+        "global_unfinished": 10,
+        "global_unpublished": 10,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "63cc8b78-8c11-413e-bf72-2129c779e182",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "6dbccc06-0dec-4ef3-aefc-ad73afc4f9ba",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "0edf03a8-b70e-441e-bf85-aaee76392150",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "8b00bcd6-e3af-4618-881c-de426939cfc8",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "27f1f0cd-527c-4eee-9d3f-c17c98413c7a",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "90e097c3-3e74-4112-8db7-6d3fdad66828",
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "results": [],
+        "at": 1796591767.0848432,
+        "api_ready": true,
+        "publisher_running": false,
+        "broker_running": true
+      },
+      {
+        "observed_at": "2026-12-06T21:16:12.577779+00:00",
+        "scoped_tasks": 16,
+        "scoped_unpublished": 16,
+        "scoped_oldest_outbox_seconds": 13.28712,
+        "global_unfinished": 18,
+        "global_unpublished": 18,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "63cc8b78-8c11-413e-bf72-2129c779e182",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "6dbccc06-0dec-4ef3-aefc-ad73afc4f9ba",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "0edf03a8-b70e-441e-bf85-aaee76392150",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "8b00bcd6-e3af-4618-881c-de426939cfc8",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "27f1f0cd-527c-4eee-9d3f-c17c98413c7a",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "90e097c3-3e74-4112-8db7-6d3fdad66828",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "ddb3c06d-4858-467d-8a5e-c11b09634890",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "4cfb7fe8-d12e-4204-a869-300a739b4450",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "21ed20ac-9f27-4114-bc6c-28e01005842d",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "5c5d5fde-4341-46d1-ba69-4ff1c9e0161a",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "0c9bf3e0-ae8f-4c30-9429-f2d3195f1ac4",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "d6d27b7a-3a20-4a58-8ba9-6eeedd273167",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "8b5800dd-16e8-4829-8b17-27385c0b7ec9",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "db08783b-8a66-4317-886e-284a40318c23",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "6bd0dedf-847d-4d97-8343-d2415dae7a96",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "cc74d511-ff04-4e6f-a056-e41bfb9ea743",
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "results": [],
+        "at": 1796591772.838512,
+        "api_ready": true,
+        "publisher_running": false,
+        "broker_running": true
+      },
+      {
+        "observed_at": "2026-12-06T21:16:17.927959+00:00",
+        "scoped_tasks": 21,
+        "scoped_unpublished": 21,
+        "scoped_oldest_outbox_seconds": 18.637298,
+        "global_unfinished": 21,
+        "global_unpublished": 21,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "63cc8b78-8c11-413e-bf72-2129c779e182",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "6dbccc06-0dec-4ef3-aefc-ad73afc4f9ba",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "0edf03a8-b70e-441e-bf85-aaee76392150",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "8b00bcd6-e3af-4618-881c-de426939cfc8",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "27f1f0cd-527c-4eee-9d3f-c17c98413c7a",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "90e097c3-3e74-4112-8db7-6d3fdad66828",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "ddb3c06d-4858-467d-8a5e-c11b09634890",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "4cfb7fe8-d12e-4204-a869-300a739b4450",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "21ed20ac-9f27-4114-bc6c-28e01005842d",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "5c5d5fde-4341-46d1-ba69-4ff1c9e0161a",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "0c9bf3e0-ae8f-4c30-9429-f2d3195f1ac4",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "d6d27b7a-3a20-4a58-8ba9-6eeedd273167",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "8b5800dd-16e8-4829-8b17-27385c0b7ec9",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "db08783b-8a66-4317-886e-284a40318c23",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "6bd0dedf-847d-4d97-8343-d2415dae7a96",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "cc74d511-ff04-4e6f-a056-e41bfb9ea743",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "e5424c00-b898-4e19-ab02-ea6f0abb7266",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "14a9e371-74ff-489b-bffd-cf6fc3f94754",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "d6a7df5a-7bcc-42b1-9a3a-8e8c6d9a2479",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "c1ebf032-7f72-4152-8a7a-be555bd088c8",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "a7c71130-5830-4561-8e5c-2e959ad54257",
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "results": [],
+        "at": 1796591778.3156507,
+        "api_ready": true,
+        "publisher_running": false,
+        "broker_running": true
+      },
+      {
+        "observed_at": "2026-12-06T21:16:24.210707+00:00",
+        "scoped_tasks": 21,
+        "scoped_unpublished": 21,
+        "scoped_oldest_outbox_seconds": 24.92006,
+        "global_unfinished": 21,
+        "global_unpublished": 21,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "63cc8b78-8c11-413e-bf72-2129c779e182",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "6dbccc06-0dec-4ef3-aefc-ad73afc4f9ba",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "0edf03a8-b70e-441e-bf85-aaee76392150",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "8b00bcd6-e3af-4618-881c-de426939cfc8",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "27f1f0cd-527c-4eee-9d3f-c17c98413c7a",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "90e097c3-3e74-4112-8db7-6d3fdad66828",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "ddb3c06d-4858-467d-8a5e-c11b09634890",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "4cfb7fe8-d12e-4204-a869-300a739b4450",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "21ed20ac-9f27-4114-bc6c-28e01005842d",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "5c5d5fde-4341-46d1-ba69-4ff1c9e0161a",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "0c9bf3e0-ae8f-4c30-9429-f2d3195f1ac4",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "d6d27b7a-3a20-4a58-8ba9-6eeedd273167",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "8b5800dd-16e8-4829-8b17-27385c0b7ec9",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "db08783b-8a66-4317-886e-284a40318c23",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "6bd0dedf-847d-4d97-8343-d2415dae7a96",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "cc74d511-ff04-4e6f-a056-e41bfb9ea743",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "e5424c00-b898-4e19-ab02-ea6f0abb7266",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "14a9e371-74ff-489b-bffd-cf6fc3f94754",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "d6a7df5a-7bcc-42b1-9a3a-8e8c6d9a2479",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "c1ebf032-7f72-4152-8a7a-be555bd088c8",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "a7c71130-5830-4561-8e5c-2e959ad54257",
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "results": [],
+        "at": 1796591784.6712496,
+        "api_ready": true,
+        "publisher_running": false,
+        "broker_running": true
+      }
+    ],
+    "final_database": {
+      "observed_at": "2026-12-06T21:17:30.235789+00:00",
+      "scoped_tasks": 21,
+      "scoped_unpublished": 0,
+      "scoped_oldest_outbox_seconds": 0,
+      "global_unfinished": 0,
+      "global_unpublished": 0,
+      "armed_tasks": [],
+      "tasks": [
+        {
+          "id": "63cc8b78-8c11-413e-bf72-2129c779e182",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "8b5800dd-16e8-4829-8b17-27385c0b7ec9",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "6dbccc06-0dec-4ef3-aefc-ad73afc4f9ba",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "0edf03a8-b70e-441e-bf85-aaee76392150",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "db08783b-8a66-4317-886e-284a40318c23",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "8b00bcd6-e3af-4618-881c-de426939cfc8",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "27f1f0cd-527c-4eee-9d3f-c17c98413c7a",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "6bd0dedf-847d-4d97-8343-d2415dae7a96",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "90e097c3-3e74-4112-8db7-6d3fdad66828",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "ddb3c06d-4858-467d-8a5e-c11b09634890",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "cc74d511-ff04-4e6f-a056-e41bfb9ea743",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "4cfb7fe8-d12e-4204-a869-300a739b4450",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "21ed20ac-9f27-4114-bc6c-28e01005842d",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "e5424c00-b898-4e19-ab02-ea6f0abb7266",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "5c5d5fde-4341-46d1-ba69-4ff1c9e0161a",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "0c9bf3e0-ae8f-4c30-9429-f2d3195f1ac4",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "14a9e371-74ff-489b-bffd-cf6fc3f94754",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "d6d27b7a-3a20-4a58-8ba9-6eeedd273167",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "d6a7df5a-7bcc-42b1-9a3a-8e8c6d9a2479",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "c1ebf032-7f72-4152-8a7a-be555bd088c8",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "a7c71130-5830-4561-8e5c-2e959ad54257",
+          "status": "completed",
+          "attempts": 1
+        }
+      ],
+      "results": [
+        {
+          "task_id": "63cc8b78-8c11-413e-bf72-2129c779e182",
+          "checksum": "27b5b279509b1270f40d1396a3396399ccc58f4bc0f9b4966b52f2de624bc807",
+          "row_count": 23,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "6dbccc06-0dec-4ef3-aefc-ad73afc4f9ba",
+          "checksum": "356598c25bfc9e05713cdec29d4f22e936cb7f1cd1327295b21ddce08ca6790d",
+          "row_count": 17,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "0edf03a8-b70e-441e-bf85-aaee76392150",
+          "checksum": "fe41107b1dd25de89308918833e720fb2835c5026db88f007896d45b1accdeab",
+          "row_count": 6,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "8b00bcd6-e3af-4618-881c-de426939cfc8",
+          "checksum": "f1ff23dcef1b5d075d4b8021d20487fbc6e814c7239e83164357c9a51b3fa862",
+          "row_count": 11,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "27f1f0cd-527c-4eee-9d3f-c17c98413c7a",
+          "checksum": "cb3017573996e87fbb3d6ac4971fd8d25471bd3f36d76f8a5228d04d82da1200",
+          "row_count": 22,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "90e097c3-3e74-4112-8db7-6d3fdad66828",
+          "checksum": "182983e79adaed5744d527350c175439cf4f8fe3d570260e73275f7613e21906",
+          "row_count": 41,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "ddb3c06d-4858-467d-8a5e-c11b09634890",
+          "checksum": "27b5b279509b1270f40d1396a3396399ccc58f4bc0f9b4966b52f2de624bc807",
+          "row_count": 23,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "4cfb7fe8-d12e-4204-a869-300a739b4450",
+          "checksum": "563b1267574f20912c35682284681d6af057691d2e5c63fd5e8733dcdafccde6",
+          "row_count": 4,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "21ed20ac-9f27-4114-bc6c-28e01005842d",
+          "checksum": "aa83ce51fa694d2db238deace3f6e5bcdd8bb83467eff1a1b898c9f253dd785a",
+          "row_count": 7,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "5c5d5fde-4341-46d1-ba69-4ff1c9e0161a",
+          "checksum": "fe41107b1dd25de89308918833e720fb2835c5026db88f007896d45b1accdeab",
+          "row_count": 6,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "0c9bf3e0-ae8f-4c30-9429-f2d3195f1ac4",
+          "checksum": "27b5b279509b1270f40d1396a3396399ccc58f4bc0f9b4966b52f2de624bc807",
+          "row_count": 23,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "d6d27b7a-3a20-4a58-8ba9-6eeedd273167",
+          "checksum": "563b1267574f20912c35682284681d6af057691d2e5c63fd5e8733dcdafccde6",
+          "row_count": 4,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "8b5800dd-16e8-4829-8b17-27385c0b7ec9",
+          "checksum": "aa83ce51fa694d2db238deace3f6e5bcdd8bb83467eff1a1b898c9f253dd785a",
+          "row_count": 7,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "db08783b-8a66-4317-886e-284a40318c23",
+          "checksum": "356598c25bfc9e05713cdec29d4f22e936cb7f1cd1327295b21ddce08ca6790d",
+          "row_count": 17,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "6bd0dedf-847d-4d97-8343-d2415dae7a96",
+          "checksum": "fe41107b1dd25de89308918833e720fb2835c5026db88f007896d45b1accdeab",
+          "row_count": 6,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "cc74d511-ff04-4e6f-a056-e41bfb9ea743",
+          "checksum": "b50d9225bc37046cc8be8ad684bbc47791921dc78440764da577cc0c76a7bf5c",
+          "row_count": 738,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "e5424c00-b898-4e19-ab02-ea6f0abb7266",
+          "checksum": "356598c25bfc9e05713cdec29d4f22e936cb7f1cd1327295b21ddce08ca6790d",
+          "row_count": 17,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "14a9e371-74ff-489b-bffd-cf6fc3f94754",
+          "checksum": "fe41107b1dd25de89308918833e720fb2835c5026db88f007896d45b1accdeab",
+          "row_count": 6,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "d6a7df5a-7bcc-42b1-9a3a-8e8c6d9a2479",
+          "checksum": "563b1267574f20912c35682284681d6af057691d2e5c63fd5e8733dcdafccde6",
+          "row_count": 4,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "c1ebf032-7f72-4152-8a7a-be555bd088c8",
+          "checksum": "aa83ce51fa694d2db238deace3f6e5bcdd8bb83467eff1a1b898c9f253dd785a",
+          "row_count": 7,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "a7c71130-5830-4561-8e5c-2e959ad54257",
+          "checksum": "356598c25bfc9e05713cdec29d4f22e936cb7f1cd1327295b21ddce08ca6790d",
+          "row_count": 17,
+          "checksum_valid": true
+        }
+      ]
+    },
+    "queue_after": {
+      "messages_ready": 0,
+      "messages_unacknowledged": 0,
+      "consumers": 1
+    },
+    "requests": [
+      {
+        "submission_id": "ca2e7a9b-3765-485f-a3cc-5e88622a033a",
+        "persona": "alice",
+        "state": "completed",
+        "planned_at": 1796591759.2164223,
+        "submitted_at": 1796591759.226827,
+        "accepted_at": "2026-12-06T21:15:59.279479Z",
+        "verified_at": 1796591804.882745,
+        "request_id": "bf51b397-fac2-4f66-a607-376622eeccbb",
+        "expected_tasks": 1,
+        "total": 1,
+        "completed": 1,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "acme"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "63cc8b78-8c11-413e-bf72-2129c779e182",
+            "completed_at": "2026-12-06T21:16:44.296519Z",
+            "rows": 23,
+            "seconds": 211380,
+            "sha256": "27b5b279509b1270f40d1396a3396399ccc58f4bc0f9b4966b52f2de624bc807"
+          }
+        ]
+      },
+      {
+        "submission_id": "c59674c8-26c8-4cad-a628-e377a2c15212",
+        "persona": "alice",
+        "state": "completed",
+        "planned_at": 1796591761.216422,
+        "submitted_at": 1796591761.2428615,
+        "accepted_at": "2026-12-06T21:16:01.275620Z",
+        "verified_at": 1796591807.7761292,
+        "request_id": "707205a6-1fbe-4e5a-a16c-53452f78b19b",
+        "expected_tasks": 2,
+        "total": 2,
+        "completed": 2,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "northstar",
+            "maple"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "6dbccc06-0dec-4ef3-aefc-ad73afc4f9ba",
+            "completed_at": "2026-12-06T21:16:45.775675Z",
+            "rows": 17,
+            "seconds": 149640,
+            "sha256": "356598c25bfc9e05713cdec29d4f22e936cb7f1cd1327295b21ddce08ca6790d"
+          },
+          {
+            "task_id": "0edf03a8-b70e-441e-bf85-aaee76392150",
+            "completed_at": "2026-12-06T21:16:46.965768Z",
+            "rows": 6,
+            "seconds": 64800,
+            "sha256": "fe41107b1dd25de89308918833e720fb2835c5026db88f007896d45b1accdeab"
+          }
+        ]
+      },
+      {
+        "submission_id": "1a4b9420-3749-4e99-864c-59788377abf3",
+        "persona": "alice",
+        "state": "completed",
+        "planned_at": 1796591763.216422,
+        "submitted_at": 1796591763.2433875,
+        "accepted_at": "2026-12-06T21:16:03.272027Z",
+        "verified_at": 1796591812.888208,
+        "request_id": "1ba16921-e130-48b3-a9d3-4ac3dbc19060",
+        "expected_tasks": 3,
+        "total": 3,
+        "completed": 3,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-09-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "maple",
+            "harbor",
+            "cedar"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "8b00bcd6-e3af-4618-881c-de426939cfc8",
+            "completed_at": "2026-12-06T21:16:48.268956Z",
+            "rows": 11,
+            "seconds": 81000,
+            "sha256": "f1ff23dcef1b5d075d4b8021d20487fbc6e814c7239e83164357c9a51b3fa862"
+          },
+          {
+            "task_id": "27f1f0cd-527c-4eee-9d3f-c17c98413c7a",
+            "completed_at": "2026-12-06T21:16:49.893337Z",
+            "rows": 22,
+            "seconds": 169860,
+            "sha256": "cb3017573996e87fbb3d6ac4971fd8d25471bd3f36d76f8a5228d04d82da1200"
+          },
+          {
+            "task_id": "90e097c3-3e74-4112-8db7-6d3fdad66828",
+            "completed_at": "2026-12-06T21:16:51.879294Z",
+            "rows": 41,
+            "seconds": 331740,
+            "sha256": "182983e79adaed5744d527350c175439cf4f8fe3d570260e73275f7613e21906"
+          }
+        ]
+      },
+      {
+        "submission_id": "644a15f6-fbbc-42be-8cf5-7b417c5142d2",
+        "persona": "alice",
+        "state": "completed",
+        "planned_at": 1796591765.2164223,
+        "submitted_at": 1796591765.2316148,
+        "accepted_at": "2026-12-06T21:16:05.258067Z",
+        "verified_at": 1796591818.0935054,
+        "request_id": "54fd1551-b320-4965-ae95-d3522a40787b",
+        "expected_tasks": 4,
+        "total": 4,
+        "completed": 4,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "harbor",
+            "cedar",
+            "acme",
+            "northstar"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "ddb3c06d-4858-467d-8a5e-c11b09634890",
+            "completed_at": "2026-12-06T21:16:53.527019Z",
+            "rows": 23,
+            "seconds": 211380,
+            "sha256": "27b5b279509b1270f40d1396a3396399ccc58f4bc0f9b4966b52f2de624bc807"
+          },
+          {
+            "task_id": "4cfb7fe8-d12e-4204-a869-300a739b4450",
+            "completed_at": "2026-12-06T21:16:54.757725Z",
+            "rows": 4,
+            "seconds": 30180,
+            "sha256": "563b1267574f20912c35682284681d6af057691d2e5c63fd5e8733dcdafccde6"
+          },
+          {
+            "task_id": "21ed20ac-9f27-4114-bc6c-28e01005842d",
+            "completed_at": "2026-12-06T21:16:56.020594Z",
+            "rows": 7,
+            "seconds": 55200,
+            "sha256": "aa83ce51fa694d2db238deace3f6e5bcdd8bb83467eff1a1b898c9f253dd785a"
+          },
+          {
+            "task_id": "5c5d5fde-4341-46d1-ba69-4ff1c9e0161a",
+            "completed_at": "2026-12-06T21:16:57.203146Z",
+            "rows": 6,
+            "seconds": 64800,
+            "sha256": "fe41107b1dd25de89308918833e720fb2835c5026db88f007896d45b1accdeab"
+          }
+        ]
+      },
+      {
+        "submission_id": "ad76b7ca-30d3-439c-868e-d86fefc90952",
+        "persona": "alice",
+        "state": "completed",
+        "planned_at": 1796591767.216422,
+        "submitted_at": 1796591767.2433677,
+        "accepted_at": "2026-12-06T21:16:07.272552Z",
+        "verified_at": 1796591824.3988376,
+        "request_id": "ac079a96-585a-4386-bd72-022456aa6ce9",
+        "expected_tasks": 5,
+        "total": 5,
+        "completed": 5,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "cedar",
+            "acme",
+            "northstar",
+            "maple",
+            "harbor"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "0c9bf3e0-ae8f-4c30-9429-f2d3195f1ac4",
+            "completed_at": "2026-12-06T21:16:58.752428Z",
+            "rows": 23,
+            "seconds": 211380,
+            "sha256": "27b5b279509b1270f40d1396a3396399ccc58f4bc0f9b4966b52f2de624bc807"
+          },
+          {
+            "task_id": "d6d27b7a-3a20-4a58-8ba9-6eeedd273167",
+            "completed_at": "2026-12-06T21:16:59.977688Z",
+            "rows": 4,
+            "seconds": 30180,
+            "sha256": "563b1267574f20912c35682284681d6af057691d2e5c63fd5e8733dcdafccde6"
+          },
+          {
+            "task_id": "8b5800dd-16e8-4829-8b17-27385c0b7ec9",
+            "completed_at": "2026-12-06T21:17:01.243906Z",
+            "rows": 7,
+            "seconds": 55200,
+            "sha256": "aa83ce51fa694d2db238deace3f6e5bcdd8bb83467eff1a1b898c9f253dd785a"
+          },
+          {
+            "task_id": "db08783b-8a66-4317-886e-284a40318c23",
+            "completed_at": "2026-12-06T21:17:02.649759Z",
+            "rows": 17,
+            "seconds": 149640,
+            "sha256": "356598c25bfc9e05713cdec29d4f22e936cb7f1cd1327295b21ddce08ca6790d"
+          },
+          {
+            "task_id": "6bd0dedf-847d-4d97-8343-d2415dae7a96",
+            "completed_at": "2026-12-06T21:17:03.831902Z",
+            "rows": 6,
+            "seconds": 64800,
+            "sha256": "fe41107b1dd25de89308918833e720fb2835c5026db88f007896d45b1accdeab"
+          }
+        ]
+      },
+      {
+        "submission_id": "59f4891d-82e7-41ef-8fef-b6c3e4e3c08a",
+        "persona": "alice",
+        "state": "completed",
+        "planned_at": 1796591769.2164226,
+        "submitted_at": 1796591769.2213738,
+        "accepted_at": "2026-12-06T21:16:09.261051Z",
+        "verified_at": 1796591839.84473,
+        "request_id": "5c712a5a-5eeb-4f33-9490-a2e53ec76d49",
+        "expected_tasks": 1,
+        "total": 1,
+        "completed": 1,
+        "choice": {
+          "output_mode": "consolidated",
+          "start_date": "2025-12-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "acme",
+            "northstar",
+            "maple",
+            "harbor",
+            "cedar"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "cc74d511-ff04-4e6f-a056-e41bfb9ea743",
+            "completed_at": "2026-12-06T21:17:19.683947Z",
+            "rows": 738,
+            "seconds": 6147000,
+            "sha256": "b50d9225bc37046cc8be8ad684bbc47791921dc78440764da577cc0c76a7bf5c"
+          }
+        ]
+      },
+      {
+        "submission_id": "67ba10db-e44f-471a-bca5-60ecb27ed0f4",
+        "persona": "alice",
+        "state": "completed",
+        "planned_at": 1796591771.2164223,
+        "submitted_at": 1796591771.2824717,
+        "accepted_at": "2026-12-06T21:16:11.365744Z",
+        "verified_at": 1796591843.020935,
+        "request_id": "728d6801-9eb7-4bfb-b1bd-290f5cc13b96",
+        "expected_tasks": 2,
+        "total": 2,
+        "completed": 2,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "northstar",
+            "maple"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "e5424c00-b898-4e19-ab02-ea6f0abb7266",
+            "completed_at": "2026-12-06T21:17:21.096490Z",
+            "rows": 17,
+            "seconds": 149640,
+            "sha256": "356598c25bfc9e05713cdec29d4f22e936cb7f1cd1327295b21ddce08ca6790d"
+          },
+          {
+            "task_id": "14a9e371-74ff-489b-bffd-cf6fc3f94754",
+            "completed_at": "2026-12-06T21:17:22.280762Z",
+            "rows": 6,
+            "seconds": 64800,
+            "sha256": "fe41107b1dd25de89308918833e720fb2835c5026db88f007896d45b1accdeab"
+          }
+        ]
+      },
+      {
+        "submission_id": "c803e61e-bc07-4a1f-a75e-2757ff7a56e3",
+        "persona": "alice",
+        "state": "completed",
+        "planned_at": 1796591773.216422,
+        "submitted_at": 1796591773.2298098,
+        "accepted_at": "2026-12-06T21:16:13.306515Z",
+        "verified_at": 1796591846.9955895,
+        "request_id": "91e3deb1-29e4-46c3-a7db-ffd6ae58a32d",
+        "expected_tasks": 3,
+        "total": 3,
+        "completed": 3,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "maple",
+            "harbor",
+            "cedar"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "d6a7df5a-7bcc-42b1-9a3a-8e8c6d9a2479",
+            "completed_at": "2026-12-06T21:17:23.453512Z",
+            "rows": 4,
+            "seconds": 30180,
+            "sha256": "563b1267574f20912c35682284681d6af057691d2e5c63fd5e8733dcdafccde6"
+          },
+          {
+            "task_id": "c1ebf032-7f72-4152-8a7a-be555bd088c8",
+            "completed_at": "2026-12-06T21:17:24.710748Z",
+            "rows": 7,
+            "seconds": 55200,
+            "sha256": "aa83ce51fa694d2db238deace3f6e5bcdd8bb83467eff1a1b898c9f253dd785a"
+          },
+          {
+            "task_id": "a7c71130-5830-4561-8e5c-2e959ad54257",
+            "completed_at": "2026-12-06T21:17:26.115092Z",
+            "rows": 17,
+            "seconds": 149640,
+            "sha256": "356598c25bfc9e05713cdec29d4f22e936cb7f1cd1327295b21ddce08ca6790d"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d6fb47ab-fe8b-478a-834c-410c00ecbf51",
+    "stage": "Completed",
+    "options": {
+      "scenario": "broker",
+      "requests": 8,
+      "interval_seconds": 2.0,
+      "hold_seconds": 30.0,
+      "drain_seconds": 300.0
+    },
+    "passed": true,
+    "started_at": "2026-12-07T13:25:28.935404+00:00",
+    "stopped_at": "2026-12-07T13:25:37.065190+00:00",
+    "restore_started_at": "2026-12-07T13:26:04.107845+00:00",
+    "finished_at": "2026-12-07T13:26:58.948387+00:00",
+    "checks": {
+      "controller_completed": true,
+      "all_artifacts_verified": true,
+      "requested_admissions_observed": true,
+      "fault_observed": true,
+      "no_unfinished_work": true
+    },
+    "cleanup_verified": true,
+    "verified_tasks": 13,
+    "source_member": "recovery/d6fb47ab-fe8b-478a-834c-410c00ecbf51/state.json",
+    "observations": [
+      {
+        "observed_at": "2026-12-07T13:25:39.616966+00:00",
+        "scoped_tasks": 0,
+        "scoped_unpublished": 0,
+        "scoped_oldest_outbox_seconds": 0,
+        "global_unfinished": 3,
+        "global_unpublished": 3,
+        "armed_tasks": [],
+        "tasks": [],
+        "results": [],
+        "at": 1796649939.7593584,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": false
+      },
+      {
+        "observed_at": "2026-12-07T13:25:44.881499+00:00",
+        "scoped_tasks": 6,
+        "scoped_unpublished": 6,
+        "scoped_oldest_outbox_seconds": 7.675372,
+        "global_unfinished": 7,
+        "global_unpublished": 7,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "7c544ec1-2bb6-4424-bc0c-d472a18ee557",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "e8944f6c-4785-475c-ae24-49f0b1527c74",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "86ae7f64-639d-4173-ab7c-eef5bf5ed033",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "04616583-6c40-488a-a075-82b123075bf7",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "891d3f67-b539-429d-972a-0978c53f10bc",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "b4018a9c-99d3-4938-a52a-985ae8649a2c",
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "results": [],
+        "at": 1796649945.1449444,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": false
+      },
+      {
+        "observed_at": "2026-12-07T13:25:50.125431+00:00",
+        "scoped_tasks": 10,
+        "scoped_unpublished": 10,
+        "scoped_oldest_outbox_seconds": 12.919299,
+        "global_unfinished": 11,
+        "global_unpublished": 11,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "7c544ec1-2bb6-4424-bc0c-d472a18ee557",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "e8944f6c-4785-475c-ae24-49f0b1527c74",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "86ae7f64-639d-4173-ab7c-eef5bf5ed033",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "04616583-6c40-488a-a075-82b123075bf7",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "891d3f67-b539-429d-972a-0978c53f10bc",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "b4018a9c-99d3-4938-a52a-985ae8649a2c",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "af24e973-5cea-4384-95a8-aa5abad0886e",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "5b59c71a-9329-4552-a403-415ec32eaec1",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "31d974ee-a52d-4920-8b2c-2126e615ca40",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "5e050ca4-39a5-4820-b406-654414a377f1",
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "results": [],
+        "at": 1796649950.3089015,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": false
+      },
+      {
+        "observed_at": "2026-12-07T13:25:55.689682+00:00",
+        "scoped_tasks": 13,
+        "scoped_unpublished": 13,
+        "scoped_oldest_outbox_seconds": 18.483548,
+        "global_unfinished": 13,
+        "global_unpublished": 13,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "7c544ec1-2bb6-4424-bc0c-d472a18ee557",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "e8944f6c-4785-475c-ae24-49f0b1527c74",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "86ae7f64-639d-4173-ab7c-eef5bf5ed033",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "04616583-6c40-488a-a075-82b123075bf7",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "891d3f67-b539-429d-972a-0978c53f10bc",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "b4018a9c-99d3-4938-a52a-985ae8649a2c",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "af24e973-5cea-4384-95a8-aa5abad0886e",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "5b59c71a-9329-4552-a403-415ec32eaec1",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "31d974ee-a52d-4920-8b2c-2126e615ca40",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "5e050ca4-39a5-4820-b406-654414a377f1",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "a6e06113-e830-4d69-b395-7353fe6bfb00",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "c71691c9-4345-4fa6-bf47-1e1ed7339a2f",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "41db445b-0c6d-4745-b3bb-ed1983bf759f",
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "results": [],
+        "at": 1796649956.1382093,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": false
+      },
+      {
+        "observed_at": "2026-12-07T13:26:01.463515+00:00",
+        "scoped_tasks": 13,
+        "scoped_unpublished": 13,
+        "scoped_oldest_outbox_seconds": 24.2574,
+        "global_unfinished": 13,
+        "global_unpublished": 13,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "7c544ec1-2bb6-4424-bc0c-d472a18ee557",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "e8944f6c-4785-475c-ae24-49f0b1527c74",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "86ae7f64-639d-4173-ab7c-eef5bf5ed033",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "04616583-6c40-488a-a075-82b123075bf7",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "891d3f67-b539-429d-972a-0978c53f10bc",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "b4018a9c-99d3-4938-a52a-985ae8649a2c",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "af24e973-5cea-4384-95a8-aa5abad0886e",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "5b59c71a-9329-4552-a403-415ec32eaec1",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "31d974ee-a52d-4920-8b2c-2126e615ca40",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "5e050ca4-39a5-4820-b406-654414a377f1",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "a6e06113-e830-4d69-b395-7353fe6bfb00",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "c71691c9-4345-4fa6-bf47-1e1ed7339a2f",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "41db445b-0c6d-4745-b3bb-ed1983bf759f",
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "results": [],
+        "at": 1796649961.7891953,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": false
+      }
+    ],
+    "final_database": {
+      "observed_at": "2026-12-07T13:26:54.839523+00:00",
+      "scoped_tasks": 13,
+      "scoped_unpublished": 0,
+      "scoped_oldest_outbox_seconds": 0,
+      "global_unfinished": 0,
+      "global_unpublished": 0,
+      "armed_tasks": [],
+      "tasks": [
+        {
+          "id": "7c544ec1-2bb6-4424-bc0c-d472a18ee557",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "e8944f6c-4785-475c-ae24-49f0b1527c74",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "86ae7f64-639d-4173-ab7c-eef5bf5ed033",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "04616583-6c40-488a-a075-82b123075bf7",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "891d3f67-b539-429d-972a-0978c53f10bc",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "b4018a9c-99d3-4938-a52a-985ae8649a2c",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "af24e973-5cea-4384-95a8-aa5abad0886e",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "5b59c71a-9329-4552-a403-415ec32eaec1",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "31d974ee-a52d-4920-8b2c-2126e615ca40",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "5e050ca4-39a5-4820-b406-654414a377f1",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "a6e06113-e830-4d69-b395-7353fe6bfb00",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "c71691c9-4345-4fa6-bf47-1e1ed7339a2f",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "41db445b-0c6d-4745-b3bb-ed1983bf759f",
+          "status": "completed",
+          "attempts": 1
+        }
+      ],
+      "results": [
+        {
+          "task_id": "af24e973-5cea-4384-95a8-aa5abad0886e",
+          "checksum": "9df5cfeba4b927fd8bff9b830657de2dca0d17e84db9c0272072e76068add90b",
+          "row_count": 20,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "5b59c71a-9329-4552-a403-415ec32eaec1",
+          "checksum": "a21d2b76172b261ebb7d1d0137b0f4b91872d9fefd1e295c8290b1f10dc91fda",
+          "row_count": 2,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "7c544ec1-2bb6-4424-bc0c-d472a18ee557",
+          "checksum": "9df5cfeba4b927fd8bff9b830657de2dca0d17e84db9c0272072e76068add90b",
+          "row_count": 20,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "e8944f6c-4785-475c-ae24-49f0b1527c74",
+          "checksum": "a21d2b76172b261ebb7d1d0137b0f4b91872d9fefd1e295c8290b1f10dc91fda",
+          "row_count": 2,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "86ae7f64-639d-4173-ab7c-eef5bf5ed033",
+          "checksum": "646a349388031abcf6a498c5d9d002b41e68b017055e886ccb799f5479a633ab",
+          "row_count": 14,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "04616583-6c40-488a-a075-82b123075bf7",
+          "checksum": "66f2f8ff831e1bdbd13754dc491b99ba475fe8f739686ecaa668a691bedcc60c",
+          "row_count": 17,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "891d3f67-b539-429d-972a-0978c53f10bc",
+          "checksum": "2d1e2b5a4c6a082c4026d7142460227ebab6a798e9f226bf9359ed79515d49cc",
+          "row_count": 67,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "b4018a9c-99d3-4938-a52a-985ae8649a2c",
+          "checksum": "15dea1f3f9e0c62ba57e3b7cea940f27194a94fd519a30a1ebe9fb47c2a395ae",
+          "row_count": 32,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "31d974ee-a52d-4920-8b2c-2126e615ca40",
+          "checksum": "646a349388031abcf6a498c5d9d002b41e68b017055e886ccb799f5479a633ab",
+          "row_count": 14,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "5e050ca4-39a5-4820-b406-654414a377f1",
+          "checksum": "45dc4cbfcd97ac4c8f1d0a9f3c58d4605ec14971833872ea491b508201a73667",
+          "row_count": 488,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "a6e06113-e830-4d69-b395-7353fe6bfb00",
+          "checksum": "9df5cfeba4b927fd8bff9b830657de2dca0d17e84db9c0272072e76068add90b",
+          "row_count": 20,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "c71691c9-4345-4fa6-bf47-1e1ed7339a2f",
+          "checksum": "a21d2b76172b261ebb7d1d0137b0f4b91872d9fefd1e295c8290b1f10dc91fda",
+          "row_count": 2,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "41db445b-0c6d-4745-b3bb-ed1983bf759f",
+          "checksum": "646a349388031abcf6a498c5d9d002b41e68b017055e886ccb799f5479a633ab",
+          "row_count": 14,
+          "checksum_valid": true
+        }
+      ]
+    },
+    "queue_after": {
+      "messages_ready": 0,
+      "messages_unacknowledged": 0,
+      "consumers": 1
+    },
+    "requests": [
+      {
+        "submission_id": "fdf020d3-ffb9-4e96-9a1c-020e11bdfd8f",
+        "persona": "bob",
+        "state": "completed",
+        "planned_at": 1796649937.1523035,
+        "submitted_at": 1796649937.1640513,
+        "accepted_at": "2026-12-07T13:25:37.202234Z",
+        "verified_at": 1796649984.2672968,
+        "request_id": "0651f60b-94f5-4dec-a54c-3c54c32c7727",
+        "expected_tasks": 1,
+        "total": 1,
+        "completed": 1,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "meridian"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "7c544ec1-2bb6-4424-bc0c-d472a18ee557",
+            "completed_at": "2026-12-07T13:26:23.422413Z",
+            "rows": 20,
+            "seconds": 259200,
+            "sha256": "9df5cfeba4b927fd8bff9b830657de2dca0d17e84db9c0272072e76068add90b"
+          }
+        ]
+      },
+      {
+        "submission_id": "47e9e2b2-9c71-4835-bcc8-3a38eeceae22",
+        "persona": "bob",
+        "state": "completed",
+        "planned_at": 1796649939.1523035,
+        "submitted_at": 1796649939.21179,
+        "accepted_at": "2026-12-07T13:25:39.270048Z",
+        "verified_at": 1796649986.405632,
+        "request_id": "92500f76-db09-4edd-a9fe-7889bb5548f9",
+        "expected_tasks": 2,
+        "total": 2,
+        "completed": 2,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "nimbus",
+            "bright"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "e8944f6c-4785-475c-ae24-49f0b1527c74",
+            "completed_at": "2026-12-07T13:26:24.665333Z",
+            "rows": 2,
+            "seconds": 24300,
+            "sha256": "a21d2b76172b261ebb7d1d0137b0f4b91872d9fefd1e295c8290b1f10dc91fda"
+          },
+          {
+            "task_id": "86ae7f64-639d-4173-ab7c-eef5bf5ed033",
+            "completed_at": "2026-12-07T13:26:26.113945Z",
+            "rows": 14,
+            "seconds": 175500,
+            "sha256": "646a349388031abcf6a498c5d9d002b41e68b017055e886ccb799f5479a633ab"
+          }
+        ]
+      },
+      {
+        "submission_id": "7c7e1988-4ad1-40f2-a099-1fcb86bf3984",
+        "persona": "bob",
+        "state": "completed",
+        "planned_at": 1796649941.1523032,
+        "submitted_at": 1796649941.1842077,
+        "accepted_at": "2026-12-07T13:25:41.234061Z",
+        "verified_at": 1796649992.3240821,
+        "request_id": "f26f6272-9298-46e9-a39d-d48b5810445b",
+        "expected_tasks": 3,
+        "total": 3,
+        "completed": 3,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-09-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "bright",
+            "meridian",
+            "nimbus"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "04616583-6c40-488a-a075-82b123075bf7",
+            "completed_at": "2026-12-07T13:26:27.580082Z",
+            "rows": 17,
+            "seconds": 215100,
+            "sha256": "66f2f8ff831e1bdbd13754dc491b99ba475fe8f739686ecaa668a691bedcc60c"
+          },
+          {
+            "task_id": "891d3f67-b539-429d-972a-0978c53f10bc",
+            "completed_at": "2026-12-07T13:26:29.992775Z",
+            "rows": 67,
+            "seconds": 851400,
+            "sha256": "2d1e2b5a4c6a082c4026d7142460227ebab6a798e9f226bf9359ed79515d49cc"
+          },
+          {
+            "task_id": "b4018a9c-99d3-4938-a52a-985ae8649a2c",
+            "completed_at": "2026-12-07T13:26:31.703971Z",
+            "rows": 32,
+            "seconds": 411300,
+            "sha256": "15dea1f3f9e0c62ba57e3b7cea940f27194a94fd519a30a1ebe9fb47c2a395ae"
+          }
+        ]
+      },
+      {
+        "submission_id": "37da5ff3-c1d3-4f18-9525-a4fc96aba412",
+        "persona": "bob",
+        "state": "completed",
+        "planned_at": 1796649943.1523032,
+        "submitted_at": 1796649943.1754036,
+        "accepted_at": "2026-12-07T13:25:43.226353Z",
+        "verified_at": 1796649994.2550564,
+        "request_id": "66b007d0-e0d2-4685-b4ca-94fba3839769",
+        "expected_tasks": 1,
+        "total": 1,
+        "completed": 1,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "meridian"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "af24e973-5cea-4384-95a8-aa5abad0886e",
+            "completed_at": "2026-12-07T13:26:33.264873Z",
+            "rows": 20,
+            "seconds": 259200,
+            "sha256": "9df5cfeba4b927fd8bff9b830657de2dca0d17e84db9c0272072e76068add90b"
+          }
+        ]
+      },
+      {
+        "submission_id": "fc14b700-75dd-49b4-a828-029813f8f3f0",
+        "persona": "bob",
+        "state": "completed",
+        "planned_at": 1796649945.1523037,
+        "submitted_at": 1796649945.216878,
+        "accepted_at": "2026-12-07T13:25:45.266880Z",
+        "verified_at": 1796649996.382178,
+        "request_id": "d3b9bb5f-6abe-4a98-b473-ee56c34fc18a",
+        "expected_tasks": 2,
+        "total": 2,
+        "completed": 2,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "nimbus",
+            "bright"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "5b59c71a-9329-4552-a403-415ec32eaec1",
+            "completed_at": "2026-12-07T13:26:34.511642Z",
+            "rows": 2,
+            "seconds": 24300,
+            "sha256": "a21d2b76172b261ebb7d1d0137b0f4b91872d9fefd1e295c8290b1f10dc91fda"
+          },
+          {
+            "task_id": "31d974ee-a52d-4920-8b2c-2126e615ca40",
+            "completed_at": "2026-12-07T13:26:35.956890Z",
+            "rows": 14,
+            "seconds": 175500,
+            "sha256": "646a349388031abcf6a498c5d9d002b41e68b017055e886ccb799f5479a633ab"
+          }
+        ]
+      },
+      {
+        "submission_id": "02fca2e8-85ad-426e-8ffc-ecba0fab38a6",
+        "persona": "bob",
+        "state": "completed",
+        "planned_at": 1796649947.1523032,
+        "submitted_at": 1796649947.1901772,
+        "accepted_at": "2026-12-07T13:25:47.226335Z",
+        "verified_at": 1796650007.1602528,
+        "request_id": "428cbbd9-afb9-424f-99c1-e0e7f8c8eb00",
+        "expected_tasks": 1,
+        "total": 1,
+        "completed": 1,
+        "choice": {
+          "output_mode": "consolidated",
+          "start_date": "2025-12-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "meridian",
+            "nimbus",
+            "bright"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "5e050ca4-39a5-4820-b406-654414a377f1",
+            "completed_at": "2026-12-07T13:26:46.845312Z",
+            "rows": 488,
+            "seconds": 6141600,
+            "sha256": "45dc4cbfcd97ac4c8f1d0a9f3c58d4605ec14971833872ea491b508201a73667"
+          }
+        ]
+      },
+      {
+        "submission_id": "fd00f653-40cb-468a-b11a-ce10c4ee198a",
+        "persona": "bob",
+        "state": "completed",
+        "planned_at": 1796649949.152303,
+        "submitted_at": 1796649949.1778653,
+        "accepted_at": "2026-12-07T13:25:49.248982Z",
+        "verified_at": 1796650009.1026149,
+        "request_id": "15034eba-7b7e-4e1a-a176-b30292de68cd",
+        "expected_tasks": 1,
+        "total": 1,
+        "completed": 1,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "meridian"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "a6e06113-e830-4d69-b395-7353fe6bfb00",
+            "completed_at": "2026-12-07T13:26:48.306782Z",
+            "rows": 20,
+            "seconds": 259200,
+            "sha256": "9df5cfeba4b927fd8bff9b830657de2dca0d17e84db9c0272072e76068add90b"
+          }
+        ]
+      },
+      {
+        "submission_id": "b2d79dea-dbd5-428b-acc3-14fd2a81a525",
+        "persona": "bob",
+        "state": "completed",
+        "planned_at": 1796649951.1523032,
+        "submitted_at": 1796649951.2525742,
+        "accepted_at": "2026-12-07T13:25:51.308234Z",
+        "verified_at": 1796650011.2464724,
+        "request_id": "cc9d8464-192d-4865-96dc-f64dc5af9bc7",
+        "expected_tasks": 2,
+        "total": 2,
+        "completed": 2,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "nimbus",
+            "bright"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "c71691c9-4345-4fa6-bf47-1e1ed7339a2f",
+            "completed_at": "2026-12-07T13:26:49.550923Z",
+            "rows": 2,
+            "seconds": 24300,
+            "sha256": "a21d2b76172b261ebb7d1d0137b0f4b91872d9fefd1e295c8290b1f10dc91fda"
+          },
+          {
+            "task_id": "41db445b-0c6d-4745-b3bb-ed1983bf759f",
+            "completed_at": "2026-12-07T13:26:50.995807Z",
+            "rows": 14,
+            "seconds": 175500,
+            "sha256": "646a349388031abcf6a498c5d9d002b41e68b017055e886ccb799f5479a633ab"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "19a8065c-a9fb-462d-b5ab-00ba0ee942b8",
+    "stage": "Completed",
+    "options": {
+      "scenario": "worker",
+      "requests": 8,
+      "interval_seconds": 2.0,
+      "hold_seconds": 60.0,
+      "drain_seconds": 300.0
+    },
+    "passed": true,
+    "started_at": "2026-12-07T13:27:32.406888+00:00",
+    "stopped_at": "2026-12-07T13:27:39.327423+00:00",
+    "restore_started_at": "2026-12-07T13:28:38.070542+00:00",
+    "finished_at": "2026-12-07T13:28:51.062619+00:00",
+    "checks": {
+      "controller_completed": true,
+      "all_artifacts_verified": true,
+      "requested_admissions_observed": true,
+      "fault_observed": true,
+      "no_unfinished_work": true,
+      "target_has_one_nonempty_result": true
+    },
+    "cleanup_verified": true,
+    "verified_tasks": 10,
+    "source_member": "recovery/19a8065c-a9fb-462d-b5ab-00ba0ee942b8/state.json",
+    "observations": [
+      {
+        "observed_at": "2026-12-07T13:27:49.439926+00:00",
+        "scoped_tasks": 5,
+        "scoped_unpublished": 0,
+        "scoped_oldest_outbox_seconds": 0,
+        "global_unfinished": 7,
+        "global_unpublished": 0,
+        "armed_tasks": [
+          "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb"
+        ],
+        "tasks": [
+          {
+            "id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "status": "processing",
+            "attempts": 1
+          }
+        ],
+        "results": [],
+        "at": 1796650069.734938,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": true
+      },
+      {
+        "observed_at": "2026-12-07T13:27:55.046805+00:00",
+        "scoped_tasks": 9,
+        "scoped_unpublished": 0,
+        "scoped_oldest_outbox_seconds": 0,
+        "global_unfinished": 10,
+        "global_unpublished": 0,
+        "armed_tasks": [
+          "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb"
+        ],
+        "tasks": [
+          {
+            "id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "status": "processing",
+            "attempts": 1
+          },
+          {
+            "id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "results": [],
+        "at": 1796650075.481756,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": true
+      },
+      {
+        "observed_at": "2026-12-07T13:28:00.865557+00:00",
+        "scoped_tasks": 10,
+        "scoped_unpublished": 0,
+        "scoped_oldest_outbox_seconds": 0,
+        "global_unfinished": 7,
+        "global_unpublished": 0,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "status": "processing",
+            "attempts": 1
+          }
+        ],
+        "results": [
+          {
+            "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+            "row_count": 284,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+            "row_count": 10,
+            "checksum_valid": true
+          }
+        ],
+        "at": 1796650081.1073492,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": true
+      },
+      {
+        "observed_at": "2026-12-07T13:28:06.605518+00:00",
+        "scoped_tasks": 10,
+        "scoped_unpublished": 0,
+        "scoped_oldest_outbox_seconds": 0,
+        "global_unfinished": 3,
+        "global_unpublished": 0,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "status": "processing",
+            "attempts": 1
+          }
+        ],
+        "results": [
+          {
+            "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+            "row_count": 284,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+            "row_count": 10,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "checksum": "98e77827dc6e8cb56d6b7708ab3adeffeb4007dc01d1f4c6adc79c9ff3086ffb",
+            "row_count": 32,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+            "row_count": 10,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          }
+        ],
+        "at": 1796650087.1152506,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": true
+      },
+      {
+        "observed_at": "2026-12-07T13:28:12.595669+00:00",
+        "scoped_tasks": 10,
+        "scoped_unpublished": 0,
+        "scoped_oldest_outbox_seconds": 0,
+        "global_unfinished": 2,
+        "global_unpublished": 0,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+            "status": "processing",
+            "attempts": 1
+          }
+        ],
+        "results": [
+          {
+            "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+            "row_count": 284,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+            "row_count": 10,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "checksum": "98e77827dc6e8cb56d6b7708ab3adeffeb4007dc01d1f4c6adc79c9ff3086ffb",
+            "row_count": 32,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+            "row_count": 10,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          }
+        ],
+        "at": 1796650092.8468094,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": true
+      },
+      {
+        "observed_at": "2026-12-07T13:28:18.767040+00:00",
+        "scoped_tasks": 10,
+        "scoped_unpublished": 0,
+        "scoped_oldest_outbox_seconds": 0,
+        "global_unfinished": 0,
+        "global_unpublished": 0,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+            "status": "completed",
+            "attempts": 1
+          }
+        ],
+        "results": [
+          {
+            "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+            "row_count": 284,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+            "row_count": 10,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "checksum": "98e77827dc6e8cb56d6b7708ab3adeffeb4007dc01d1f4c6adc79c9ff3086ffb",
+            "row_count": 32,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+            "row_count": 10,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+            "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+            "row_count": 284,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          }
+        ],
+        "at": 1796650099.0903256,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": true
+      },
+      {
+        "observed_at": "2026-12-07T13:28:24.435865+00:00",
+        "scoped_tasks": 10,
+        "scoped_unpublished": 0,
+        "scoped_oldest_outbox_seconds": 0,
+        "global_unfinished": 0,
+        "global_unpublished": 0,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+            "status": "completed",
+            "attempts": 1
+          }
+        ],
+        "results": [
+          {
+            "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+            "row_count": 284,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+            "row_count": 10,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "checksum": "98e77827dc6e8cb56d6b7708ab3adeffeb4007dc01d1f4c6adc79c9ff3086ffb",
+            "row_count": 32,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+            "row_count": 10,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+            "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+            "row_count": 284,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          }
+        ],
+        "at": 1796650104.8385127,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": true
+      },
+      {
+        "observed_at": "2026-12-07T13:28:30.651676+00:00",
+        "scoped_tasks": 10,
+        "scoped_unpublished": 0,
+        "scoped_oldest_outbox_seconds": 0,
+        "global_unfinished": 0,
+        "global_unpublished": 0,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+            "status": "completed",
+            "attempts": 1
+          }
+        ],
+        "results": [
+          {
+            "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+            "row_count": 284,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+            "row_count": 10,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "checksum": "98e77827dc6e8cb56d6b7708ab3adeffeb4007dc01d1f4c6adc79c9ff3086ffb",
+            "row_count": 32,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+            "row_count": 10,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+            "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+            "row_count": 284,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          }
+        ],
+        "at": 1796650110.875009,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": true
+      },
+      {
+        "observed_at": "2026-12-07T13:28:35.553358+00:00",
+        "scoped_tasks": 10,
+        "scoped_unpublished": 0,
+        "scoped_oldest_outbox_seconds": 0,
+        "global_unfinished": 0,
+        "global_unpublished": 0,
+        "armed_tasks": [],
+        "tasks": [
+          {
+            "id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+            "status": "completed",
+            "attempts": 1
+          },
+          {
+            "id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+            "status": "completed",
+            "attempts": 1
+          }
+        ],
+        "results": [
+          {
+            "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+            "row_count": 284,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+            "row_count": 10,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "checksum": "98e77827dc6e8cb56d6b7708ab3adeffeb4007dc01d1f4c6adc79c9ff3086ffb",
+            "row_count": 32,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+            "row_count": 10,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+            "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+            "row_count": 284,
+            "checksum_valid": true
+          },
+          {
+            "task_id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+            "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+            "row_count": 8,
+            "checksum_valid": true
+          }
+        ],
+        "at": 1796650115.7530782,
+        "api_ready": true,
+        "publisher_running": true,
+        "broker_running": true
+      }
+    ],
+    "final_database": {
+      "observed_at": "2026-12-07T13:28:46.034589+00:00",
+      "scoped_tasks": 10,
+      "scoped_unpublished": 0,
+      "scoped_oldest_outbox_seconds": 0,
+      "global_unfinished": 0,
+      "global_unpublished": 0,
+      "armed_tasks": [],
+      "tasks": [
+        {
+          "id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "226f661e-6077-4529-8c50-7205e90ead5d",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "286161de-98ae-4467-88f0-72a499902f7c",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+          "status": "completed",
+          "attempts": 1
+        },
+        {
+          "id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+          "status": "completed",
+          "attempts": 1
+        }
+      ],
+      "results": [
+        {
+          "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+          "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+          "row_count": 284,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+          "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+          "row_count": 8,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "226f661e-6077-4529-8c50-7205e90ead5d",
+          "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+          "row_count": 10,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+          "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+          "row_count": 8,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+          "checksum": "98e77827dc6e8cb56d6b7708ab3adeffeb4007dc01d1f4c6adc79c9ff3086ffb",
+          "row_count": 32,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+          "checksum": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59",
+          "row_count": 10,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "286161de-98ae-4467-88f0-72a499902f7c",
+          "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+          "row_count": 8,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+          "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+          "row_count": 8,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+          "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+          "row_count": 284,
+          "checksum_valid": true
+        },
+        {
+          "task_id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+          "checksum": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e",
+          "row_count": 8,
+          "checksum_valid": true
+        }
+      ]
+    },
+    "queue_after": {
+      "messages_ready": 0,
+      "messages_unacknowledged": 0,
+      "consumers": 1
+    },
+    "requests": [
+      {
+        "submission_id": "208e0e8e-b400-4848-a62c-6deda3c70afc",
+        "persona": "charlie",
+        "state": "completed",
+        "planned_at": 1796650059.4290752,
+        "submitted_at": 1796650059.4455945,
+        "accepted_at": "2026-12-07T13:27:39.484670Z",
+        "verified_at": 1796650075.4846866,
+        "request_id": "f475da07-dfb1-4b00-b9d2-54856da25c55",
+        "expected_tasks": 1,
+        "total": 1,
+        "completed": 1,
+        "choice": {
+          "output_mode": "consolidated",
+          "start_date": "2025-12-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "events",
+            "tutoring"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+            "completed_at": "2026-12-07T13:27:55.061217Z",
+            "rows": 284,
+            "seconds": 1893600,
+            "sha256": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118"
+          }
+        ]
+      },
+      {
+        "submission_id": "e842966c-124c-46da-a3dd-3cbd68142996",
+        "persona": "charlie",
+        "state": "completed",
+        "planned_at": 1796650061.4290755,
+        "submitted_at": 1796650061.5315075,
+        "accepted_at": "2026-12-07T13:27:41.585856Z",
+        "verified_at": 1796650078.6828623,
+        "request_id": "0159d9d3-b56f-4b72-be9b-87088010eefb",
+        "expected_tasks": 1,
+        "total": 1,
+        "completed": 1,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "events"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "49d44c94-65bb-4215-8115-3173ec77ac56",
+            "completed_at": "2026-12-07T13:27:58.441733Z",
+            "rows": 8,
+            "seconds": 57600,
+            "sha256": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e"
+          }
+        ]
+      },
+      {
+        "submission_id": "c423218c-065c-480f-8e7e-52ebc45a5ce3",
+        "persona": "charlie",
+        "state": "completed",
+        "planned_at": 1796650063.4290757,
+        "submitted_at": 1796650063.457859,
+        "accepted_at": "2026-12-07T13:27:43.505071Z",
+        "verified_at": 1796650081.596629,
+        "request_id": "f30f6c51-ff20-4890-8461-b130ebd69645",
+        "expected_tasks": 2,
+        "total": 2,
+        "completed": 2,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "tutoring",
+            "events"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "226f661e-6077-4529-8c50-7205e90ead5d",
+            "completed_at": "2026-12-07T13:27:59.685603Z",
+            "rows": 10,
+            "seconds": 64800,
+            "sha256": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59"
+          },
+          {
+            "task_id": "5da61142-d3ea-40e8-9d45-f92a1d5e2bee",
+            "completed_at": "2026-12-07T13:28:01.047026Z",
+            "rows": 8,
+            "seconds": 57600,
+            "sha256": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e"
+          }
+        ]
+      },
+      {
+        "submission_id": "73cd4843-a2ab-4a6b-b742-6909044bfa0b",
+        "persona": "charlie",
+        "state": "completed",
+        "planned_at": 1796650065.4290757,
+        "submitted_at": 1796650065.5325768,
+        "accepted_at": "2026-12-07T13:27:45.582609Z",
+        "verified_at": 1796650083.5914652,
+        "request_id": "2880046f-5730-4a60-b10c-68473fa4743c",
+        "expected_tasks": 1,
+        "total": 1,
+        "completed": 1,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-09-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "events"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "0ea9d669-d265-4e66-be96-4147a33f5701",
+            "completed_at": "2026-12-07T13:28:02.746763Z",
+            "rows": 32,
+            "seconds": 216900,
+            "sha256": "98e77827dc6e8cb56d6b7708ab3adeffeb4007dc01d1f4c6adc79c9ff3086ffb"
+          }
+        ]
+      },
+      {
+        "submission_id": "8c6353a4-e6ce-4b34-90a1-30948c30f720",
+        "persona": "charlie",
+        "state": "completed",
+        "planned_at": 1796650067.429076,
+        "submitted_at": 1796650067.5357857,
+        "accepted_at": "2026-12-07T13:27:47.670910Z",
+        "verified_at": 1796650085.820067,
+        "request_id": "3661f0eb-7571-4eb9-b44f-c1ded38c7fd3",
+        "expected_tasks": 2,
+        "total": 2,
+        "completed": 2,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "tutoring",
+            "events"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "8caf5d84-381d-47ee-a0e7-13c8e0f93484",
+            "completed_at": "2026-12-07T13:28:04.103323Z",
+            "rows": 10,
+            "seconds": 64800,
+            "sha256": "96b5219b2e723e5ca7419358ac3fc8486c8cb677c1c799450b1eda976aa25e59"
+          },
+          {
+            "task_id": "286161de-98ae-4467-88f0-72a499902f7c",
+            "completed_at": "2026-12-07T13:28:05.474104Z",
+            "rows": 8,
+            "seconds": 57600,
+            "sha256": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e"
+          }
+        ]
+      },
+      {
+        "submission_id": "dd311e90-4ecb-43c6-939f-8a8752ee669a",
+        "persona": "charlie",
+        "state": "completed",
+        "planned_at": 1796650069.429076,
+        "submitted_at": 1796650069.4542775,
+        "accepted_at": "2026-12-07T13:27:49.497838Z",
+        "verified_at": 1796650087.9142876,
+        "request_id": "74638db9-bc19-435e-a052-a6a064174950",
+        "expected_tasks": 1,
+        "total": 1,
+        "completed": 1,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "events"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "06a0218a-2d48-4223-9739-51fa9fccf204",
+            "completed_at": "2026-12-07T13:28:06.677258Z",
+            "rows": 8,
+            "seconds": 57600,
+            "sha256": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e"
+          }
+        ]
+      },
+      {
+        "submission_id": "b04f57b8-55de-4a39-aa5b-cf836befae3b",
+        "persona": "charlie",
+        "state": "completed",
+        "planned_at": 1796650071.4290755,
+        "submitted_at": 1796650071.5220723,
+        "accepted_at": "2026-12-07T13:27:51.557239Z",
+        "verified_at": 1796650094.163127,
+        "request_id": "c23e176c-3acf-4ce4-8c69-dbf72d80293b",
+        "expected_tasks": 1,
+        "total": 1,
+        "completed": 1,
+        "choice": {
+          "output_mode": "consolidated",
+          "start_date": "2025-12-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "events",
+            "tutoring"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "8a8b379f-86aa-48ec-8608-a68f37e580b9",
+            "completed_at": "2026-12-07T13:28:13.399970Z",
+            "rows": 284,
+            "seconds": 1893600,
+            "sha256": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118"
+          }
+        ]
+      },
+      {
+        "submission_id": "a0bacdfb-b658-428b-b96b-f1eb4ddf13b4",
+        "persona": "charlie",
+        "state": "completed",
+        "planned_at": 1796650073.4290752,
+        "submitted_at": 1796650073.5012062,
+        "accepted_at": "2026-12-07T13:27:53.569324Z",
+        "verified_at": 1796650094.839054,
+        "request_id": "8ca4dc27-41f4-4e4b-a834-f2cc55a5d532",
+        "expected_tasks": 1,
+        "total": 1,
+        "completed": 1,
+        "choice": {
+          "output_mode": "separate",
+          "start_date": "2026-11-01",
+          "end_date": "2026-11-30",
+          "job_keys": [
+            "events"
+          ]
+        },
+        "verified": [
+          {
+            "task_id": "01938ed4-fe41-4a39-ad37-ef88f77e22a3",
+            "completed_at": "2026-12-07T13:28:14.696591Z",
+            "rows": 8,
+            "seconds": 57600,
+            "sha256": "a8e3236dde98bb46647777137d6a951ce97456319e93967f91ccbd1c2cb3400e"
+          }
+        ]
+      }
+    ],
+    "target": {
+      "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+      "request_id": "f475da07-dfb1-4b00-b9d2-54856da25c55"
+    },
+    "worker_events": [
+      {
+        "at": "2026-12-07T13:27:48.330569317Z",
+        "event": "task_received",
+        "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+        "redelivered": false
+      },
+      {
+        "at": "2026-12-07T13:27:55.058375483Z",
+        "event": "task_work_finished",
+        "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+        "rows": 284,
+        "csv_render_seconds": 0.0023134179999715343,
+        "observed_wait_seconds": 6.680095345999916,
+        "work_model": "rows-v1"
+      },
+      {
+        "at": "2026-12-07T13:27:55.069074826Z",
+        "event": "result_committed",
+        "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+        "checksum": "72c47e2ef5d8e41eab197db6cd96a6cfcaa7903011c6542a9a9d0f709d1b6118",
+        "rows": 284
+      },
+      {
+        "at": "2026-12-07T13:27:55.146555818Z",
+        "event": "injected_crash_after_commit",
+        "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb"
+      },
+      {
+        "at": "2026-12-07T13:27:57.047220777Z",
+        "event": "task_received",
+        "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+        "redelivered": true
+      },
+      {
+        "at": "2026-12-07T13:27:57.249415860Z",
+        "event": "task_ack_sent",
+        "task_id": "73cd2dd6-d396-4996-93f4-f29bb8c0ebdb",
+        "duplicate": true
+      }
+    ]
+  }
+]

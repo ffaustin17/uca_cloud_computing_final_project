@@ -64,8 +64,15 @@ def main():
     assert len(pdf.pages) > 0
     if args.max_pages is not None:
         assert len(pdf.pages) <= args.max_pages
-    link_count = sum(len(page.get("/Annots", [])) for page in pdf.pages)
-    assert link_count == 15, link_count
+    link_uris = []
+    for page in pdf.pages:
+        for annotation in page.get("/Annots", []):
+            action = annotation.get_object().get("/A", {})
+            if action.get("/URI"):
+                link_uris.append(str(action["/URI"]))
+    # A wrapped hyperlink can occupy multiple PDF annotation rectangles.
+    assert set(link_uris) == {reference["url"] for reference in manuscript["references"]}
+    link_count = len(set(link_uris))
     pages = []
     with pdfplumber.open(pdf_path) as rendered:
         for index, page in enumerate(rendered.pages, 1):
@@ -106,6 +113,7 @@ def main():
         "figures": len(captions),
         "tables": len(document.tables),
         "references_and_links": link_count,
+        "pdf_link_annotations": len(link_uris),
         "canonical_prose_matches_rendered_pdf": True,
         "authored_font_families": sorted(fonts),
         "text_color": "black",
