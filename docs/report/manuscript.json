@@ -3,7 +3,7 @@
   "author": "Fabrice Faustin",
   "course": "CSCI 6397 Cloud Computing",
   "date": "December 2026",
-  "abstract": "Document generation can require durable work that outlives its initiating request. This project investigates reliability and scalability in an event-driven workflow implemented through a timesheet application. A transactional outbox preserves publication intent, RabbitMQ distributes tasks, and workers persist results before acknowledging deliveries. The containerized system runs on a three-node cloud-hosted Kubernetes cluster. Controlled publisher, broker and worker failures were followed by verified completion of accepted exports, including one authoritative result after a crash between commit and acknowledgement. Two changing-traffic sessions expanded from one to four Ready workers and returned to one, verifying 147 and 150 files. An earlier implementation supplies a separate controlled allocation comparison. The findings establish process-failure recovery and worker elasticity under disclosed synthetic service times. Replicated availability, representative processing efficiency and managed-service cost comparisons remain further work.",
+  "abstract": "Employees often request a timesheet by choosing a period and downloading a file. That brief interaction depends on preserving the selected records and completing generation even when many users export together or a component fails. This project investigates reliability and scalability in an event-driven document-generation workflow. A PostgreSQL transactional outbox preserves accepted work, RabbitMQ distributes tasks, and workers commit results before acknowledging deliveries. The containerized prototype runs on a three-node cloud-hosted Kubernetes cluster. Selected publisher, broker and worker failures recovered with verified outputs, including one authoritative result after a crash between commit and acknowledgement. Two changing-traffic sessions scaled from one to four Ready workers and returned to one, verifying 147 and 150 files. An earlier implementation supplies a separate controlled allocation comparison. These experiments demonstrate selected process recovery and worker elasticity under disclosed synthetic service times; replicated availability, representative processing efficiency and managed-service cost comparisons remain further work.",
   "blocks": [
     {
       "type": "h1",
@@ -11,15 +11,19 @@
     },
     {
       "type": "p",
-      "text": "A user requests a document, waits for generation and downloads the result. In a synchronous design, the request handler remains occupied until that file is ready. As generation takes longer or more users request files simultaneously, this work competes with interactive operations for application resources. The client must also keep a connection open while waiting. If that connection fails or times out, the user may have no confirmation of completion even though processing has continued, making another attempt a potential source of duplicate computation."
+      "text": "Generating and downloading documents is a familiar workflow in everyday applications. An employee selects a month of recorded hours, requests a timesheet and downloads it for payroll. From the user's perspective, this is a simple interaction with an expected outcome: the right file should become available. Delivering that experience requires decisions about when to generate the file, how to preserve its requested data and what happens when demand rises or processing fails."
     },
     {
       "type": "p",
-      "text": "Asynchronous processing separates request acceptance from execution: the application records the work, returns an identifier and lets processing continue after the original connection closes. This creates coordination boundaries because acceptance, dispatch and completion can now fail independently. This project examines how an event-driven architecture can support reliability and scalability across those boundaries through durable acceptance, duplicate-safe completion and demand-based worker replication. Reliability concerns preserving accepted work and reaching a consistent outcome through the exercised failures. Scalability concerns handling work with additional capacity, while elasticity concerns adjusting that capacity as demand changes."
+      "text": "A straightforward implementation generates the file within the original web request. For occasional small files, this keeps the workflow easy to implement. At month-end, several employees may request exports together, leaving request handlers occupied while interactive operations compete for resources. A timeout also creates uncertainty: processing may continue after the user loses the response, so another attempt can start duplicate work."
     },
     {
       "type": "p",
-      "text": "The investigation follows three objectives: recover accepted work during publisher or broker interruption, preserve one authoritative result through repeated delivery, and expand and reduce worker capacity under changing traffic. A timesheet prototype provides the workload through which these properties can be observed. The report first develops the logical design from its failure cases, then explains how the prototype maps that design onto a cloud deployment before evaluating the recorded experiments and their limitations."
+      "text": "Asynchronous processing records the work, returns an identifier and lets execution continue independently of the original connection. Acceptance, dispatch and completion then become separate failure boundaries. This project examines how event-driven processing supports reliability through durable acceptance and duplicate-safe completion, and scalability through additional workers. Elasticity adds the ability to adjust that capacity as demand changes."
+    },
+    {
+      "type": "p",
+      "text": "The investigation asks whether accepted work survives publisher or broker interruption, whether repeated delivery preserves one authoritative result, and whether worker capacity rises and falls with demand. The report develops the design from these problems, maps it onto a timesheet prototype and cloud deployment, then evaluates recorded experiments and their limitations."
     },
     {
       "type": "h1",
@@ -31,11 +35,11 @@
     },
     {
       "type": "p",
-      "text": "An initial asynchronous design stores a request and sends a task to a message queue. The queue holds work until an independent worker can process it, allowing the API (application programming interface) to return acceptance while exposing later status and downloads. Multiple workers can consume different tasks concurrently, so a temporary burst can accumulate in the queue while execution proceeds at the available capacity. Workers register long-lived AMQP (Advanced Message Queuing Protocol) consumers, through which RabbitMQ pushes deliveries when work is available [1]."
+      "text": "An initial asynchronous design stores a request and sends a task to a message queue. The queue buffers work until a worker can process it, allowing the API (application programming interface) to expose acceptance, status and downloads independently. For the employee, this changes waiting on one connection into checking a saved export's progress; the accepted work continues after the page closes. A burst can accumulate while multiple workers consume different tasks concurrently. Workers register AMQP (Advanced Message Queuing Protocol) consumers through which RabbitMQ pushes deliveries [1]."
     },
     {
       "type": "p",
-      "text": "Storing the request and publishing its message are separate writes, so success at one system does not ensure success at the other. A database commit followed by failed publication leaves accepted work undispatched. Reversing the order creates another failure window: a worker may receive a message before the corresponding database state commits. The transactional outbox addresses this dual-write problem by storing the accepted state and a publication-intent record in one database transaction [2]. Either both records commit or neither does, giving a later publisher durable evidence of work still awaiting dispatch. Figure 01 shows how these requirements lead from direct generation to the resulting pipeline."
+      "text": "Saving the request and publishing its message are separate writes. Suppose the database commits an export just before publication fails: the export is accepted but never reaches a worker. Publishing first creates another risk, because a worker may receive the task before its database state commits. The transactional outbox commits accepted state and publication intent together, so either both records exist or neither does [2]. A publisher can later discover and retry undispatched work. Figure 01 shows the resulting architectural progression."
     },
     {
       "type": "figure",
@@ -50,19 +54,19 @@
     },
     {
       "type": "p",
-      "text": "A publisher reads pending outbox intents, sends persistent messages to a durable queue and records publication after broker confirmation. Durable queue metadata and persistent messages support broker-side retention across restarts, complementing the outbox record of dispatch intent. While the broker is unavailable, an intent remains unpublished and eligible for another attempt. There is still a window between broker confirmation and committing the database marker: if the publisher crashes there, its replacement sees the pending intent and may publish the same task again. Publisher confirms establish broker acceptance, while consumer acknowledgements later establish that a delivery can be released after processing [3]. This division makes retry possible at each boundary and creates the need for duplicate-safe completion."
+      "text": "The publisher sends persistent messages to a durable queue and marks an outbox intent published after broker confirmation. An unavailable broker leaves it retryable. If the broker accepts the message but the publisher crashes before committing its marker, a replacement may publish it again. Publisher confirms establish broker acceptance; consumer acknowledgements later allow a processed delivery to be released [3]. These separate boundaries make duplicate-safe completion necessary."
     },
     {
       "type": "p",
-      "text": "Workers acknowledge a delivery after committing its artifact and task completion, allowing the broker to remove the acknowledged delivery. If a worker fails before commit, unacknowledged work can be redelivered and processing attempted again. If it fails after commit but before acknowledgement, the replacement finds the saved result and acknowledges the redelivery. Task identity, a final state check and a unique result key make persistence idempotent: repeated deliveries converge on one authoritative artifact. Under this at-least-once delivery model, computation may repeat while the persisted outcome remains unique for that task."
+      "text": "Workers acknowledge after committing the artifact and task completion. Failure before commit permits redelivery and another processing attempt. Failure after commit but before acknowledgement leaves a completed file alongside an unacknowledged message; the replacement finds that file and acknowledges the redelivery. A task identifier, final state check and unique result key make persistence idempotent. Under this at-least-once delivery model, computation can repeat while one artifact remains authoritative for the task. The user can therefore retrieve the same completed file even when recovery involves repeated delivery."
     },
     {
       "type": "p",
-      "text": "Retries also need a stopping condition when generation repeatedly encounters an unrecoverable input or processing error. Bounded generation retries and a dead-letter queue make such failures visible for investigation instead of repeatedly consuming capacity. Redriving a dead-lettered message returns it for another attempt; a policy must reopen or replace its failed task, since a worker finding a terminal state may skip processing."
+      "text": "Repeated processing errors need bounded retries and a dead-letter queue so failed work remains visible without endlessly consuming capacity. Returning a dead-lettered message for another attempt, or redriving it, requires a policy to reopen or replace its failed task, because a worker may otherwise recognize a terminal state and skip processing."
     },
     {
       "type": "p",
-      "text": "Accepted inputs need a stable meaning across queueing and retries. An immutable application snapshot retains the selected labels, entries, range and timezone, so later edits do not change the document already requested. PostgreSQL Repeatable Read supplies a consistent view while that snapshot is assembled, keeping its component reads tied to the same database view [4]. The snapshot then remains the stored input for subsequent processing attempts."
+      "text": "Inputs also need stability. If an employee edits a time entry while an export waits, retries should still reproduce the document originally requested. An immutable snapshot retains the selected labels, entries, range and timezone. PostgreSQL Repeatable Read provides a consistent view during capture; the stored snapshot supplies subsequent attempts [4]."
     },
     {
       "type": "h2",
@@ -70,7 +74,7 @@
     },
     {
       "type": "p",
-      "text": "The publisher can discover pending work by polling the outbox at a configured interval. Since unpublished intents remain queryable after interruption, another polling cycle can resume dispatch from that durable state. The interval introduces dispatch delay and recurring database queries; shorter intervals improve responsiveness, while larger publication batches increase backlog drainage and downstream load. Sleeping between cycles outside transactions avoids retaining locks during idle time. A change-data-capture relay could instead follow committed database changes, with additional connector, ordering and replay responsibilities [2]. These choices affect how messages reach the queue. Once RabbitMQ delivers a task, message arrival triggers the worker's processing, while the browser independently polls for status. The system therefore combines event-driven worker execution with polling at its publication and user-observation boundaries."
+      "text": "Outbox polling discovers unpublished intents after interruption, with a trade-off between dispatch delay and recurring database queries. Shorter intervals improve responsiveness; larger batches drain work faster and increase downstream load. A change-data-capture relay could follow committed changes with added connector and replay responsibilities [2]. Once a message reaches RabbitMQ, delivery triggers worker processing. The workflow therefore combines event-driven execution with polling for publication and browser status."
     },
     {
       "type": "h1",
@@ -78,19 +82,19 @@
     },
     {
       "type": "p",
-      "text": "Timesheet Lab applies this architecture to authenticated users who manage jobs, record time and request CSV (comma-separated values) exports over HTTP (Hypertext Transfer Protocol). A job represents a work relationship whose time entries contribute to an export. For an export, the user selects jobs and a date range. Separate mode creates one processing task and file per selected job; consolidated mode creates one task containing all selected rows. Empty jobs produce header-only files in separate mode. Consequently, one consolidated file occupies a single consumer, while separate job tasks can be distributed across available workers [5]."
+      "text": "Timesheet Lab lets authenticated users manage jobs, record time and request CSV (comma-separated values) exports over HTTP (Hypertext Transfer Protocol). Users select jobs and a date range. Separate mode creates a task and file per job, including header-only files for empty jobs; consolidated mode creates one task for all selected rows. Separate tasks can occupy different workers, while a consolidated export occupies one consumer [5]."
     },
     {
       "type": "p",
-      "text": "The browser sends requests through the frontend's API proxy, and the API derives ownership from the user's verified bearer identity. That identity restricts job selection, export status and downloads to the requesting user's resources. Acceptance uses a dedicated Repeatable Read transaction to insert the immutable snapshot, request, tasks and outbox intents before returning HTTP 202. This response signals durable acceptance and provides a request identifier that the browser uses to poll progress and retrieve completed files. After acceptance, publisher and worker processes use internal service credentials, allowing the recorded work to continue through browser logout or token expiry [5]."
+      "text": "The browser reaches the API through the frontend's proxy. Verified bearer identity restricts selections, status and downloads to owned resources. A Repeatable Read transaction inserts snapshot, request, tasks and outbox intents before HTTP 202 returns a request identifier. The browser polls that identifier until files are available. Internal service credentials let accepted work continue after logout or token expiry [5]."
     },
     {
       "type": "p",
-      "text": "The publisher claims an eligible outbox row using FOR UPDATE SKIP LOCKED, checks that routing reaches the intended queue and waits for broker confirmation before committing its published marker. The row claim keeps a concurrently running claimant from selecting the same locked intent. Startup defaults use a one-second polling interval and a 100-intent batch limit, bounding how much pending work a cycle attempts to publish."
+      "text": "The publisher claims an outbox row with FOR UPDATE SKIP LOCKED, verifies routing and waits for confirmation before committing its marker. Defaults use a one-second polling interval and a 100-intent batch limit."
     },
     {
       "type": "p",
-      "text": "Workers use prefetch one and manual acknowledgements, so each consumer holds at most one unacknowledged delivery at a time. This leaves queued tasks available to other consumers as replicas are added. A processing thread renders outside database locks while the connection thread services broker heartbeats, allowing the connection to remain active during generation. Before persistence, the worker locks the task row, rechecks completion and commits any new artifact together with the terminal task state. Small CSV payloads reside in PostgreSQL, keeping that result transaction within one storage system and avoiding a shared worker filesystem [5]."
+      "text": "Prefetch one gives each worker at most one unacknowledged delivery, leaving queued tasks available to added consumers. Rendering occurs outside row locks while a connection thread services heartbeats. Before committing a new result, the worker locks the task and rechecks completion. Small CSV payloads stay in PostgreSQL so artifact and terminal state share one transaction [5]."
     },
     {
       "type": "h1",
@@ -102,11 +106,11 @@
     },
     {
       "type": "p",
-      "text": "Docker builds a shared Python backend image and a static React frontend image. The backend image contains the common application code and is started with different commands for the API, publisher, worker and private traffic controller. Kubernetes packages running containers into pods and manages their placement on cluster nodes; each worker replica is a separate consumer pod. K3s provides the Kubernetes distribution, using containerd to execute containers. Its server node hosts control-plane services that manage the cluster, while agent nodes run additional workloads under that control [6]. The evaluated release is gate7-r4, with K3s v1.36.6+k3s1, KEDA (Kubernetes Event-driven Autoscaling) 2.21.1, PostgreSQL 17.7 and RabbitMQ 4.2.1 [5]."
+      "text": "Docker builds a React frontend image and a shared Python image started as separate API, publisher, worker and traffic-controller processes. Kubernetes manages containers in pods; each worker replica is a consumer pod. K3s supplies the server control plane and agent nodes, with containerd executing containers [6]. The evaluated application release is gate7-r4 [5]."
     },
     {
       "type": "p",
-      "text": "The evaluated cloud deployment uses three Ubuntu VMs in one Availability Zone in the us-east-2 Region of AWS (Amazon Web Services). Each EC2 (Elastic Compute Cloud) m7i-flex.large instance has two vCPUs (virtual central processing units) and 8 GiB of memory. One VM serves infrastructure roles and two provide the compute pool for worker pods. Table 01 records their allocations, and Figure 02 maps the process roles and connections onto these machines."
+      "text": "The deployment uses three Ubuntu VMs in one Availability Zone in the us-east-2 Region of AWS (Amazon Web Services). Each EC2 (Elastic Compute Cloud) m7i-flex.large instance has two vCPUs (virtual central processing units) and 8 GiB of memory. One hosts infrastructure and two provide worker capacity. Table 01 and Figure 02 show their allocations and roles."
     },
     {
       "type": "table",
@@ -140,7 +144,7 @@
     },
     {
       "type": "p",
-      "text": "Role selectors place infrastructure processes on the server and workers on the agents. Each worker requests and is limited to 0.5 CPU (central processing unit), requests 96 MiB of memory and is limited to 256 MiB. Kubernetes uses requests to account for capacity when scheduling pods, while limits constrain their running resource use [7]. At four replicas the workers request two CPU units in aggregate, with actual placement still subject to each node's allocatable resources. The recorded four-worker placement had two pods on each compute node [5]."
+      "text": "Role selectors place infrastructure on the server and workers on agents. Each worker requests and is limited to 0.5 CPU (central processing unit), requests 96 MiB of memory and is limited to 256 MiB. Requests guide scheduling; limits constrain running resource use [7]. At four workers, recorded placement had two pods on each agent [5]."
     },
     {
       "type": "figure",
@@ -155,15 +159,15 @@
     },
     {
       "type": "p",
-      "text": "SSH (Secure Shell) forwarding gives the operator loopback access to the application, Grafana and Prometheus through the infrastructure VM. The browser connects to a local forwarded address, and its application requests reach the frontend and then the API through a Kubernetes Service. Cluster Services provide stable destinations for pods whose addresses can change during replacement, while DNS (Domain Name System) resolves their names. Between nodes, the private VPC (Virtual Private Cloud) supplies the VM network, and Flannel VXLAN (Virtual Extensible Local Area Network) encapsulates cross-node pod traffic over that network [8]."
+      "text": "SSH (Secure Shell) forwarding connects the operator's local browser to the infrastructure VM, frontend and API. Kubernetes Services supply stable destinations for replaceable pods, with DNS (Domain Name System) resolving their names. The private VPC (Virtual Private Cloud) connects VMs; Flannel VXLAN (Virtual Extensible Local Area Network) encapsulates cross-node pod traffic over it [8]."
     },
     {
       "type": "p",
-      "text": "The main TCP (Transmission Control Protocol) paths connect to PostgreSQL on port 5432, AMQP on 5672, RabbitMQ management on 15672 and the private Kubernetes API on 6443; VXLAN carries cross-node encapsulation over UDP (User Datagram Protocol) 8472. Security groups restrict access at the VM boundary, while namespace NetworkPolicies admit selected pod connections within the cluster [9]. These controls were exercised by a probe from an unrelated compute-node pod: it resolved service names but could not reach PostgreSQL, RabbitMQ or instance metadata. Successful exports separately exercised the permitted application paths, giving evidence for both allowed and denied communication in the tested configuration [5]."
+      "text": "Principal TCP (Transmission Control Protocol) ports are PostgreSQL 5432, AMQP 5672, RabbitMQ management 15672 and Kubernetes API 6443; VXLAN uses UDP (User Datagram Protocol) 8472. Security groups restrict VM access and NetworkPolicies restrict pod connections [9]. An unrelated compute-node pod resolved names but could not reach PostgreSQL, RabbitMQ or instance metadata, while successful exports exercised permitted paths [5]."
     },
     {
       "type": "p",
-      "text": "PostgreSQL, RabbitMQ and the controller journal use PVCs (PersistentVolumeClaims) backed by K3s local-path storage on the infrastructure VM's EBS (Elastic Block Store) root volume. Their persistent data therefore lives outside the replaceable container filesystems, and it survived the exercised process and pod replacements. These paths remain attached to the infrastructure node: rescheduling a service elsewhere would also require making its data available there. The application database is separate from the K3s SQLite datastore, which stores single-server cluster state. Both remain within the same infrastructure failure domain in this deployment."
+      "text": "PostgreSQL, RabbitMQ and the controller journal use PVCs (PersistentVolumeClaims) on K3s local-path storage backed by the infrastructure VM's EBS (Elastic Block Store) root volume. Data survives container replacement but remains node-local, so rescheduling elsewhere requires access to that data. The separate K3s SQLite datastore holds cluster state; both it and application PostgreSQL share the infrastructure failure domain."
     },
     {
       "type": "h2",
@@ -171,7 +175,7 @@
     },
     {
       "type": "p",
-      "text": "KEDA exposes RabbitMQ demand as an external metric for worker scaling. In the configured QueueLength mode, demand includes both messages ready for delivery and unacknowledged messages currently held by consumers, with a target of five outstanding messages per worker [10]. An HPA (Horizontal Pod Autoscaler) uses that metric to recommend a replica count. The Deployment controller then reconciles the requested count, the scheduler selects nodes and kubelets start the containers. Readiness provides the deployment's indication of available worker capacity, so desired replicas and the observed Ready count can temporarily differ. Figure 03 traces this sequence as a feedback loop; its simplified replica recommendation is:"
+      "text": "A worker pool that handles ordinary traffic can fall behind when many exports arrive together. Queue growth exposes that mismatch, allowing capacity to follow demand while the API continues accepting work. KEDA (Kubernetes Event-driven Autoscaling) exposes queue demand, including ready and unacknowledged messages, with a target of five outstanding messages per worker [10]. An HPA (Horizontal Pod Autoscaler) recommends replicas; the Deployment controller reconciles the count, the scheduler chooses nodes and kubelets start containers. Desired replicas can therefore precede observed Ready capacity. Figure 03 traces this loop, whose simplified recommendation is:"
     },
     {
       "type": "formula",
@@ -179,7 +183,7 @@
     },
     {
       "type": "p",
-      "text": "For example, eleven outstanding messages imply a recommendation of three workers before controller constraints are applied. HPA tolerance, readiness and stabilization affect how that recommendation becomes an actual replica change [11]. The configured KEDA polling interval is five seconds, while active scaling also follows the HPA synchronization cycle [12]. Scale-up allows one added pod per fifteen seconds with zero scale-up stabilization. Scale-down retains recent higher recommendations through a sixty-second stabilization window and removes capacity in one-pod steps. These rules let capacity rise in measured increments and persist through brief drops in demand, producing the lag between queue drainage and scale-in shown in the results."
+      "text": "Eleven outstanding messages recommend three workers before HPA tolerance, readiness and stabilization apply [11]. KEDA polls every five seconds, while active scaling also follows HPA synchronization [12]. Scale-up permits one pod per fifteen seconds with zero stabilization. Downscale retains higher recommendations through a sixty-second window and removes one pod every fifteen seconds, preserving capacity through brief demand drops."
     },
     {
       "type": "figure",
@@ -190,11 +194,7 @@
     },
     {
       "type": "p",
-      "text": "Worker replicas change within a fixed pool of three VMs, while API, publisher, broker and database capacity remain constant. A separate traffic controller submits authenticated requests for three users and acknowledges changes to their pacing. A scoped host operator controls the fault scenarios and runs a detached restoration guardian, allowing cleanup to continue if the client terminal disconnects. The traffic controller has application credentials and no Kubernetes authority, keeping workload generation separate from infrastructure control."
-    },
-    {
-      "type": "p",
-      "text": "Prometheus collects the system's metrics and Grafana displays queue demand, progress and worker capacity. These time series support observation of the control loop, while persisted artifacts and task-specific logs establish whether accepted work completed correctly and how individual deliveries recovered [5]."
+      "text": "VM count and other service replicas stay fixed. A traffic controller submits authenticated user requests; a separate host operator injects faults and runs a detached restoration guardian. Application credentials carry no Kubernetes authority. Prometheus and Grafana show demand and capacity, while saved artifacts and task logs establish correct completion and recovery [5]."
     },
     {
       "type": "h1",
@@ -206,11 +206,11 @@
     },
     {
       "type": "p",
-      "text": "The main workload seeds Alice, Bob and Charlie with ten jobs and 2,268 time entries. Each user follows an independent schedule that cycles through five separate-mode requests and one consolidated request, producing a mix of independent tasks and larger single-task exports. Normal traffic spaces requests thirty seconds apart per user, while the burst profile reduces that interval to three seconds. An independent verification oracle derives expected rows and clipped durations from fixture records, checking downloaded contents alongside SHA-256 (Secure Hash Algorithm, 256-bit) checksums. This checks the output against the seeded inputs as well as its byte identity. Alice's annual consolidated browser download contained 738 verified rows [5]. Timestamps use UTC (Coordinated Universal Time), and the accompanying evidence index identifies the archived runs and checksums."
+      "text": "Alice, Bob and Charlie have ten jobs and 2,268 seeded entries. Each independently cycles through five separate-mode requests and one consolidated request, with thirty-second normal intervals and three-second burst intervals. An independent oracle derives expected rows and clipped durations from fixtures and checks downloads alongside SHA-256 (Secure Hash Algorithm, 256-bit) checksums. Alice's annual browser export contained 738 verified rows [5]. Timestamps use UTC (Coordinated Universal Time); the evidence index identifies archived runs."
     },
     {
       "type": "p",
-      "text": "Actual CSV rendering is short enough that its queueing behavior would be difficult to observe at presentation pace. The rows-v1 model therefore adds min(18, 1 + 0.02 times output rows) seconds after generation, extending the time a delivery occupies its worker. Alice's annual file adds 15.76 seconds and Charlie's 284-row file adds 6.68 seconds, allowing different export sizes to produce controlled service times. Rendering and modeled waiting are recorded separately and occur outside row locks. The experiments consequently evaluate concurrency and elasticity under this disclosed model; the earlier allocation comparison in Section 5.4 uses its own two-second delay."
+      "text": "Actual rendering is too short for queueing to remain visible at presentation pace. The rows-v1 model adds min(18, 1 + 0.02 times output rows) seconds afterward, extending worker occupancy without changing the expected CSV contents. Alice's annual file adds 15.76 seconds; Charlie's 284-row file adds 6.68. Rendering and modeled waiting are recorded separately, outside row locks. Results consequently describe controlled service-time concurrency and elasticity."
     },
     {
       "type": "h2",
@@ -218,7 +218,7 @@
     },
     {
       "type": "p",
-      "text": "Each recovery scenario begins with one idle consumer and an empty queue, establishing a baseline from which the injected failure can be observed. A guardian records that baseline, injects one fault and verifies restoration independently of the client terminal. Publisher and broker runs submit eight mixed requests two seconds apart under a thirty-second observation limit. Passing a scenario requires all downloaded outputs to verify, no unfinished tasks or unpublished intents, an empty queue and restoration to one consumer. Table 02 summarizes selected passing runs from December 6-7, 2026 [5]."
+      "text": "Independent recovery scenarios start with one idle consumer and an empty queue. A guardian injects one fault and verifies restoration independently of the terminal. Publisher and broker runs submit eight mixed requests two seconds apart under a thirty-second observation limit. Success requires verified downloads, no unfinished tasks or unpublished intents, an empty queue and one consumer. Table 02 records selected December 6-7 runs [5]."
     },
     {
       "type": "table",
@@ -248,11 +248,11 @@
     },
     {
       "type": "p",
-      "text": "The publisher run stops dispatch while leaving a healthy broker available, so accepted work accumulates as unpublished intents. The broker run interrupts the publisher's downstream connection and exercises its retry path instead. In both cases, the stored intents remain available in PostgreSQL and publication resumes after restoration; verified downloads then establish that acceptance led to correct completion. Guardian completion timestamps include download verification and cleanup, making them broader than service-startup measurements."
+      "text": "Stopping the publisher accumulates unpublished intents despite a healthy broker; stopping the broker exercises downstream publication retries. Stored intents preserve accepted work, and verified downloads demonstrate completion after restoration. Guardian completion times include verification and cleanup as well as service startup."
     },
     {
       "type": "p",
-      "text": "The worker scenario exercises a later boundary, after the result commits and before its delivery is acknowledged. A one-shot fault flag is cleared in the result transaction, allowing the targeted worker to exit once and its replacement to recover the same task without repeating the injected crash."
+      "text": "The worker scenario targets the later commit-to-acknowledgement window. A fault flag cleared in the result transaction permits one injected crash, after which the replacement can recover the same task."
     },
     {
       "type": "figure",
@@ -263,7 +263,7 @@
     },
     {
       "type": "p",
-      "text": "The injected exit followed result commit by about 0.077 seconds. Receipt of the redelivered task occurred about 1.978 seconds after commit, and the replacement acknowledged that delivery at 2.180 seconds after finding the saved artifact. Figure 04 places these events on the same task's timeline. Correlated logs and persisted state show one nonempty target result with the expected checksum, supporting idempotent completion through this exercised commit-to-acknowledgement failure window [5]."
+      "text": "The exit followed result commit by 0.077 seconds; redelivered receipt followed at 1.978 seconds and acknowledgement at 2.180 seconds. Figure 04 links those events to the same task. Logs and persisted state show one correct nonempty target result, supporting idempotent completion through this exercised failure window [5]."
     },
     {
       "type": "h2",
@@ -271,7 +271,7 @@
     },
     {
       "type": "p",
-      "text": "Two cloud sessions exercised the scaling loop with normal traffic, a sixty-second burst and a return to normal. Both observed one, two, three and four Ready workers followed by a return to one, showing capacity adjustment in both directions. The first session accepted 76 requests and verified 147 tasks; the second accepted 79 requests and verified 150 tasks. Traffic continued during convergence and scale-in, so the sessions ended with different workload totals. Their evidence establishes functional elasticity under the recorded schedules, with the controlled fixed-workload comparison presented separately in Section 5.4 [5]."
+      "text": "Two cloud sessions applied normal traffic, a sixty-second burst and a return to normal. Both observed one through four Ready workers and returned to one. They accepted 76 and 79 requests and verified 147 and 150 tasks respectively. Traffic continued during convergence, producing different totals; these sessions establish functional elasticity under their recorded schedules [5]."
     },
     {
       "type": "figure",
@@ -282,7 +282,7 @@
     },
     {
       "type": "p",
-      "text": "In the second session, sampled Ready capacity reached two at 48.3 seconds, three at 61.2 and four at 78.0 relative to the first sample; it returned to one at 212.5 seconds. Figure 05 shows backlog accumulating during the burst, then falling as added consumers process the queued tasks. Capacity remains elevated after drainage while the downscale policy stabilizes its recommendation. These sampled observation times include control-loop and pod-readiness delays. The three provisioned VMs remain fixed throughout, so the graph describes changing consumer capacity within the cluster's existing resources."
+      "text": "Figure 05 shows backlog building during the burst and falling as added consumers process it. Capacity remains elevated after drainage while downscale stabilizes. In the second session, four Ready workers were observed at 78.0 seconds and return to one at 212.5 seconds from the first sample. These observations include control-loop and readiness delay; the three VMs remain fixed."
     },
     {
       "type": "h2",
@@ -290,7 +290,7 @@
     },
     {
       "type": "p",
-      "text": "To examine worker allocation with equal task counts, the report also uses nine controlled December 1 trials from the earlier two-node EC2 implementation. Three trials used one fixed worker, three used two fixed workers and three allowed automatic scaling from one to two. Each submitted forty header-only tasks through ten separate-mode requests, with a two-second modeled delay per task. Completion time spans workload start to the final unique database result, excluding initial worker rollout and cleanup. All accepted trial artifacts verified [5]. This earlier environment provides a controlled concurrency comparison alongside the main deployment's changing-traffic observations."
+      "text": "For a controlled allocation comparison, the earlier two-node EC2 implementation supplies nine December 1 trials: three each with fixed one, fixed two and automatic one-to-two workers. Each used forty header-only tasks, ten separate-mode requests and a two-second modeled delay. Completion spans workload start to the final unique database result, excluding initial rollout and cleanup. All trial artifacts verified [5]."
     },
     {
       "type": "figure",
@@ -301,7 +301,7 @@
     },
     {
       "type": "p",
-      "text": "Recomputed mean completion time was 88.87 seconds with one fixed worker, 44.77 seconds with two fixed workers and 53.11 seconds under automatic scaling. Mean unique-task throughput was 0.450, 0.894 and 0.753 tasks/s in the same order. The fixed-one/fixed-two duration ratio of 1.985 means that two workers finished the modeled workload in about half the single-worker mean time. Automatic scaling took longer than preallocated two-worker capacity, consistent with the time needed to detect demand and make the extra consumer ready. These three-trial conditions support a concurrency comparison within that implementation and workload, with the observed duration ranges shown in Figure 06."
+      "text": "Mean completion was 88.87 seconds with one worker, 44.77 with two and 53.11 under automatic scaling. Mean unique-task throughput was 0.450, 0.894 and 0.753 tasks/s. The fixed-one/fixed-two duration ratio of 1.985 indicates approximately halved completion time for this modeled workload. Automatic capacity arrived after demand detection and startup, consistent with its longer completion than preallocated capacity. Figure 06 shows the observed ranges across three trials per condition."
     },
     {
       "type": "h2",
@@ -309,7 +309,7 @@
     },
     {
       "type": "p",
-      "text": "The cloud trials also exposed dependencies in how recovery and scaling were observed. A healthy RabbitMQ diagnostics command exceeded the default one-second readiness-probe timeout, leaving the service unready during recovery; a five-second timeout allowed the readiness check to complete. Monitoring needed Kubernetes-specific metric names and preserved exporter pod labels so measurements could be associated with the intended worker pods. Idle cAdvisor observations sometimes supplied too few points for a thirty-second CPU rate, so the dashboard uses a two-minute rate window. Missing observations remain visible as gaps in the evidence, and failed attempts and their corrections are retained with the experiment records [5]."
+      "text": "Cloud acceptance required adjustments to readiness-probe timeouts and metric labels. Failed attempts, corrected settings and missing observations remain in the experiment record, making the reported results traceable [5]."
     },
     {
       "type": "h1",
@@ -317,35 +317,31 @@
     },
     {
       "type": "p",
-      "text": "The service-time model described in Section 5.1 makes queueing and worker occupancy observable in a small personal-timesheet application. Its synthetic histories, modeled waiting, limited traffic profiles and small trial counts constrain how far the results generalize. The experiments support selected process recovery and worker elasticity under those conditions. Representative processing throughput, resource efficiency and broader failure coverage require further workloads and trials, while the additional messaging and orchestration components also introduce operational responsibilities."
+      "text": "Synthetic histories, modeled waiting and small trial counts limit generalization. The experiments support selected process recovery and worker elasticity; representative processing throughput, resource efficiency and broader failure coverage require further workloads. The messaging and orchestration components also add operational responsibilities to this small application."
     },
     {
       "type": "p",
-      "text": "The infrastructure node remains a shared failure domain for the database, broker, control plane and node-local storage. The broker-restart experiments retain that node and its disk, allowing the same persisted state to be reopened. Loss of the node or its storage would remove dependencies needed by all worker replicas, and database failover was not exercised. When PostgreSQL is unavailable, the API cannot safely commit new acceptance records, and workers cannot commit completed results. Extending availability therefore requires protection and recovery of the shared state as well as additional consumers."
+      "text": "The infrastructure node remains a shared failure domain for database, broker, control plane and local storage. Broker restart retains its disk; node loss and database failover were not exercised. Without PostgreSQL, the API cannot commit acceptance and workers cannot commit results. Extending availability therefore requires protecting shared state alongside replicating consumers."
     },
     {
       "type": "p",
-      "text": "Scaling other components introduces coordination beyond adding consumers. More API replicas could serve higher request traffic, but they also increase database connections and require consistent authentication configuration. Additional publishers could drain an outbox that grows despite spare worker capacity; the implemented row claims provide a starting mechanism, while multi-replica recovery and ordering still need validation."
+      "text": "More API replicas could serve higher request traffic while increasing database connections. An outbox can grow while workers sit idle if publication is the bottleneck. Additional publishers could help, with row claims providing a starting mechanism; replicated recovery and ordering need validation. Broker replication or partitioning would likewise change routing, failure handling and demand aggregation, requiring evaluation across the pipeline."
     },
     {
       "type": "p",
-      "text": "If broker capacity becomes the bottleneck, queue replication or partitioning would change failure handling, message routing and the aggregation of demand for scaling. These choices would need evaluation alongside database and worker capacity so that increasing one component does not simply move the queue elsewhere in the pipeline. Dead-letter inspection and safe redrive also merit broader testing with permanently failed tasks."
+      "text": "Clicking Export again after a lost response may be the user's attempt to recover the same action, yet it can create a new request and new task identifiers. A user-scoped request key could associate repeated submissions with the original accepted request, extending deduplication beyond the implemented per-task result boundary. Dead-letter inspection and safe redrive also need broader testing."
     },
     {
       "type": "p",
-      "text": "Client retries create another coordination boundary. A lost acceptance response can lead a user to submit a new request with new task identifiers. A user-scoped request key could associate those repeated submissions with the original accepted request, extending deduplication from the implemented per-task result boundary to request acceptance."
+      "text": "Larger files could move to S3 (Simple Storage Service) with time-limited presigned downloads [13]. If upload succeeds before its database update fails, a file can exist without a completed request pointing to it. Retry-safe object keys, checked completion states, orphan cleanup and retention would reconcile this boundary across two storage systems."
     },
     {
       "type": "p",
-      "text": "Larger artifacts could move to S3 (Simple Storage Service), with time-limited download access through presigned links [13]. This would separate file storage from PostgreSQL and introduce a completion boundary spanning two systems. A design would need retry-safe object keys, checked upload/completion states, orphan cleanup and retention so that an upload followed by a failed database update can be reconciled."
+      "text": "A managed variant could retain the outbox with SQS (Simple Queue Service) and Lambda workers, whose integration polls, batches and permits repeated processing [14]. ECS (Elastic Container Service) with Fargate offers provider-managed container compute [15]. Both remain alternatives to evaluate against the implemented cluster."
     },
     {
       "type": "p",
-      "text": "A managed deployment could retain the outbox while replacing the broker and worker infrastructure with SQS (Simple Queue Service) and Lambda workers. Its event-source integration polls and batches messages and permits repeated processing, preserving the need for duplicate-safe completion [14]. ECS (Elastic Container Service) with Fargate offers another route for running container workers on provider-managed compute infrastructure [15]. These alternatives provide different execution and operational models to evaluate against the implemented cluster."
-    },
-    {
-      "type": "p",
-      "text": "A useful comparison would hold inputs and arrival schedules constant while measuring response and completion latency, cold starts, concurrency limits, resource utilization and operational responsibility. Billing analysis would include compute, idle capacity, storage, requests, networking and monitoring. Replica-seconds measure allocated pod capacity, while this prototype retains its provisioned VMs as pods scale in. Relating that allocation to charges therefore requires each platform's actual billing model and measured resource use. This would extend the current functional findings into a cost and efficiency comparison."
+      "text": "A comparison should hold inputs and arrival schedules constant while measuring latency, cold starts, concurrency, utilization and operational effort. Costs would include compute, idle capacity, storage, requests, networking and monitoring. Since this prototype retains its VMs during pod scale-in, replica-seconds alone cannot establish billing savings; each platform needs its own measured cost model."
     },
     {
       "type": "h1",
@@ -353,7 +349,7 @@
     },
     {
       "type": "p",
-      "text": "The project implemented an event-driven document-generation system and evaluated its reliability and scalability through recorded cloud behavior. Durable acceptance preserved publication intent during publisher and broker interruptions, allowing work to resume after restoration. Commit-before-acknowledgement and idempotent persistence then protected the completion boundary through the exercised worker crash. With those reliability mechanisms in place, queue-driven reconciliation expanded and reduced consumer capacity within a fixed cluster. Together, the experiments demonstrate selected recovery and elasticity properties under disclosed service-time models and provide a basis for further availability, performance and deployment-cost investigation."
+      "text": "The project connects a familiar document-export experience to event-driven reliability and scalability mechanisms. Atomic acceptance preserved dispatch intent during publisher and broker interruption; commit-before-acknowledgement and idempotent persistence protected completion through the exercised worker crash. Queue-driven reconciliation expanded and reduced consumers within a fixed cluster. These results demonstrate selected recovery and elasticity properties under disclosed service-time models, providing a basis for further availability, performance and cost investigation."
     }
   ],
   "references": [

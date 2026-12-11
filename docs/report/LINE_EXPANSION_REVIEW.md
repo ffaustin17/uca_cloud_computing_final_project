@@ -1,5 +1,8 @@
 # Sentence flow and expansion review
 
+Historical assessment for the twelve-page edition. The current scenario-focused,
+ten-page-cap revision is described in [SCENARIO_REVISION.md](SCENARIO_REVISION.md).
+
 Reviewed against the nine-page baseline in local commit `28b66ef`.
 The user authorized additional pages for context and reading flow. Experimental data and the fifteen source identities remain unchanged.
 

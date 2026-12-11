@@ -11,7 +11,7 @@ The central mechanisms are a PostgreSQL transactional outbox, RabbitMQ competing
 
 - [Accepted specification](docs/PROJECT_SPEC.md) - what we are building and why.
 - [Current progress](docs/PROGRESS.md) - what actually exists and what to do next.
-- [Project report](docs/report/README.md) - expanded event-driven reliability/scalability report, sentence-flow review, sources and evidence reproduction.
+- [Project report](docs/report/README.md) - scenario-grounded report within ten pages, editorial reviews, sources and evidence reproduction.
 - [Fresh cloud demo](docs/CLOUD_DEMO.md) - three-node EC2/K3s deployment and PowerShell/Grafana presenter controls.
 - [Verified release](docs/GATE7_RESULTS.md) - frozen images/source, local install/update evidence and retained artifacts.
 - [Gated demo rebuild plan](docs/DEMO_REBUILD_PLAN.md) - verify the interactive demo locally, package a release, then provision a fresh cloud lab.

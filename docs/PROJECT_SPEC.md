@@ -19,6 +19,9 @@ original course guidance above. Event-driven computing, reliability and
 scalability must be explicit in the report's central argument.
 In the subsequent sentence-flow review, the user explicitly prioritized explanatory
 flow and authorized additional pages beyond the initial 8-9-page authoring range.
+The user then set a hard maximum of ten pages, including figures and references,
+and directed expansion toward familiar scenarios and conceptual grounding rather
+than additional implementation detail. This is the current report constraint.
 
 ## Application scope
 

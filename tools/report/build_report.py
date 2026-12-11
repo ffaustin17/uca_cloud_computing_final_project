@@ -196,7 +196,7 @@ def main():
             p = document.add_paragraph()
             if section_title == "7 Conclusion":
                 p.paragraph_format.keep_together = True
-            font(p.add_run(block["text"]))
+            font(p.add_run(re.sub(r" (?=\[\d+\])", "\u00a0", block["text"])))
         elif kind == "formula":
             p = document.add_paragraph()
             p.paragraph_format.left_indent = Inches(0.15)
@@ -220,7 +220,9 @@ def main():
             add_table(document, block)
         else:
             raise ValueError(kind)
-    font(document.add_paragraph(style="Heading 1").add_run("References"), bold=True)
+    references = document.add_paragraph(style="Heading 1")
+    references.paragraph_format.page_break_before = True
+    font(references.add_run("References"), bold=True)
     for reference in source["references"]:
         p = document.add_paragraph()
         p.paragraph_format.left_indent = Inches(0.25)

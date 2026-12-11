@@ -4,9 +4,11 @@ Accepted December 10, 2026. Target: 8-9 pages including figures and references,
 with title/author/course information on the first page. This authoring target
 does not change the course's original approximate 6-8-page guidance.
 
-For the subsequent sentence-level expansion review, the user explicitly authorized
-additional pages where explanation and reading flow need room. The original
-8-9-page edition is preserved; the revised edition follows this accepted preference.
+The sentence-level expansion review produced a preserved twelve-page edition.
+The user's current direction sets a hard maximum of ten pages, including figures
+and references. Expand familiar scenarios and conceptual reasoning that ground
+the reader; trim repetition and lower-priority implementation detail to meet the
+cap. Preserve the earlier editions separately.
 
 ## Central argument
 
@@ -50,8 +52,7 @@ an implemented timesheet prototype and recorded cloud experiments.
    retain underlying values. Gate: correct labels, readable captions and source traceability.
 7. Editorial review: remove repetition/procedures, preserve technical core and
    supply missing causal explanations and sentence transitions. Gate: accepted
-   writing rules and sufficient reading context; the expanded edition may exceed
-   the initial page target.
+   writing rules, sufficient reading context and a rendered maximum of ten pages.
 8. Document production: editable DOCX plus PDF; render and inspect every page.
    Gate: typography, caption placement, pagination and no clipping/overlap.
 9. Submission audit: check the final rendered text against evidence/citations and

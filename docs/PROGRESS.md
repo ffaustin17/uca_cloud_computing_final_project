@@ -44,14 +44,56 @@ No application test is needed for remote configuration/documentation. No AWS act
 
 ## Current milestone
 
-The sentence-flow expansion review is complete. The current twelve-page DOCX/PDF
-preserves the accepted general-to-specific argument and the event-driven,
-reliability and scalability themes while supplying missing causal explanations
-and transitions. The original nine-page edition remains preserved.
+The current report meets the user's hard ten-page cap, including references.
+It grounds the event-driven reliability/scalability argument in a familiar
+timesheet-export experience, preserving conceptual examples while trimming
+repeated implementation detail. Earlier nine- and twelve-page editions remain preserved.
 See [report navigation](report/README.md) and [REPORT_PLAN.md](REPORT_PLAN.md).
 The earlier cloud-readiness statements below are historical December 7 evidence;
 no current AWS state is inferred and no resources were accessed or started for
 this report task.
+
+## Scenario-grounded ten-page report December 10 2026
+
+The user imposed a maximum of ten pages and clarified that expansion should ground
+concepts and scenarios, especially the abstract/introduction. Updated PROJECT_SPEC.md
+and REPORT_PLAN.md with this accepted constraint. The abstract now opens with two
+sentences about choosing a timesheet period and receiving the correct file despite
+concurrent exports or failure. The introduction begins with a familiar application
+workflow, an employee exporting a month of hours for payroll, and the expected user
+experience before explaining synchronous month-end contention and timeout uncertainty.
+
+The 2,884-word body/abstract/caption manuscript keeps concrete examples of accepted
+but undispatched work, commit-before-acknowledgement recovery, edits during queueing,
+bursts exceeding ordinary worker capacity, repeated clicks after lost responses and
+uploaded objects surviving failed database updates. Shortened repeated mechanisms,
+version lists, process internals, operator detail and troubleshooting narration.
+Preserved all six figures, both allocation/recovery tables, numerical evidence,
+fifteen source identities, cloud/network/storage/control boundaries, workload-model
+disclosures, limitations and managed-service future work. Main prose remains 12 point.
+References start on a dedicated final page; citations stay with their preceding word.
+
+Current deliverables live under artifacts/report-ten-page-20261210/final/, with a
+six-file Timesheet_Report_Submission.zip one directory above. SCENARIO_REVISION.md
+records the editorial choices; LINE_EXPANSION_REVIEW.md is labeled historical for
+the twelve-page edition. Earlier report files remain untouched in their own folders.
+No new experiments, application changes, cloud operations or measured claims.
+
+Verification: Documents rendering uses the same isolated LibreOffice/Poppler setup
+and cleanup-only workaround recorded below. The rendered document has ten pages,
+including all references. The strict --max-pages 10 submission check passes, along
+with exact canonical-prose/PDF agreement, six numbered captions, two tables, fifteen
+reference links, page numbering, geometry, black Times New Roman/Consolas typography
+and caption-only italics. All final pages are visually reviewed for figure/table
+continuity, captions, reference placement, clipping and overlap. Ruff and diff checks
+cover the document-generator change. No application tests were needed for prose,
+navigation and document-formatting changes.
+
+Local commit boundary: after bb935a0, the scenario-grounding revision records the
+new ten-page text, accepted cap, reference-page/citation formatting, editorial notes
+and synchronized navigation/progress. No public push. Next: user editorial review
+of the ten-page edition. Cloud-demo rehearsal remains a separate task with an
+actual-state check before any operations.
 
 ## Sentence-flow expansion completed December 10 2026
 
