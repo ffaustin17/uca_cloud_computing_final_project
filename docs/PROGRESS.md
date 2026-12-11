@@ -44,13 +44,65 @@ No application test is needed for remote configuration/documentation. No AWS act
 
 ## Current milestone
 
-Report production is now the active task. The user approved the general-to-specific
-argument, an 8-9-page target and staged breadth/narrative/evidence/citation/figure/
+The project report is complete. The nine-page DOCX/PDF follows the accepted
+general-to-specific argument and staged breadth/narrative/evidence/citation/figure/
 editorial/rendered review passes, with event-driven computing, reliability and
-scalability explicit in the central argument. See [REPORT_PLAN.md](REPORT_PLAN.md).
+scalability explicit in its title, abstract, introduction and conclusion.
+See [report navigation](report/README.md) and [REPORT_PLAN.md](REPORT_PLAN.md).
 The earlier cloud-readiness statements below are historical December 7 evidence;
 no current AWS state is inferred and no resources were accessed or started for
 this report task.
+
+## Report completed December 10 2026
+
+Canonical text, tables, figure placements and fifteen references are in
+docs/report/manuscript.json. The final 2,708-word body/caption/abstract draft was
+tightened from the saved 3,720-word broad manuscript. Original grayscale figures
+cover architectural progression, three-node placement, KEDA/HPA reconciliation,
+the recorded commit-to-redelivery sequence, queue/worker elasticity and the earlier
+controlled allocation comparison. Two tables document VM allocations and selected
+recovery interventions. Earlier and redesigned evidence remain distinctly labeled.
+
+Generated editable Word, matching PDF, evidence index and sanitized JSON/CSV live
+under ignored artifacts/report-20261210/final/. The separate submission ZIP
+contains these five files, excluding private raw archives and renderer/runtime
+files. The evidence index records both archive SHA-256 values, exact selected run
+locators and all fifteen source checks. Reference [5] distinguishes public source
+from local retained experiment records. Publisher/broker/worker selections verify
+21/13/10 tasks; redesigned sessions verify 147/150; earlier means recompute to
+88.87/44.77/53.11 seconds and a fixed-one/fixed-two duration ratio of 1.985.
+
+Verification: all fifteen primary/project URLs returned HTTP 200 and were reviewed
+for identity, version and claim relevance. Citation/reference coverage is bidirectional
+and numbered by first use. The submission audit passes: nine pages, six sequential
+bottom figure captions, two tables, fifteen PDF/DOCX reference links, exactly Times
+New Roman and Consolas in authored runs, black text, caption-only italics, no em
+dashes/internal draft markers, page numbering and in-page text geometry. Ruff check
+and format-check pass for all six report tools; git diff --check passes.
+
+Rendered with the Documents renderer and Poppler using bundled Windows Python and
+an isolated official LibreOffice 25.8.7 administrative image. Verified MSI SHA-256
+ecdb65e76f5e91dc198b8c8dce5b5d6e1eb12fea6023553e52b591afd10b619d.
+No normal application installation or VirtualBox work. A native temporary-profile
+cleanup race occurred after one successful conversion; the final renderer invocation
+ignores only temporary-directory cleanup errors and completed with exit zero.
+Inspected all nine pages, then corrected first-use VM terminology and reviewed both
+changed pages; the other seven final page images are byte-identical to inspected
+pages. Tables stay intact and all six figures/captions are readable without overlap.
+Pass checkpoints, source register, review log and final artifact hashes are retained
+under artifacts/report-20261210/.
+
+Limitations are explicit: modeled service time, short actual rendering, small trial
+counts, fixed VM capacity, single infrastructure failure domain, node-local state,
+untested database/node-loss failover, and proposed managed-service/cost comparisons.
+No application or infrastructure code changed, so no new runtime tests/cloud trials
+were needed. No current AWS readiness or additional measured result is claimed.
+
+Local commit boundaries: 01eb2cc records the accepted plan/evidence foundation;
+the subsequent report commit records manuscript, six tools, navigation and this
+handoff. No public push. Next: user editorial review or resume the cloud-demo task
+after checking actual AWS state and remaining agreed runtime/cost scope. No report
+blocker or required generation work remains.
 
 ## Report coverage and broad draft December 10 2026
 
@@ -84,12 +136,14 @@ LibreOffice MSI is downloading into ignored task artifacts for checksum-verified
 isolated extraction; no application installation or existing-workload mutation.
 Document/PDF rendering and final visual review remain required before delivery.
 
-Next: save the narrative revision, finish the technical/source ledger and primary
+At this earlier checkpoint, next steps were: save the narrative revision, finish the technical/source ledger and primary
 reference checks, create original figures from audited values, tighten prose,
 produce DOCX/PDF, inspect all pages and perform the final submission audit.
 Local commit boundary: report plan, accepted target clarification and raw-evidence
 audit tool/progress. No application tests or new cloud experiments are required
 for these source/report-only additions; no public push.
+
+## Historical cloud setup handoff December 7 2026
 
 The user delegated remaining setup/configuration and verification to the agent,
 requesting attention only for demo readiness or a real blocker. Resumed December 7

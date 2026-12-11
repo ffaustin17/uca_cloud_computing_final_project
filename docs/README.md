@@ -4,6 +4,7 @@
 
 - [PROJECT_SPEC.md](PROJECT_SPEC.md): static scope, functional semantics, cloud mechanisms, evaluation requirements.
 - [PROGRESS.md](PROGRESS.md): living milestone status, checks, limitations, handoff instructions.
+- [Project report](report/README.md): report manuscript, generation workflow and traceable recovery/scaling evidence; [accepted production plan](REPORT_PLAN.md).
 - [CLOUD_DEMO.md](CLOUD_DEMO.md): fresh three-node AWS operator guide, private forwarding, independent recovery and interactive one-to-four worker scaling.
 - [AWS_REBUILD.md](AWS_REBUILD.md): approved replacement scope, fixed VM allocations and bootstrap history.
 - [RELEASE.md](RELEASE.md): committed-source packaging, portable private install/update/verify, recovery and staged Kubernetes commands; [Gate 7 acceptance](GATE7_RESULTS.md).
