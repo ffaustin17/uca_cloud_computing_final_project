@@ -44,9 +44,9 @@ No application test is needed for remote configuration/documentation. No AWS act
 
 ## Current milestone
 
-The report's GitHub evidence publication is the active task. A public, field-selected
-evidence package and offline verifier are prepared; publication/remote verification
-are pending. Reference [5] now visibly displays the repository URL.
+The report's evidence is published on GitHub with an offline verifier. Reference
+[5] visibly displays the repository URL, whose README links the public evidence.
+Published index/provenance/verifier blobs match the reviewed local files.
 The report retains the user's hard ten-page cap, including references.
 It grounds the event-driven reliability/scalability argument in a familiar
 timesheet-export experience, preserving conceptual examples while trimming
@@ -55,6 +55,44 @@ See [report navigation](report/README.md) and [REPORT_PLAN.md](REPORT_PLAN.md).
 The earlier cloud-readiness statements below are historical December 7 evidence;
 no current AWS state is inferred and no resources were accessed or started for
 this report task.
+
+## GitHub evidence published and verified December 10 2026
+
+Published commit 507795c8f64cb4d21cec973575f30bbcf7dfe744 to origin/main by
+fast-forward, bringing the twelve previously local commits and the new evidence/
+citation commit onto GitHub. No force push or history rewrite. The repository is
+public. GitHub connector reads of main returned matching Git blob SHAs for the
+evidence index (6587d630b3f100ce8f54a8e29536066160a7f9ae), provenance manifest
+(c9b65f629faa951e127bb278cd17b3eaf4fc3a1d) and standalone verifier
+(786ba93784f139e35ee9550d2c8a84124edac1e1). Public navigation starts at
+https://github.com/ffaustin17/uca_cloud_computing_final_project/tree/main/evidence/report-20261210.
+
+Publication checks: Gitleaks scanned all 73 commits with no findings. A separate
+known-value pass checked 620 reachable blobs (11,916,515 bytes) against 52 local
+private patterns from 75 private files: no matches or forbidden paths. The sole
+reviewed nonsecret exclusion remains RELEASE_PLACEHOLDER, the release-template
+sentinel. No raw private archives, credential files or runtime environments were
+published. The selected data/fictional CSV and two plots total about 534 KB.
+
+An isolated fresh-clone-shaped directory containing only the public evidence and
+verifier passed without private archives. Both empirical plots regenerated from
+public measurements are byte-identical to the report plots. All eight report tools
+pass Ruff checks. Source/table data remain unchanged; no new measurement or cloud
+operation was introduced.
+
+The revised DOCX/PDF passes --max-pages 10, canonical-prose matching, fifteen distinct
+reference URLs, six figures, two tables, typography and geometry checks. Pages 1-9
+are byte-identical to the previously inspected ten-page edition; the changed page
+10 was visually inspected with the explicit GitHub URL and fits cleanly. Final
+files are under artifacts/report-github-evidence-20261210/final/. The delivery ZIP
+also contains the public evidence tree and verifier/drawing tools for offline use.
+The source register records the GitHub publication check separately from the earlier
+HTTP checks of the same reference URLs.
+
+Commit boundary: 507795c contains the public evidence, tools, revised citation and
+navigation. A follow-up documentation commit records verified publication and final
+handoff. Next: user review of the updated ten-page report; no evidence-publication
+blocker remains. Any resumed cloud rehearsal still needs a current-state check.
 
 ## GitHub evidence package prepared December 10 2026
 
